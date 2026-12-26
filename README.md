@@ -1,6 +1,13 @@
 # FE-PWMS-AI
 
-Giao diện web của PWMS-AI: React, Vite, TypeScript, Ant Design.
+PWMS-AI (Port Warehouse Management System) là web quản lý kho cảng: theo dõi hàng nhập, xuất và vị trí từng lô hàng trong kho. AI hỗ trợ lập và so sánh các phương án xếp hàng, người có quyền duyệt rồi mới áp dụng. Mặt bằng kho xem được ở dạng 2D và 3D.
+
+Dự án đang phát triển, hiện mới có phần khung.
+
+| Repo                                                       | Vai trò                                            |
+| ---------------------------------------------------------- | -------------------------------------------------- |
+| FE-PWMS-AI (repo này)                                      | Giao diện web: React, Vite, TypeScript, Ant Design |
+| [BE-PWMS-AI](https://github.com/ThreadPoolTeam/BE-PWMS-AI) | API và database: .NET 10, PostgreSQL 18            |
 
 ## Chạy
 
@@ -36,6 +43,10 @@ src/
 - Feature quá khoảng 10 file thì mới chia folder con.
 - Gọi backend qua `http()` trong `src/shared/http.ts`, không gọi `fetch` trực tiếp.
 - Không lưu token hay dữ liệu cá nhân trong `localStorage`.
+
+## Nhánh
+
+`dev`, `staging`, `main` chỉ vào bằng PR và CI phải xanh. Tách nhánh mới từ `dev`, mở PR vào `dev`. Lên bản thì PR `dev` vào `staging`, rồi `staging` vào `main`.
 
 ## Thêm chức năng mới
 
