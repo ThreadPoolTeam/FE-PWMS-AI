@@ -1,0 +1,23 @@
+{
+  "app": { "name": "PWMS-AI · Quản lý kho cảng" },
+  "menu": { "home": "Trang chủ" },
+  "home": {
+    "title": "Trang chủ",
+    "description": "Khung giao diện đã sẵn sàng. Các chức năng sẽ được thêm dần."
+  },
+  "status": {
+    "backHome": "Về trang chủ",
+    "forbidden": {
+      "title": "Không có quyền truy cập",
+      "description": "Bạn không có quyền xem trang này."
+    },
+    "notFound": {
+      "title": "Không tìm thấy trang",
+      "description": "Đường dẫn không tồn tại hoặc đã thay đổi."
+    },
+    "unexpected": {
+      "title": "Đã có lỗi xảy ra",
+      "description": "Vui lòng tải lại trang. Nếu vẫn lỗi, hãy báo quản trị viên."
+    }
+  }
+}
