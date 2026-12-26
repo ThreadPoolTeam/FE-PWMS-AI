@@ -38,18 +38,4 @@ src/
   test/         cấu hình test
 ```
 
-- Tên file kebab-case (`customer-form.tsx`), tên component PascalCase (`CustomerForm`).
-- `shared` không import `features` hoặc `app`. Các feature không import file bên trong của nhau.
-- Feature quá khoảng 10 file thì mới chia folder con.
-- Gọi backend qua `http()` trong `src/shared/http.ts`, không gọi `fetch` trực tiếp.
-- Không lưu token hay dữ liệu cá nhân trong `localStorage`.
-
-## Nhánh
-
-`dev`, `staging`, `main` chỉ vào bằng PR và CI phải xanh. Tách nhánh mới từ `dev`, mở PR vào `dev`. Lên bản thì PR `dev` vào `staging`, rồi `staging` vào `main`.
-
-## Thêm chức năng mới
-
-1. Tạo `src/features/<ten>/` với trang, form và file `<ten>-api.ts`.
-2. Thêm đường dẫn vào `src/app/routes.tsx`, menu vào `src/app/app-layout.tsx`.
-3. Thêm chữ hiển thị vào `src/locales/vi/translation.json`.
+Quy ước code và cách thêm chức năng: [docs/systemmd/architecture.md](docs/systemmd/architecture.md). Quy tắc làm việc, nhánh và PR: [AGENTS.md](AGENTS.md).

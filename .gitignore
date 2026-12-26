@@ -13,3 +13,7 @@ coverage/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Local plans, never pushed
+/docs/plans/
+/plans/
