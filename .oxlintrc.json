@@ -1,5 +1,6 @@
 {
   "plugins": ["typescript", "react", "jsx-a11y", "import", "vitest"],
+  "ignorePatterns": [".agents/**"],
   "categories": { "correctness": "error" },
   "rules": {
     "react/rules-of-hooks": "error",
