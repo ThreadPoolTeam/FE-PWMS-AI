@@ -1,11 +1,10 @@
 import type { RouteObject } from 'react-router'
-import { HomePage } from '@/features/home/home-page'
-import { AppLayout } from './app-layout'
+import { HomePage } from './home-page'
 import { ForbiddenPage, NotFoundPage, RouteErrorPage } from './status-pages'
 
 export const routes: RouteObject[] = [
   {
-    path: '/landing',
+    path: 'landing',
     errorElement: <RouteErrorPage />,
     // Loaded on demand, so its pictures and motion never slow down the app itself.
     lazy: async () => ({
@@ -14,19 +13,12 @@ export const routes: RouteObject[] = [
     HydrateFallback: () => null,
   },
   {
-    path: '/',
-    element: <AppLayout />,
     errorElement: <RouteErrorPage />,
     children: [
-      {
-        // Keeps the menu visible when a single page crashes.
-        errorElement: <RouteErrorPage />,
-        children: [
-          { index: true, element: <HomePage /> },
-          { path: 'forbidden', element: <ForbiddenPage /> },
-          { path: '*', element: <NotFoundPage /> },
-        ],
-      },
+      { index: true, element: <HomePage /> },
+      { path: 'forbidden', element: <ForbiddenPage /> },
     ],
   },
+  // Error pages fill the screen, so none of them sits inside AppLayout. The first real page brings AppLayout in.
+  { path: '*', element: <NotFoundPage /> },
 ]

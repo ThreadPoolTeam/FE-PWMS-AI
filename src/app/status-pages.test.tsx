@@ -38,6 +38,16 @@ it.each([
   expect(screen.queryAllByRole('button', { name: 'Thử lại' })).toHaveLength(canRetry ? 1 : 0)
 })
 
+it('shows the facts that support needs', async () => {
+  renderError(new ApiError(500, { traceId: 'yc-4192' }))
+
+  const corner = await screen.findByRole('complementary', { name: 'Thông tin lỗi' })
+  expect(corner).toHaveTextContent('500')
+  expect(corner).toHaveTextContent('yc-4192')
+  // The tab was opened on this page, so there is nothing to go back to.
+  expect(screen.queryByRole('button', { name: 'Quay lại' })).not.toBeInTheDocument()
+})
+
 it('falls back to a general message for other codes and crashes', async () => {
   renderError(new ApiError(418, {}))
 

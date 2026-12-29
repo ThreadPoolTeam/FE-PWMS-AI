@@ -48,10 +48,6 @@ const blueprint: Scene = (d) => {
     )
   return (
     <>
-      <path
-        className={styles.guide}
-        d={`M-900 0H1100M-900 100H1100M4.6-900V1100M${d.width - 2}-900V1100`}
-      />
       {[0, 1, 2].map((index) => d.one(index, { className: styles.dashed, ...dashes() }))}
       <g
         {...around(

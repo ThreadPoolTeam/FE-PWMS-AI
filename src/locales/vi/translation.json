@@ -10,86 +10,92 @@
   },
   "status": {
     "backHome": "Về trang chủ",
+    "goBack": "Quay lại",
+    "logIn": "Đăng nhập lại",
+    "about": "Thông tin lỗi",
+    "code": "Mã lỗi",
+    "path": "Đường dẫn",
+    "requestId": "Mã yêu cầu",
     "unexpected": {
       "title": "Đã có lỗi xảy ra",
-      "description": "Vui lòng tải lại trang. Nếu vẫn lỗi, hãy báo quản trị viên."
+      "description": "Vui lòng tải lại trang. Nếu vẫn lỗi, hãy báo quản trị viên"
     },
     "retry": "Thử lại",
     "offline": {
       "title": "Chưa có kết nối mạng",
-      "description": "Kiểm tra mạng rồi thử lại."
+      "description": "Kiểm tra mạng rồi thử lại"
     },
     "400": {
       "title": "Yêu cầu bị thiếu dữ liệu",
-      "description": "Máy chủ không đọc được phần vừa gửi. Quay lại và thử lần nữa."
+      "description": "Máy chủ không đọc được phần vừa gửi. Quay lại và thử lần nữa"
     },
     "401": {
       "title": "Phiên đăng nhập đã hết",
-      "description": "Đăng nhập lại để làm tiếp."
+      "description": "Đăng nhập lại để làm tiếp"
     },
     "405": {
       "title": "Không làm được thao tác này",
-      "description": "Trang này chỉ cho xem, không cho gửi."
+      "description": "Trang này chỉ cho xem, không cho gửi"
     },
     "406": {
       "title": "Không mở được định dạng này",
-      "description": "Chọn định dạng khác rồi thử lần nữa."
+      "description": "Chọn định dạng khác rồi thử lần nữa"
     },
     "408": {
       "title": "Chờ quá lâu không thấy trả lời",
-      "description": "Đường truyền chậm nên yêu cầu đã bị đóng lại."
+      "description": "Đường truyền chậm nên yêu cầu đã bị đóng lại"
     },
     "409": {
       "title": "Có người vừa sửa chỗ này",
-      "description": "Tải lại để xem bản mới nhất."
+      "description": "Tải lại để xem bản mới nhất"
     },
     "410": {
       "title": "Trang này đã được gỡ",
-      "description": "Nội dung cũ không còn ở đây nữa."
+      "description": "Nội dung cũ không còn ở đây nữa"
     },
     "413": {
       "title": "Tệp này quá lớn",
-      "description": "Tách tệp thành vài phần rồi tải lên lại."
+      "description": "Tách tệp thành vài phần rồi tải lên lại"
     },
     "415": {
       "title": "Chưa đọc được loại tệp này",
-      "description": "Dùng tệp theo mẫu của kho rồi thử lại."
+      "description": "Dùng tệp theo mẫu của kho rồi thử lại"
     },
     "422": {
       "title": "Còn chỗ chưa hợp lệ",
-      "description": "Quay lại và sửa ô được đánh dấu."
+      "description": "Quay lại và sửa ô được đánh dấu"
     },
     "429": {
       "title": "Bạn gửi hơi nhanh",
-      "description": "Chờ một chút rồi làm tiếp."
+      "description": "Chờ một chút rồi làm tiếp"
     },
     "500": {
       "title": "Máy chủ đang gặp lỗi",
-      "description": "Lỗi này do hệ thống, không phải do bạn."
+      "description": "Lỗi này do hệ thống, không phải do bạn"
     },
     "501": {
       "title": "Tính năng này chưa có",
-      "description": "Phần này đang được làm."
+      "description": "Phần này đang được làm"
     },
     "502": {
       "title": "Các máy chủ chưa nói chuyện được",
-      "description": "Thường tự khỏi sau vài phút."
+      "description": "Thường tự khỏi sau vài phút"
     },
     "503": {
       "title": "Hệ thống đang bảo trì",
-      "description": "Chờ một chút rồi thử lại."
+      "description": "Chờ một chút rồi thử lại"
     },
     "504": {
       "title": "Máy chủ trả lời quá chậm",
-      "description": "Yêu cầu đã tới nơi nhưng chưa có hồi âm."
+      "description": "Yêu cầu đã tới nơi nhưng chưa có hồi âm"
     },
     "403": {
       "title": "Không có quyền truy cập",
-      "description": "Bạn không có quyền xem trang này."
+      "description": "Bạn không có quyền xem trang này"
     },
     "404": {
       "title": "Không tìm thấy trang",
-      "description": "Đường dẫn không tồn tại hoặc đã thay đổi."
+      "description": "Đường dẫn không tồn tại hoặc đã thay đổi"
     }
   },
   "toast": {
@@ -290,9 +296,5 @@
       "copyright": "© {{year}} 2TY",
       "backToTop": "Lên đầu trang"
     }
-  },
-  "home": {
-    "title": "Trang chủ",
-    "description": "Khung giao diện đã sẵn sàng. Các chức năng sẽ được thêm dần."
   }
 }

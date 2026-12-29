@@ -105,6 +105,14 @@ Ant Design tô mục đang chọn bằng `colorPrimary`. Ở đây mục đang c
 - Chuyển động đi theo vị trí cuộn, cuộn ngược thì chạy ngược. Mọi chuyển động đăng ký qua `motion/stage.ts`, không tự gọi `requestAnimationFrame`, để trang đứng yên thì không tốn CPU.
 - Không thêm khách hàng, số liệu, giá hay thông tin liên hệ chưa có thật.
 
+## Trang lỗi
+
+Mọi mã dùng chung `StatusPage` trong `src/app/status-pages.tsx`.
+
+- Con số tự diễn, tiêu đề và một câu giải thích nằm chính giữa màn hình. Nền là canvas chấm mờ, rải đều cả trang. Không có đường kẻ trang trí trên nền, quanh con số hay trong thẻ ở góc.
+- Mã lỗi, đường dẫn, mã yêu cầu và tất cả các nút nằm trong một thẻ cố định ở góc dưới bên trái. Không đặt nút hay mã ở chỗ khác. Góc phải để cho toast. Màn hẹp thì thẻ nằm dưới cùng.
+- Chỉ đặt nút làm được thật: thử lại, quay lại, đăng nhập lại, về trang chủ. Nút có ích nhất màu đỏ và đứng đầu. Tab vừa mở thì không có "Quay lại".
+
 ## Cần gì, dùng gì
 
 `id` là phần sau dấu `#` khi mở trang mẫu.
@@ -198,7 +206,7 @@ Ant Design tô mục đang chọn bằng `colorPrimary`. Ở đây mục đang c
 | `chat`       | Chat              | Trang trợ lý AI                                                             |
 | `phan-quyen` | Phân quyền        | Quyền theo vai trò trước, chỉnh riêng từng người khi có ngoại lệ            |
 | `tim-nhanh`  | Tìm nhanh         | Mở bằng Ctrl K ở bất cứ trang nào                                           |
-| `trang-loi`  | Trang lỗi         | 19 mã, chiếm cả màn hình                                                    |
+| `trang-loi`  | Trang lỗi         | 19 mã, chiếm cả màn hình, xem mục "Trang lỗi"                               |
 
 ## Đã bị loại, không làm lại
 
@@ -213,6 +221,7 @@ Ant Design tô mục đang chọn bằng `colorPrimary`. Ở đây mục đang c
 - Viền màu mảnh lộ ra quanh góc bo của phần trắng, như ở đế toast. Hai lớp cùng bo góc thì không xếp trùng khít lên nhau: lớp màu bên dưới chỉ bắt đầu từ chỗ nó cần lộ ra. Viền ngoài của thẻ dùng màu mực trong suốt, không dùng xám đặc vì trên nền tối nó thành viền trắng. Phóng ảnh 3 lần để kiểm tra góc, trên cả nền sáng lẫn nền tối.
 - Dải báo nền nhạt phẳng. Gạch chân bước hiện tại.
 - Trang lỗi chạy theo chuột, xếp số bằng khối hàng, hoặc ghi "Mất mạng". Dùng "Offline" hoặc "Mất kết nối".
+- Trang lỗi nằm trong khung có thanh bên. Trang lỗi, kể cả trang chưa làm xong, luôn chiếm cả màn hình.
 - Bắt bấm trúng ô tích mới chọn được hàng.
 
 ## Màn hẹp

@@ -3,11 +3,12 @@ import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { expect, it, vi } from 'vitest'
+import { AppLayout } from './app-layout'
 import { AppProviders } from './app-providers'
 import { routes } from './routes'
 
-function renderAt(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
+function renderAt(path: string, pages = routes) {
+  const router = createMemoryRouter(pages, { initialEntries: [path] })
   render(
     <AppProviders>
       <RouterProvider router={router} />
@@ -15,15 +16,27 @@ function renderAt(path: string) {
   )
 }
 
-it('shows the home page inside the layout', async () => {
+/** No route uses the layout until the first real page exists. */
+const inLayout = [
+  { element: <AppLayout />, children: [{ index: true, element: <h1>Tồn kho</h1> }] },
+]
+
+it('says that the home page is not ready', async () => {
   renderAt('/')
 
-  expect(await screen.findByRole('heading', { name: 'Trang chủ' })).toBeVisible()
+  expect(await screen.findByRole('heading', { name: 'Tính năng này chưa có' })).toBeVisible()
+  expect(screen.queryByRole('button', { name: 'Về trang chủ' })).not.toBeInTheDocument()
+})
+
+it('shows a page inside the layout', async () => {
+  renderAt('/', inLayout)
+
+  expect(await screen.findByRole('heading', { name: 'Tồn kho' })).toBeVisible()
   expect(screen.getByRole('link', { name: 'Trang chủ' })).toHaveAttribute('aria-current', 'page')
 })
 
 it('collapses and expands the sidebar', async () => {
-  renderAt('/')
+  renderAt('/', inLayout)
 
   await userEvent.click(await screen.findByRole('button', { name: 'Thu gọn' }))
 
@@ -42,7 +55,7 @@ it('shows 404 for unknown paths and goes back home', async () => {
 
   expect(await screen.findByText('Không tìm thấy trang')).toBeVisible()
   await userEvent.click(screen.getByRole('button', { name: 'Về trang chủ' }))
-  expect(await screen.findByRole('heading', { name: 'Trang chủ' })).toBeVisible()
+  expect(await screen.findByRole('heading', { name: 'Tính năng này chưa có' })).toBeVisible()
 })
 
 it('shows the landing page without the app menu', async () => {

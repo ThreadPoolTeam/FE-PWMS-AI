@@ -1,6 +1,6 @@
 .number {
   display: block;
-  width: min(100%, var(--width) * var(--status-scale, 1) * 1px);
+  width: min(100%, var(--width) * var(--status-unit, 1px));
   overflow: visible;
   font-size: 133.3px;
   font-weight: 700;
@@ -55,12 +55,6 @@
   stroke: var(--pw-number-dash);
   stroke-width: 1.5;
   stroke-dasharray: 5 4;
-}
-
-.guide {
-  fill: none;
-  stroke: var(--pw-border);
-  stroke-width: 0.6;
 }
 
 .cutOut {

@@ -1,10 +1,10 @@
 import { EllipsisOutlined, LogoutOutlined } from '@ant-design/icons'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { Dropdown } from 'antd'
 import { useTranslation } from 'react-i18next'
-import { useToast } from '@/shared/toast/toast-context'
-import { getProfile, logOut } from './account-api'
+import { profileQuery } from './account-api'
 import styles from './account-menu.module.css'
+import { useLogOut } from './use-log-out'
 
 /** First and last word, because the given name comes last in Vietnamese. */
 function initials(fullName: string): string {
@@ -16,23 +16,8 @@ function initials(fullName: string): string {
 /** The signed-in user at the bottom of the sidebar. Shows nothing when nobody is signed in. */
 export function AccountMenu({ collapsed }: { collapsed: boolean }) {
   const { t } = useTranslation()
-  const toast = useToast()
-  const queryClient = useQueryClient()
-  const { data: profile } = useQuery({
-    queryKey: ['profile'],
-    queryFn: ({ signal }) => getProfile(signal),
-    staleTime: Infinity,
-  })
-  const logout = useMutation({
-    mutationFn: logOut,
-    // Drops everything the previous user loaded, not only the profile.
-    onSuccess: () => queryClient.resetQueries(),
-    onError: (error) =>
-      toast.error(t('account.logout'), {
-        error,
-        action: { kind: 'retry', run: () => logout.mutate() },
-      }),
-  })
+  const { data: profile } = useQuery(profileQuery)
+  const logout = useLogOut()
 
   if (!profile) return null
 
