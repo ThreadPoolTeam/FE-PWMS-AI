@@ -4,11 +4,12 @@
 - Hàm gọi API và kiểu dữ liệu của một chức năng nằm trong `<tên>-api.ts` của feature đó.
 - Dữ liệu từ server giữ trong TanStack Query, không chép sang state khác. Ghi xong thì làm mới query liên quan.
 - Bộ lọc và số trang để trên URL, tải lại trang không mất.
-- Không tự gửi lại request ghi dữ liệu, tránh nhập xuất trùng.
+- Không tự gửi lại request ghi dữ liệu, tránh nhập xuất trùng. Ngoại lệ duy nhất nằm trong `http()`, khi backend từ chối vì hết phiên hoặc sai CSRF và chưa xử lý gì.
 
 ## Đăng nhập
 
 - Dùng cookie phiên, trình duyệt tự gửi. `http()` tự thêm header `X-CSRF-TOKEN` khi ghi.
+- Cookie truy cập chỉ sống vài phút. Gặp `UNAUTHENTICATED`, `http()` tự gia hạn phiên rồi gửi lại đúng một lần. Các request đang chờ dùng chung một lượt gia hạn. Feature không tự gọi `/auth/refresh`.
 - Gọi `resetCsrfToken()` sau khi đăng nhập và đăng xuất.
 - Không lưu token hay dữ liệu cá nhân trong `localStorage`, `sessionStorage`.
 - Ẩn nút theo quyền chỉ để dễ dùng. Backend mới là nơi chặn.

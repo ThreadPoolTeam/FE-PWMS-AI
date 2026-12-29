@@ -69,3 +69,65 @@ describe('http', () => {
     })
   })
 })
+
+describe('session renewal', () => {
+  const problem = (status: number, code: string) => json({ code }, { status })
+
+  /** The session starts expired and `refresh` decides what the renewal answers. */
+  function stubExpiredSession(refresh: () => Response) {
+    let active = false
+    const calls: string[] = []
+    fetchMock.mockImplementation(async (url) => {
+      const path = (url as string).replace('/api/v1', '')
+      calls.push(path)
+      if (path === '/auth/antiforgery') return json({ requestToken: active ? 'new' : 'old' })
+      if (path === '/auth/refresh') {
+        const response = refresh()
+        active = response.ok || response.status === 409
+        return response
+      }
+      return active ? json({ path }) : problem(401, 'UNAUTHENTICATED')
+    })
+    return calls
+  }
+  const count = (calls: string[], path: string) => calls.filter((call) => call === path).length
+
+  it('renews once for all waiting requests and sends them again', async () => {
+    const calls = stubExpiredSession(() => new Response(null, { status: 204 }))
+
+    await expect(Promise.all([http('/lots'), http('/areas')])).resolves.toEqual([
+      { path: '/lots' },
+      { path: '/areas' },
+    ])
+    expect(count(calls, '/auth/refresh')).toBe(1)
+  })
+
+  it('sends a write again with the CSRF token of the new session', async () => {
+    stubExpiredSession(() => new Response(null, { status: 204 }))
+
+    await http('/lots', { method: 'POST', body: {} })
+    expect(headersOfCall(fetchMock.mock.calls.length - 1).get('X-CSRF-TOKEN')).toBe('new')
+  })
+
+  it('continues when another tab has just renewed the session', async () => {
+    stubExpiredSession(() => problem(409, 'REFRESH_ALREADY_ROTATED'))
+
+    await expect(http('/lots')).resolves.toEqual({ path: '/lots' })
+  })
+
+  it('gives up when the session cannot be renewed', async () => {
+    const calls = stubExpiredSession(() => problem(401, 'INVALID_REFRESH_TOKEN'))
+
+    await expect(http('/lots')).rejects.toMatchObject({ status: 401 })
+    expect(count(calls, '/lots')).toBe(1)
+  })
+
+  it('does not renew after a wrong password', async () => {
+    fetchMock
+      .mockResolvedValueOnce(json({ requestToken: 'token' }))
+      .mockResolvedValueOnce(problem(401, 'INVALID_CREDENTIALS'))
+
+    await expect(http('/auth/login', { method: 'POST' })).rejects.toMatchObject({ status: 401 })
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+})

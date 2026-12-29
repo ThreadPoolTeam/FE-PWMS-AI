@@ -19,6 +19,12 @@ cp .env.example .env.local   # sửa địa chỉ backend nếu cần
 npm run dev                  # http://localhost:5173
 ```
 
+Để đăng nhập được trên máy mình, chạy một lần trong repo backend rồi khởi động lại API. Không có dòng này, backend từ chối mọi yêu cầu ghi từ `http://localhost:5173`:
+
+```bash
+dotnet user-secrets set "Security:AllowedOrigins:0" "http://localhost:5173" --project Pwms.Api
+```
+
 | Lệnh                | Việc                      |
 | ------------------- | ------------------------- |
 | `npm run build`     | Kiểm kiểu rồi đóng gói    |
