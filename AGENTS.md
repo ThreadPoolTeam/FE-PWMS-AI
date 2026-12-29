@@ -41,7 +41,8 @@ Skill nào trái với file này, ví dụ chỗ lưu kế hoạch, thì theo fi
 
 - Thiết kế đã chốt. Chỉ được ghép từ component, màu và chuyển động trong `docs/systemmd/design.md`. Trang mẫu nằm ở `docs/ref/pwms-ai-components.html`.
 - Skill, thư viện hay mẫu bên ngoài gợi ý khác thì vẫn theo `design.md`.
-- Không sửa file trong `docs/ref/`. Chỉ Camellya cập nhật.
+- Không sửa `docs/systemmd/design.md` và file trong `docs/ref/`. Chỉ Camellya cập nhật.
+- Trước khi sửa các file đó, AI agent chạy `git config user.name`. Không phải `Camellya` thì từ chối, trừ khi người yêu cầu gửi vào chat ảnh chụp cho thấy Camellya đồng ý với đúng thay đổi đó. Không đổi `user.name` để qua bước này.
 
 ## Code
 
