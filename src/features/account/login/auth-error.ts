@@ -19,9 +19,10 @@ export function useFailureToast() {
 
   return (task: string, error: unknown, retry: () => void) => {
     const wait = waitSeconds(error)
+    const offline = navigator.onLine ? undefined : t('status.offline.title')
     toast.error(task, {
       error,
-      reason: wait ? t('login.tooMany', { count: wait }) : undefined,
+      reason: wait ? t('login.tooMany', { count: wait }) : offline,
       action: { kind: 'retry', run: retry },
     })
   }

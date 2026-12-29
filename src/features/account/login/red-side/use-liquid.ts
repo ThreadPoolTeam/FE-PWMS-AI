@@ -39,7 +39,8 @@ export function useLiquid(state: LiquidState) {
     const surface = canvas.current
     const red = circle.current
     if (!surface || !red || reducedMotion()) return
-    if (state === 'apart' && motion.current.stir === 0) return
+    // Asks the canvas, not `stir`: an instant answer ends the wait before the first frame is drawn.
+    if (state === 'apart' && surface.dataset.active !== 'true') return
     const drawing = (liquid.current ??= createLiquid(surface))
     if (!drawing) return
 

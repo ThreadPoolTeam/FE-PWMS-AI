@@ -76,8 +76,17 @@
   letter-spacing: 3px;
 }
 
-.input:not([data-overflow='true']) input:not(:autofill) {
-  -webkit-text-fill-color: transparent;
+/* Firefox shows its own text: its password dots are wider and would not line up with the copy. */
+@supports (-moz-appearance: none) {
+  .input [data-masked] {
+    display: none;
+  }
+}
+
+@supports not (-moz-appearance: none) {
+  .input:not([data-overflow='true']) input:not(:autofill) {
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .input[data-overflow='true'] [data-masked],
@@ -121,17 +130,6 @@
 
 .note[data-error='true'] {
   color: var(--pw-red-text);
-}
-
-/* Firefox draws a wider password dot, which would not line up with the copy. */
-@supports (-moz-appearance: none) {
-  .input input:is(input) {
-    -webkit-text-fill-color: currentcolor;
-  }
-
-  .input [data-masked] {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

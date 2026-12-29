@@ -4,7 +4,8 @@
 
 .dialog .container {
   padding: 0;
-  overflow: hidden;
+  /* Not `hidden`, which the browser may still scroll to a focused field, up into the red circle. */
+  overflow: clip;
 }
 
 /* Each step has its own visible heading. This one only names the dialog. */
