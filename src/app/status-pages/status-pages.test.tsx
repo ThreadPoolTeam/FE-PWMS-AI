@@ -3,7 +3,7 @@ import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { ApiError } from '@/shared/http'
-import { AppProviders } from './app-providers'
+import { AppProviders } from '@/app/app-providers'
 import { RouteErrorPage } from './status-pages'
 
 function renderError(error: unknown) {

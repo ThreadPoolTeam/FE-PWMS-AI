@@ -1,9 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import 'antd/dist/reset.css'
-import '@/app/fonts.css'
-import '@/app/global.css'
-import '@/app/controls.css'
+import '@/app/styles/fonts.css'
+import '@/app/styles/global.css'
+import '@/app/styles/controls.css'
 import { App } from '@/app/app'
 import { installControlSounds } from '@/shared/sound/control-sounds'
 

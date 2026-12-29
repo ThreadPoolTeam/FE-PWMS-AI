@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { expect, it, vi } from 'vitest'
-import { AppLayout } from './app-layout'
+import { AppLayout } from '@/app/layout/app-layout'
 import { AppProviders } from './app-providers'
 import { routes } from './routes'
 

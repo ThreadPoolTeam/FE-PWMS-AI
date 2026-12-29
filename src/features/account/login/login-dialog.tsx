@@ -2,14 +2,19 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useNavigate } from 'react-router'
 import { useToast } from '@/shared/toast/toast-context'
-import { checkResetCode, confirmEmail, requestResetCode, sendEmailCode } from '../account-api'
-import { useLogOut } from '../use-log-out'
-import { CodeForm } from './code-form'
-import { ForgotForm } from './forgot-form'
-import { LoginForm } from './login-form'
-import { LoginFrame } from './login-frame'
-import { NewPasswordForm } from './new-password-form'
-import { TextButton } from './text-button'
+import {
+  checkResetCode,
+  confirmEmail,
+  requestResetCode,
+  sendEmailCode,
+} from '@/features/account/account-api'
+import { useLogOut } from '@/features/account/use-log-out'
+import { CodeForm } from '@/features/account/login/forms/code-form'
+import { ForgotForm } from '@/features/account/login/forms/forgot-form'
+import { LoginForm } from '@/features/account/login/forms/login-form'
+import { LoginFrame } from '@/features/account/login/frame/login-frame'
+import { NewPasswordForm } from '@/features/account/login/forms/new-password-form'
+import { TextButton } from '@/features/account/login/controls/text-button'
 import { useLoginFlow } from './use-login-flow'
 
 /** Opens over the landing page, which stays where it was. */

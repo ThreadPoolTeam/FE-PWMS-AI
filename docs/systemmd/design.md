@@ -120,7 +120,7 @@ Ant Design tô mục đang chọn bằng `colorPrimary`. Ở đây mục đang c
 
 ## Trang lỗi
 
-Mọi mã dùng chung `StatusPage` trong `src/app/status-pages.tsx`.
+Mọi mã dùng chung `StatusPage` trong `src/app/status-pages/status-pages.tsx`.
 
 - Con số tự diễn, tiêu đề và một câu giải thích nằm chính giữa màn hình. Nền là canvas chấm mờ, rải đều cả trang. Không có đường kẻ trang trí trên nền, quanh con số hay trong thẻ ở góc.
 - Mã lỗi, đường dẫn, mã yêu cầu và tất cả các nút nằm trong một thẻ cố định ở góc dưới bên trái. Không đặt nút hay mã ở chỗ khác. Góc phải để cho toast. Màn hẹp thì thẻ nằm dưới cùng.

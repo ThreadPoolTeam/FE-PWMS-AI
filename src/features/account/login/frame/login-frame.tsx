@@ -3,7 +3,7 @@ import { Modal } from 'antd'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import styles from './login-frame.module.css'
-import { RedSide } from './red-side/red-side'
+import { RedSide } from '@/features/account/login/red-side/red-side'
 
 type Side = 'left' | 'right'
 

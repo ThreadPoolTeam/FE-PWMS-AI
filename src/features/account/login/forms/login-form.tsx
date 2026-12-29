@@ -5,13 +5,13 @@ import { useEffect, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
-import { logIn } from '../account-api'
-import { AuthCard } from './auth-card'
+import { logIn } from '@/features/account/account-api'
+import { AuthCard } from '@/features/account/login/frame/auth-card'
 import { hasCode, useFailureToast, waitSeconds } from './auth-error'
-import { Field, PasswordField } from './field'
+import { Field, PasswordField } from '@/features/account/login/controls/field'
 import styles from './form.module.css'
-import { SubmitButton } from './submit-button'
-import { TextButton } from './text-button'
+import { SubmitButton } from '@/features/account/login/controls/submit-button'
+import { TextButton } from '@/features/account/login/controls/text-button'
 
 const schema = z.object({
   email: z.string().trim().min(1, 'login.email.missing').pipe(z.email('login.email.invalid')),

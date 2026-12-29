@@ -3,11 +3,11 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Loader } from '@/shared/loader/loader'
 import { playSound } from '@/shared/sound/sound'
-import { AuthCard } from './auth-card'
+import { AuthCard } from '@/features/account/login/frame/auth-card'
 import { hasCode, useFailureToast, waitSeconds } from './auth-error'
-import { CodeInput } from './code-input'
+import { CodeInput } from '@/features/account/login/controls/code-input'
 import styles from './code-form.module.css'
-import { TextButton } from './text-button'
+import { TextButton } from '@/features/account/login/controls/text-button'
 
 /** The backend sends at most one code a minute. */
 const RESEND_SECONDS = 60
