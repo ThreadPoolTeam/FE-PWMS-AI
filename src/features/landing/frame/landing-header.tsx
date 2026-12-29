@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { pageTop } from '@/features/landing/motion/dom'
 import type { Stage } from '@/features/landing/motion/stage'
+import { SECTION_IDS, type JumpTo, type SectionId } from '@/features/landing/section-ids'
 import styles from './landing-header.module.css'
-import { SECTION_IDS, type JumpTo, type SectionId } from './section-ids'
 
 export function LandingHeader({ stage, onJump }: { stage: Stage; onJump: JumpTo }) {
   const { t } = useTranslation()

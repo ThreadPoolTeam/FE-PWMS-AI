@@ -33,7 +33,7 @@
 }
 
 .button {
-  composes: primary from './button.module.css';
+  composes: primary from '../button.module.css';
 }
 
 @media (max-width: 820px) {

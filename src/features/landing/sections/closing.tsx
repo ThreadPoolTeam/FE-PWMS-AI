@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import type { ContainerFrames } from '@/features/landing/motion/container-frames'
+import type { ContainerFrames } from '@/features/landing/container/container-frames'
 import {
   CONTAINER_RATIO,
   controlContainer,
   CraneContainer,
-} from '@/features/landing/motion/crane-container'
+} from '@/features/landing/container/crane-container'
 import { NARROW } from '@/features/landing/motion/dom'
 import { clamp01, easeOut, lerp } from '@/features/landing/motion/math'
 import { RevealHeading } from '@/features/landing/motion/reveal-heading'

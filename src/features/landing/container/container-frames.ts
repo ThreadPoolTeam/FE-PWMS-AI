@@ -1,6 +1,6 @@
 import largeUrl from '@/features/landing/images/container/large.bin?url'
 import smallUrl from '@/features/landing/images/container/small.bin?url'
-import { NARROW } from './dom'
+import { NARROW } from '@/features/landing/motion/dom'
 import { readFramePack } from './frame-pack'
 
 /** How many pictures each file holds. */
