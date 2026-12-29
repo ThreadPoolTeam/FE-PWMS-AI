@@ -49,6 +49,7 @@ Hiện đại, tinh gọn, bo tròn nhẹ: hơi mềm nhưng vẫn chắc. Trôn
 - Dấu ấn riêng là **ô vuông nhỏ bo góc**: chấm trạng thái, loader, đếm giờ, đếm kiện. Không dùng chấm tròn.
 - Icon chỉ lấy từ `@ant-design/icons` kiểu Outlined. Riêng mũi tên mở, thu gọn, chuyển trang, hoàn tác dùng nét tròn đầu như ở `#icon`. Loại hàng không có icon.
 - Chuyển động ngắn, chỉ để đáp lại thao tác, và chỗ nào bấm được cũng phải có. Chỉ phần thay đổi mới động, không dựng lại cả khối. Tôn trọng `prefers-reduced-motion`.
+- Thanh cuộn của trang ẩn đi, rê chuột sát mép phải mới trượt ra: xám khi hiện, đen khi rê vào, đỏ khi kéo. Dùng chung `PageScrollbar`, đã gắn sẵn trong `app.tsx`.
 - Chữ ngắn, bắt đầu bằng động từ, viết hoa chữ đầu câu. Không IN HOA cả nhãn, không dấu chấm than, không gạch dài, không dấu chấm giữa dòng. Tiêu đề, mô tả ngắn, nhãn và thông báo không có dấu chấm ở cuối.
 
 ### Màu
