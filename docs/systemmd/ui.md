@@ -9,7 +9,7 @@ Hình dáng, màu và cách phản hồi theo [design.md](design.md), bắt bu�
 - Ngày giờ hiển thị bằng `formatDateTime()`, luôn theo giờ của kho.
 - Báo kết quả một việc bằng `useToast()` trong `src/shared/toast/`, không dùng `message` hay `notification` của Ant Design. Có `ApiError` thì truyền vào `error` để tự lấy mã status và mã yêu cầu.
 - Việc chạy lâu thì gọi `toast.loading()`, xong gọi `success()` hoặc `error()` trên chính nó để đổi tại chỗ.
-- Nút, ô nhập, công tắc của Ant Design tự có tiếng nhờ `src/shared/sound/`. Component không tự phát tiếng.
+- Nút, ô nhập, công tắc của Ant Design tự có tiếng nhờ `src/shared/sound/`. Component không tự phát tiếng, trừ sơ đồ kho ở mục "2D và 3D".
 - Chuyện còn kéo dài và ảnh hưởng cả trang dùng `Banner`, nhiều tin cùng lúc dùng `BannerStack`, trong `src/shared/banner/`.
 - Hộp thoại lấy từ `App.useApp()`, không gọi `Modal.confirm` trực tiếp, để nhận đúng theme.
 
@@ -28,4 +28,10 @@ Hình dáng, màu và cách phản hồi theo [design.md](design.md), bắt bu�
 
 ## 2D và 3D
 
-Hình dáng đã chốt trong `design.md`, thư viện để dựng thì chưa. Cần thì đưa lựa chọn và chờ Camellya duyệt trước khi thêm package.
+- Sơ đồ kho dùng `WarehouseMap` trong `src/shared/warehouse-map/`, dựng bằng Three.js, giống mẫu `so-do` trong thư viện. Không thêm thư viện 3D khác, không tự dựng sơ đồ riêng.
+- `DayTimeline` truyền vào `timeline`, `LotCard` truyền vào `side`. Các component này không tự gọi API, trang lo dữ liệu và quyền.
+- Danh sách lô chưa đổi thì truyền lại đúng mảng cũ, vì mảng mới làm sơ đồ dựng lại các khối.
+- Vị trí và kích thước tính bằng ô, mỗi ô 2 x 2 m.
+- Three.js chỉ tải khi mở sơ đồ. Trang không import `three` hay `warehouse-scene`, vì sẽ làm nặng lần tải đầu.
+- Máy không chạy được WebGL thì tự chuyển sang mặt bằng 2D với cùng các lô đó.
+- Canvas và thanh ngày tự phát tiếng, vì bộ âm thanh chung không nghe được hai chỗ này.
