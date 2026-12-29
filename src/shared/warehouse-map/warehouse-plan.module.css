@@ -1,0 +1,81 @@
+.plan {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 760 / 520;
+  margin: 72px 16px 16px;
+  container-type: size;
+}
+
+/* Leaves room beside and below the building for door and zone names. */
+.sheet {
+  --cell: min(100cqw / (var(--w) + 2.8), 100cqh / (var(--d) + 2));
+
+  position: relative;
+  width: calc((var(--w) + 2.8) * var(--cell));
+  height: calc((var(--d) + 2) * var(--cell));
+  font-size: max(9px, var(--cell) * 0.66);
+  font-weight: 600;
+}
+
+.zone,
+.door,
+.name,
+.lot {
+  position: absolute;
+  top: calc(var(--y) * var(--cell));
+  left: calc(var(--x) * var(--cell));
+}
+
+.zone,
+.door,
+.lot {
+  width: calc(var(--w) * var(--cell));
+  height: calc(var(--d) * var(--cell));
+}
+
+.zone {
+  background: var(--pw-map-zone);
+  border-radius: calc(var(--cell) * 0.45);
+}
+
+.door {
+  background: var(--pw-map-door);
+  border-radius: calc(var(--cell) * 0.3);
+}
+
+.name {
+  color: var(--pw-ink-muted);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.lot {
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  color: var(--pw-map-lot-text);
+  cursor: pointer;
+  background: var(--color);
+  background-clip: padding-box;
+  border: calc(var(--cell) * 0.12) solid transparent;
+  border-radius: calc(var(--cell) * 0.4);
+}
+
+.lot[data-state='reserved'] {
+  background: color-mix(in srgb, var(--color) 30%, transparent);
+  border: 1.5px dashed var(--color);
+}
+
+.lot[data-state='locked'] {
+  color: var(--pw-card);
+}
+
+.lot:hover {
+  filter: brightness(1.06);
+}
+
+.lot:focus-visible,
+.lot[aria-pressed='true'] {
+  z-index: 1;
+  outline: 2px solid var(--pw-ink);
+}

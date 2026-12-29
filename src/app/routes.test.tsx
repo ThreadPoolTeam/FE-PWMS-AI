@@ -19,7 +19,16 @@ it('shows the home page inside the layout', async () => {
   renderAt('/')
 
   expect(await screen.findByRole('heading', { name: 'Trang chủ' })).toBeVisible()
-  expect(screen.getByRole('menu')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Trang chủ' })).toHaveAttribute('aria-current', 'page')
+})
+
+it('collapses and expands the sidebar', async () => {
+  renderAt('/')
+
+  await userEvent.click(await screen.findByRole('button', { name: 'Thu gọn' }))
+
+  expect(screen.getByRole('button', { name: 'Mở rộng' })).toHaveAttribute('aria-expanded', 'false')
+  expect(screen.getByRole('link', { name: 'Trang chủ' })).toBeInTheDocument()
 })
 
 it('shows the forbidden page', async () => {

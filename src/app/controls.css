@@ -1,0 +1,138 @@
+/* Buttons stand out, text fields sink in. Ant Design has no token for either. */
+
+.ant-btn-variant-solid,
+.ant-btn-variant-outlined {
+  --edge: 2px;
+  --edge-color: var(--pw-border-control);
+}
+
+.ant-btn-variant-solid {
+  --edge-color: var(--pw-red-edge);
+}
+
+.ant-btn-variant-solid.ant-btn-color-default {
+  --edge-color: var(--pw-dark-edge);
+}
+
+.ant-btn-variant-outlined.ant-btn-color-dangerous {
+  --edge-color: var(--pw-red-soft-edge);
+}
+
+.ant-btn-lg.ant-btn-variant-solid,
+.ant-btn-lg.ant-btn-variant-outlined {
+  --edge: 3px;
+}
+
+.ant-btn.ant-btn-variant-solid:not(:disabled),
+.ant-btn.ant-btn-variant-outlined:not(:disabled) {
+  box-shadow: 0 var(--edge) 0 var(--edge-color);
+}
+
+.ant-btn.ant-btn {
+  transition:
+    transform 0.18s var(--pw-ease),
+    box-shadow 0.18s var(--pw-ease),
+    background-color 0.16s,
+    border-color 0.16s,
+    color 0.16s;
+}
+
+.ant-btn.ant-btn:active:not(:disabled) {
+  transition-duration: 0.05s;
+}
+
+@media (hover: hover) {
+  .ant-btn-variant-solid:hover:not(:disabled, .ant-btn-loading),
+  .ant-btn-variant-outlined:hover:not(:disabled, .ant-btn-loading) {
+    --edge: 3px;
+    transform: translateY(-1px);
+  }
+}
+
+.ant-btn-variant-solid:active:not(:disabled, .ant-btn-loading),
+.ant-btn-variant-outlined:active:not(:disabled, .ant-btn-loading) {
+  --edge: 0px;
+  transform: translateY(2px);
+}
+
+.ant-btn-variant-text:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ant-btn.ant-btn-color-dangerous.ant-btn-variant-outlined:not(:disabled) {
+  color: var(--pw-red-text);
+  background: var(--pw-red-bg);
+  border-color: transparent;
+}
+
+.ant-btn.ant-btn-color-dangerous.ant-btn-variant-outlined:hover:not(:disabled) {
+  background: var(--pw-red-bg-hover);
+}
+
+.ant-btn.ant-btn-color-dangerous.ant-btn-variant-outlined:active:not(:disabled) {
+  background: var(--pw-red-bg-active);
+}
+
+/* Fields where people type. */
+.ant-input.ant-input-outlined,
+.ant-input-affix-wrapper.ant-input-outlined,
+.ant-input-number.ant-input-number-outlined,
+.ant-picker.ant-picker-outlined {
+  caret-color: var(--pw-red);
+}
+
+.ant-input.ant-input-outlined:not(:disabled),
+.ant-input-affix-wrapper.ant-input-outlined:not(.ant-input-affix-wrapper-disabled),
+.ant-input-number.ant-input-number-outlined:not(.ant-input-number-disabled),
+.ant-picker.ant-picker-outlined:not(.ant-picker-disabled) {
+  background: var(--pw-field);
+  box-shadow: inset 0 2px 0 rgb(23 23 26 / 4.5%);
+}
+
+.ant-input.ant-input-status-error:not(:disabled),
+.ant-input-affix-wrapper.ant-input-affix-wrapper-status-error,
+.ant-input-number.ant-input-number-status-error,
+.ant-picker.ant-picker-status-error {
+  background: var(--pw-field-error);
+  box-shadow: inset 0 0 0 0.5px var(--pw-red);
+}
+
+.ant-input.ant-input-outlined:focus:not(:disabled),
+.ant-input-affix-wrapper.ant-input-outlined:focus-within,
+.ant-input-number.ant-input-number-outlined:focus-within,
+.ant-picker.ant-picker-outlined.ant-picker-focused {
+  background: var(--pw-card);
+  box-shadow:
+    inset 0 0 0 0.5px var(--pw-ink),
+    0 0 0 4px rgb(23 23 26 / 7%);
+}
+
+/* A dropdown is pressed, not typed into, so it stands out like a button. */
+.ant-select.ant-select-outlined:not(.ant-select-disabled) {
+  box-shadow: 0 2px 0 var(--pw-border-control);
+  transition:
+    transform 0.18s var(--pw-ease),
+    box-shadow 0.18s var(--pw-ease),
+    border-color 0.16s;
+}
+
+@media (hover: hover) {
+  .ant-select.ant-select-outlined:hover:not(.ant-select-disabled, .ant-select-open) {
+    box-shadow: 0 3px 0 var(--pw-border-control);
+    transform: translateY(-1px);
+  }
+}
+
+.ant-select.ant-select-outlined.ant-select-open.ant-select-open.ant-select-open:not(
+    .ant-select-disabled
+  ) {
+  box-shadow: inset 0 0 0 0.5px var(--pw-ink);
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ant-btn.ant-btn,
+  .ant-select.ant-select-outlined {
+    transition: none;
+  }
+}

@@ -1,0 +1,303 @@
+.fold {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.3s var(--pw-ease),
+    opacity 0.3s;
+}
+
+.fold[data-closing='true'] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.fold[data-closing='true'] .banner {
+  min-height: 0;
+  padding-block: 0;
+  overflow: hidden;
+  border-block-width: 0;
+}
+
+.banner {
+  --key: var(--pw-key-neutral);
+  --key-edge: var(--pw-key-neutral-edge);
+
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 14px 12px 10px;
+  background: var(--pw-card);
+  border: 1px solid var(--pw-border);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgb(23 23 26 / 5%);
+  transition:
+    padding 0.3s var(--pw-ease),
+    border-color 0.3s;
+}
+
+.banner[data-kind='warning'] {
+  --key: var(--pw-key-warning);
+  --key-edge: var(--pw-warning);
+}
+
+.banner[data-kind='error'] {
+  --key: var(--pw-red);
+  --key-edge: var(--pw-red-edge);
+
+  border-color: var(--pw-red-banner-border);
+}
+
+.banner[data-kind='info'] {
+  --key: var(--pw-key-info);
+  --key-edge: var(--pw-key-info-edge);
+}
+
+.banner[data-kind='success'] {
+  --key: var(--pw-key-success);
+  --key-edge: var(--pw-key-success-edge);
+}
+
+.key {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  color: var(--pw-card);
+  background: var(--key);
+  border-radius: 13px;
+  box-shadow: 0 3px 0 var(--key-edge);
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.tick {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 14;
+  animation: draw 0.4s 0.1s var(--pw-ease) backwards;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 14;
+  }
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.text strong,
+.text span {
+  display: block;
+}
+
+.text strong {
+  font-weight: 600;
+}
+
+.text span {
+  font-size: 13px;
+  color: var(--pw-ink-muted);
+}
+
+.banner > :global(.ant-btn) {
+  flex: none;
+}
+
+.live {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--pw-ink-secondary);
+  white-space: nowrap;
+}
+
+@container (width <= 560px) {
+  .live {
+    display: none;
+  }
+}
+
+/* Gestures: still most of the time, one short move per cycle. */
+.key[data-icon='warning'] :global(.anticon) {
+  transform-origin: 50% 90%;
+  animation: shake 4.5s ease-in-out infinite;
+}
+
+.key[data-icon='stop'] :global(.anticon) {
+  animation: shake 5s ease-in-out infinite;
+}
+
+.key[data-icon='disconnect'] :global(.anticon) {
+  animation: flicker 3s ease-in-out infinite;
+}
+
+.key[data-icon='robot'] :global(.anticon) {
+  animation: nod 3.6s ease-in-out infinite;
+}
+
+.key[data-icon='tool'] :global(.anticon) {
+  transform-origin: 30% 70%;
+  animation: turn 4s ease-in-out infinite;
+}
+
+.key[data-icon='eye'] :global(.anticon) {
+  animation: blink 5s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+
+  76% {
+    transform: rotate(-13deg);
+  }
+
+  82% {
+    transform: rotate(11deg);
+  }
+
+  88% {
+    transform: rotate(-7deg);
+  }
+
+  94% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  55%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+
+  65% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+
+  75% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  85% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes nod {
+  0%,
+  100% {
+    transform: translateY(1px);
+  }
+
+  50% {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+}
+
+@keyframes turn {
+  0%,
+  50%,
+  100% {
+    transform: none;
+  }
+
+  62% {
+    transform: rotate(-24deg);
+  }
+
+  74% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  88%,
+  100% {
+    transform: none;
+  }
+
+  93% {
+    transform: scaleY(0.12);
+  }
+}
+
+/* Closed stack: each next banner shows only its bottom 8px, slightly narrower. */
+.stack {
+  padding: 0 0 10px;
+  margin: 0;
+  list-style: none;
+  interpolate-size: allow-keywords;
+}
+
+.stack > li {
+  position: relative;
+  z-index: calc(10 - var(--index));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition:
+    height 0.45s var(--pw-ease),
+    margin 0.45s var(--pw-ease),
+    transform 0.45s var(--pw-ease);
+}
+
+.stack > li + li {
+  height: 8px;
+  clip-path: inset(-20px -10px -10px); /* A taller banner must not show above the first. */
+  transform: scale(calc(1 - var(--index) * 0.035));
+  transform-origin: bottom;
+}
+
+.stack > li + li .banner > * {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.stack[data-open='true'] > li + li {
+  height: auto;
+  clip-path: none;
+  margin-top: 8px;
+  transform: none;
+}
+
+.stack[data-open='true'] > li + li .banner > * {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold,
+  .banner,
+  .key,
+  .key :global(.anticon),
+  .tick,
+  .stack > li,
+  .stack > li + li .banner > * {
+    transition: none;
+    animation: none;
+  }
+}

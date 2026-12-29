@@ -13,3 +13,19 @@ const WAREHOUSE_TIMEZONE = 'Asia/Ho_Chi_Minh'
 export function formatDateTime(isoDateTime: string): string {
   return dayjs(isoDateTime).tz(WAREHOUSE_TIMEZONE).format('DD/MM/YYYY HH:mm')
 }
+
+/** Day and month only, for places where the year is obvious. */
+export function formatDay(isoDateTime: string): string {
+  return dayjs(isoDateTime).tz(WAREHOUSE_TIMEZONE).format('DD/MM')
+}
+
+export function isToday(isoDateTime: string): boolean {
+  const now = dayjs().tz(WAREHOUSE_TIMEZONE)
+  return dayjs(isoDateTime).tz(WAREHOUSE_TIMEZONE).isSame(now, 'day')
+}
+
+/** Whole calendar days in warehouse time. Negative when `to` is earlier. */
+export function daysBetween(from: string, to: string): number {
+  const day = (value: string) => dayjs(value).tz(WAREHOUSE_TIMEZONE).format('YYYY-MM-DD')
+  return dayjs.utc(day(to)).diff(dayjs.utc(day(from)), 'day')
+}

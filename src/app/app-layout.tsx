@@ -1,31 +1,44 @@
 import { HomeOutlined } from '@ant-design/icons'
-import { Flex, Layout, Menu, Typography } from 'antd'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Outlet, useLocation } from 'react-router'
+import { Outlet } from 'react-router'
+import { AccountMenu } from '@/features/account/account-menu'
+import { SoundButton } from '@/shared/sound/sound-button'
+import styles from './app-layout.module.css'
+import { Sidebar } from './sidebar'
+
+/** Below this width the sidebar starts collapsed. */
+const NARROW_WIDTH = 1000
+/** Below this width the open sidebar covers the page, as in app-layout.module.css. */
+const PHONE_WIDTH = 640
 
 export function AppLayout() {
   const { t } = useTranslation()
-  const { pathname } = useLocation()
+  const [collapsed, setCollapsed] = useState(() => window.innerWidth <= NARROW_WIDTH)
 
-  const menuItems = [
-    { key: '/', icon: <HomeOutlined />, label: <Link to="/">{t('menu.home')}</Link> },
-  ]
+  const items = [{ path: '/', icon: <HomeOutlined />, label: t('menu.home') }]
+  const collapseOnPhone = () => {
+    if (window.innerWidth <= PHONE_WIDTH) setCollapsed(true)
+  }
 
   return (
-    <Layout style={{ minHeight: '100dvh' }}>
-      <Layout.Sider breakpoint="lg" collapsible theme="light">
-        <Menu mode="inline" selectedKeys={[pathname]} items={menuItems} />
-      </Layout.Sider>
-      <Layout>
-        <Layout.Header style={{ background: 'transparent', paddingInline: 24 }}>
-          <Flex align="center" style={{ height: '100%' }}>
-            <Typography.Text strong>{t('app.name')}</Typography.Text>
-          </Flex>
-        </Layout.Header>
-        <Layout.Content style={{ padding: 24 }}>
+    <div className={styles.shell} data-collapsed={collapsed}>
+      <Sidebar
+        items={items}
+        collapsed={collapsed}
+        onToggle={() => setCollapsed(!collapsed)}
+        onNavigate={collapseOnPhone}
+        footer={<AccountMenu collapsed={collapsed} />}
+      />
+      <div className={styles.page} onPointerDown={collapseOnPhone}>
+        <header className={styles.header}>
+          <span className={styles.name}>{t('app.name')}</span>
+          <SoundButton />
+        </header>
+        <main className={styles.content}>
           <Outlet />
-        </Layout.Content>
-      </Layout>
-    </Layout>
+        </main>
+      </div>
+    </div>
   )
 }

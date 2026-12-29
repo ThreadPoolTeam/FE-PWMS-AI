@@ -1,23 +1,173 @@
 {
-  "app": { "name": "PWMS-AI · Quản lý kho cảng" },
-  "menu": { "home": "Trang chủ" },
+  "app": {
+    "name": "PWMS-AI, quản lý kho cảng"
+  },
+  "menu": {
+    "label": "Điều hướng chính",
+    "collapse": "Thu gọn",
+    "expand": "Mở rộng",
+    "home": "Trang chủ"
+  },
   "home": {
     "title": "Trang chủ",
     "description": "Khung giao diện đã sẵn sàng. Các chức năng sẽ được thêm dần."
   },
   "status": {
     "backHome": "Về trang chủ",
-    "forbidden": {
-      "title": "Không có quyền truy cập",
-      "description": "Bạn không có quyền xem trang này."
-    },
-    "notFound": {
-      "title": "Không tìm thấy trang",
-      "description": "Đường dẫn không tồn tại hoặc đã thay đổi."
-    },
     "unexpected": {
       "title": "Đã có lỗi xảy ra",
       "description": "Vui lòng tải lại trang. Nếu vẫn lỗi, hãy báo quản trị viên."
+    },
+    "retry": "Thử lại",
+    "offline": {
+      "title": "Chưa có kết nối mạng",
+      "description": "Kiểm tra mạng rồi thử lại."
+    },
+    "400": {
+      "title": "Yêu cầu bị thiếu dữ liệu",
+      "description": "Máy chủ không đọc được phần vừa gửi. Quay lại và thử lần nữa."
+    },
+    "401": {
+      "title": "Phiên đăng nhập đã hết",
+      "description": "Đăng nhập lại để làm tiếp."
+    },
+    "405": {
+      "title": "Không làm được thao tác này",
+      "description": "Trang này chỉ cho xem, không cho gửi."
+    },
+    "406": {
+      "title": "Không mở được định dạng này",
+      "description": "Chọn định dạng khác rồi thử lần nữa."
+    },
+    "408": {
+      "title": "Chờ quá lâu không thấy trả lời",
+      "description": "Đường truyền chậm nên yêu cầu đã bị đóng lại."
+    },
+    "409": {
+      "title": "Có người vừa sửa chỗ này",
+      "description": "Tải lại để xem bản mới nhất."
+    },
+    "410": {
+      "title": "Trang này đã được gỡ",
+      "description": "Nội dung cũ không còn ở đây nữa."
+    },
+    "413": {
+      "title": "Tệp này quá lớn",
+      "description": "Tách tệp thành vài phần rồi tải lên lại."
+    },
+    "415": {
+      "title": "Chưa đọc được loại tệp này",
+      "description": "Dùng tệp theo mẫu của kho rồi thử lại."
+    },
+    "422": {
+      "title": "Còn chỗ chưa hợp lệ",
+      "description": "Quay lại và sửa ô được đánh dấu."
+    },
+    "429": {
+      "title": "Bạn gửi hơi nhanh",
+      "description": "Chờ một chút rồi làm tiếp."
+    },
+    "500": {
+      "title": "Máy chủ đang gặp lỗi",
+      "description": "Lỗi này do hệ thống, không phải do bạn."
+    },
+    "501": {
+      "title": "Tính năng này chưa có",
+      "description": "Phần này đang được làm."
+    },
+    "502": {
+      "title": "Các máy chủ chưa nói chuyện được",
+      "description": "Thường tự khỏi sau vài phút."
+    },
+    "503": {
+      "title": "Hệ thống đang bảo trì",
+      "description": "Chờ một chút rồi thử lại."
+    },
+    "504": {
+      "title": "Máy chủ trả lời quá chậm",
+      "description": "Yêu cầu đã tới nơi nhưng chưa có hồi âm."
+    },
+    "403": {
+      "title": "Không có quyền truy cập",
+      "description": "Bạn không có quyền xem trang này."
+    },
+    "404": {
+      "title": "Không tìm thấy trang",
+      "description": "Đường dẫn không tồn tại hoặc đã thay đổi."
+    }
+  },
+  "toast": {
+    "region": "Thông báo",
+    "success": "Thao tác thành công",
+    "successShort": "Thành công",
+    "error": "Thao tác không thành công",
+    "errorShort": "Không thành công",
+    "retry": "Thử lại",
+    "undo": "Hoàn tác",
+    "details": "Xem chi tiết",
+    "close": "Đóng thông báo",
+    "closeDetails": "Đóng",
+    "status": "Mã {{status}}.",
+    "time": "Lúc",
+    "requestId": "Mã yêu cầu",
+    "loading": "Đang xử lý"
+  },
+  "banner": {
+    "close": "Đóng dải báo",
+    "more": "Còn {{count}} tin nữa",
+    "less": "Thu gọn"
+  },
+  "sound": {
+    "mute": "Tắt âm thanh",
+    "unmute": "Bật âm thanh"
+  },
+  "account": {
+    "menu": "Tài khoản {{name}}",
+    "logout": "Đăng xuất"
+  },
+  "map": {
+    "label": "Sơ đồ kho",
+    "loading": "Đang mở sơ đồ",
+    "lot": "Lô {{code}}, {{goods}}, {{state}}",
+    "turnLeft": "Xoay trái",
+    "turnRight": "Xoay phải",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "locked": "Khóa",
+    "day": "Ngày",
+    "today": "Hôm nay",
+    "now": "Nay",
+    "filled": "{{percent}}% có hàng",
+    "play": "Chạy",
+    "pause": "Dừng",
+    "kind": {
+      "steel": "Thép",
+      "wood": "Gỗ",
+      "agri": "Nông sản",
+      "machine": "Máy móc",
+      "supplies": "Vật tư"
+    },
+    "state": {
+      "stored": "Đang lưu",
+      "reserved": "Giữ chỗ",
+      "locked": "Đang khóa",
+      "overdue": "Quá hạn",
+      "left": "Đã xuất"
+    },
+    "card": {
+      "place": "Vị trí",
+      "packages": "Số lượng",
+      "packageCount": "{{count}} kiện",
+      "area": "Diện tích",
+      "owner": "Chủ hàng",
+      "weight": "Khối lượng",
+      "tons": "{{value}} tấn",
+      "tiers": "{{count}} tầng",
+      "shape": "{{width}} nhân {{depth}} ô, {{tiers}} tầng",
+      "daysLeft": "Còn {{count}} ngày",
+      "daysOver": "Quá {{count}} ngày",
+      "arrivesToday": "Đến hôm nay",
+      "arrivesIn": "Đến sau {{count}} ngày"
     }
   }
 }
