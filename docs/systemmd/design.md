@@ -124,6 +124,7 @@ Mọi mã dùng chung `StatusPage` trong `src/app/status-pages.tsx`.
 - Con số tự diễn, tiêu đề và một câu giải thích nằm chính giữa màn hình. Nền là canvas chấm mờ, rải đều cả trang. Không có đường kẻ trang trí trên nền, quanh con số hay trong thẻ ở góc.
 - Mã lỗi, đường dẫn, mã yêu cầu và tất cả các nút nằm trong một thẻ cố định ở góc dưới bên trái. Không đặt nút hay mã ở chỗ khác. Góc phải để cho toast. Màn hẹp thì thẻ nằm dưới cùng.
 - Chỉ đặt nút làm được thật: thử lại, quay lại, đăng nhập lại, về trang chủ. Nút có ích nhất màu đỏ và đứng đầu. Tab vừa mở thì không có "Quay lại".
+- Mất mạng mà mở hoặc tải lại trang thì ứng dụng không chạy được, nên `public/sw.js` hiện `public/offline.html`. File này tự chứa mọi thứ và phải giống `StatusPage`. Sửa nó thì tăng số trong `sw.js`.
 
 ## Cần gì, dùng gì
 

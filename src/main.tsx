@@ -17,3 +17,8 @@ createRoot(rootElement).render(
     <App />
   </StrictMode>,
 )
+
+// Shows our own offline page instead of the one of the browser. Missing on plain http addresses.
+if ('serviceWorker' in navigator) {
+  void navigator.serviceWorker.register('/sw.js')
+}
