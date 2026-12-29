@@ -124,5 +124,50 @@
   "account": {
     "menu": "Tài khoản {{name}}",
     "logout": "Đăng xuất"
+  },
+  "map": {
+    "label": "Sơ đồ kho",
+    "loading": "Đang mở sơ đồ",
+    "lot": "Lô {{code}}, {{goods}}, {{state}}",
+    "turnLeft": "Xoay trái",
+    "turnRight": "Xoay phải",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "locked": "Khóa",
+    "day": "Ngày",
+    "today": "Hôm nay",
+    "now": "Nay",
+    "filled": "{{percent}}% có hàng",
+    "play": "Chạy",
+    "pause": "Dừng",
+    "kind": {
+      "steel": "Thép",
+      "wood": "Gỗ",
+      "agri": "Nông sản",
+      "machine": "Máy móc",
+      "supplies": "Vật tư"
+    },
+    "state": {
+      "stored": "Đang lưu",
+      "reserved": "Giữ chỗ",
+      "locked": "Đang khóa",
+      "overdue": "Quá hạn",
+      "left": "Đã xuất"
+    },
+    "card": {
+      "place": "Vị trí",
+      "packages": "Số lượng",
+      "packageCount": "{{count}} kiện",
+      "area": "Diện tích",
+      "owner": "Chủ hàng",
+      "weight": "Khối lượng",
+      "tons": "{{value}} tấn",
+      "tiers": "{{count}} tầng",
+      "shape": "{{width}} nhân {{depth}} ô, {{tiers}} tầng",
+      "daysLeft": "Còn {{count}} ngày",
+      "daysOver": "Quá {{count}} ngày",
+      "arrivesToday": "Đến hôm nay",
+      "arrivesIn": "Đến sau {{count}} ngày"
+    }
   }
 }

@@ -78,9 +78,17 @@ const listeners = new Set<() => void>()
 let enabled = localStorage.getItem(STORAGE_KEY) !== '0'
 let lastPlayed: { name?: SoundName; at: number } = { at: 0 }
 
+// Browsers block audio until the user has touched the page.
+const canPlay = () => enabled && navigator.userActivation?.hasBeenActive && 'AudioContext' in window
+
+/** A slider passing one step. The pitch rises with `position`, from 0 to 1. */
+export function playSlide(position: number) {
+  if (!canPlay()) return
+  playNote({ from: 262 * (1 + position), to: 256 * (1 + position), length: 0.06, volume: 0.09 })
+}
+
 export function playSound(name: SoundName) {
-  // Browsers block audio until the user has touched the page.
-  if (!enabled || !navigator.userActivation?.hasBeenActive || !('AudioContext' in window)) return
+  if (!canPlay()) return
   const now = performance.now()
   if (lastPlayed.name === name && now - lastPlayed.at < MIN_GAP_MS) return
   lastPlayed = { name, at: now }

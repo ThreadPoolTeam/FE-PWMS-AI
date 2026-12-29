@@ -27,7 +27,7 @@ function soundForInput(target: EventTarget | null): SoundName | undefined {
   if (target instanceof HTMLTextAreaElement) return 'key'
   if (!(target instanceof HTMLInputElement) || target.closest('.ant-segmented')) return
   if (target.type === 'checkbox' || target.type === 'radio') return target.checked ? 'on' : 'off'
-  return target.type === 'file' ? undefined : 'key'
+  return target.type === 'file' || target.type === 'range' ? undefined : 'key'
 }
 
 /** One place that gives every control its sound, so components do not have to. */

@@ -47,6 +47,24 @@ export const palette = {
   keyNeutral: '#5B5B66',
   keyNeutralEdge: '#3A3A42',
   redBannerBorder: '#F0C3CA',
+  // Warehouse map only.
+  lotSteel: '#7C97BC',
+  lotWood: '#D9A866',
+  lotAgri: '#84B59B',
+  lotMachine: '#A794CC',
+  lotSupplies: '#6FB3BD',
+  mapZone: '#F1F3F7',
+  mapDot: '#C5CBD8',
+  mapDoor: '#AEB6C6',
+  mapText: '#5F6577',
+  mapLotText: '#141824',
+  mapShade: '#28304A',
+  mapFloorShade: '#C9CED8',
+  mapFaded: '#EDF0F5',
+  mapCurve: '#B9B9C3',
+  mapCurveBg: '#EFEFF2',
+  mapCurvePast: '#F6D5DB',
+  mapGrid: '#D2D2DA',
 } as const
 
 /** Same colors as CSS variables (`--pw-red-edge`), for the CSS files. */
