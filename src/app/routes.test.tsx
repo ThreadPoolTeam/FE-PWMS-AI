@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { AppProviders } from './app-providers'
 import { routes } from './routes'
 
@@ -43,4 +43,14 @@ it('shows 404 for unknown paths and goes back home', async () => {
   expect(await screen.findByText('Không tìm thấy trang')).toBeVisible()
   await userEvent.click(screen.getByRole('button', { name: 'Về trang chủ' }))
   expect(await screen.findByRole('heading', { name: 'Trang chủ' })).toBeVisible()
+})
+
+it('shows the landing page without the app menu', async () => {
+  vi.stubGlobal('scrollTo', vi.fn<(x: number, y: number) => void>())
+  renderAt('/landing')
+
+  expect(await screen.findByRole('heading', { level: 1 }, { timeout: 5000 })).toHaveTextContent(
+    'Quản lý kho cho cảng biển',
+  )
+  expect(screen.queryByRole('button', { name: 'Thu gọn' })).not.toBeInTheDocument()
 })

@@ -1,0 +1,80 @@
+.header {
+  --link-x: clamp(12px, 0.95vw, 24px);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: clamp(60px, 4.4vw, 96px);
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+
+.header[data-raised] {
+  border-color: var(--pw-border);
+  background: var(--pw-card);
+}
+
+.brand {
+  color: var(--pw-ink);
+  font-size: clamp(23px, 1.5vw, 36px);
+  font-weight: 700;
+  line-height: 44px;
+  letter-spacing: -0.05em;
+}
+
+.header nav {
+  display: flex;
+  margin-left: clamp(14px, 2vw, 54px);
+}
+
+.header nav a {
+  position: relative;
+  padding: 12px var(--link-x);
+  color: var(--pw-ink-secondary);
+  font-size: clamp(14px, 0.84vw, 20px);
+  font-weight: 500;
+  transition: color 0.25s;
+}
+
+.header nav a::after {
+  position: absolute;
+  right: var(--link-x);
+  bottom: 7px;
+  left: var(--link-x);
+  height: 1.5px;
+  background: var(--pw-red);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 0.45s var(--pw-ease);
+}
+
+.header nav a[aria-current] {
+  color: var(--pw-ink);
+}
+
+.header nav a[aria-current]::after {
+  transform: none;
+  transform-origin: 0 50%;
+}
+
+@media (hover: hover) {
+  .header nav a:hover {
+    color: var(--pw-ink);
+  }
+}
+
+.login {
+  composes: dark from './button.module.css';
+  margin-left: auto;
+}
+
+@media (max-width: 960px) {
+  .header nav {
+    display: none;
+  }
+}

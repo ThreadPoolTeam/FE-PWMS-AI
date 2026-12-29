@@ -8,10 +8,6 @@
     "expand": "Mở rộng",
     "home": "Trang chủ"
   },
-  "home": {
-    "title": "Trang chủ",
-    "description": "Khung giao diện đã sẵn sàng. Các chức năng sẽ được thêm dần."
-  },
   "status": {
     "backHome": "Về trang chủ",
     "unexpected": {
@@ -169,5 +165,134 @@
       "arrivesToday": "Đến hôm nay",
       "arrivesIn": "Đến sau {{count}} ngày"
     }
+  },
+  "landing": {
+    "brand": "2TY",
+    "pageTitle": "2TY, phần mềm quản lý kho cho cảng biển",
+    "login": "Đăng nhập",
+    "navLabel": "Các phần của trang",
+    "nav": {
+      "features": "Tính năng",
+      "cargo": "Loại hàng",
+      "process": "Quy trình",
+      "faq": "Hỏi đáp"
+    },
+    "hero": {
+      "titleStart": "Quản lý kho",
+      "titleEnd": "cho cảng biển",
+      "description": "Xem kho còn trống chỗ nào, hàng đang nằm ở đâu và nên xếp lô sắp về vào đâu",
+      "action": "Xem tính năng",
+      "imageLabel": "Công ten nơ đỏ in chữ 2TY treo dưới móc cẩu",
+      "nextTitle": "Thay sổ tay và file Excel",
+      "nextDescription": "Vị trí hàng, tồn kho, phiếu nhập xuất và báo cáo nằm chung một chỗ. Nhân viên kho xác nhận tới đâu, số liệu cập nhật tới đó"
+    },
+    "features": {
+      "title": "Tính năng chính",
+      "map": {
+        "title": "Sơ đồ kho",
+        "description": "Xem từng khu, từng ô. Biết ngay chỗ nào trống, chỗ nào đang có hàng"
+      },
+      "placement": {
+        "title": "Gợi ý chỗ xếp",
+        "description": "AI đề xuất vài phương án cho lô hàng sắp về, kèm lý do để bạn so sánh"
+      },
+      "movement": {
+        "title": "Nhập và xuất kho",
+        "description": "Lập phiếu, duyệt, kiểm đếm và xác nhận trên cùng một hệ thống"
+      },
+      "stocktake": {
+        "title": "Kiểm kê",
+        "description": "Đếm hàng tại kho bằng máy tính bảng. Số lệch được ghi thành biên bản"
+      },
+      "report": {
+        "title": "Báo cáo",
+        "description": "Nhập, xuất, tồn và thời gian lưu kho. Tải về Excel khi cần"
+      }
+    },
+    "cargo": {
+      "title": "Xếp đúng theo từng loại hàng",
+      "description": "Trước khi gợi ý chỗ, 2TY kiểm tra kích thước, trọng lượng và ngày xuất của từng lô",
+      "steel": {
+        "title": "Thép cuộn",
+        "description": "Kiểm tra sức chịu tải của sàn"
+      },
+      "bags": {
+        "title": "Hàng bao",
+        "description": "Giới hạn số lớp xếp chồng"
+      },
+      "timber": {
+        "title": "Gỗ xẻ",
+        "description": "Chừa đủ lối cho xe nâng"
+      },
+      "drums": {
+        "title": "Thùng phuy",
+        "description": "Không xếp cạnh hàng kỵ nhau"
+      }
+    },
+    "process": {
+      "title": "Từ lúc báo hàng\nđến khi vào kho",
+      "declare": {
+        "title": "Khai báo lô hàng",
+        "description": "Nhập loại hàng, số kiện, kích thước và ngày dự kiến đến"
+      },
+      "choose": {
+        "title": "Chọn chỗ xếp",
+        "description": "So sánh các phương án được gợi ý, chỉnh lại nếu cần"
+      },
+      "approve": {
+        "title": "Duyệt",
+        "description": "Người có thẩm quyền duyệt. Chỗ đó được giữ cho lô hàng"
+      },
+      "store": {
+        "title": "Đưa hàng vào kho",
+        "description": "Nhân viên kho kiểm đếm, xếp hàng rồi xác nhận trên máy tính bảng"
+      }
+    },
+    "faq": {
+      "title": "Hỏi đáp",
+      "audience": {
+        "question": "2TY dành cho ai?",
+        "answer": "Dành cho bộ phận khai thác, quản lý và nhân viên kho của cảng"
+      },
+      "ai": {
+        "question": "AI có tự quyết định chỗ xếp không?",
+        "answer": "Không. AI chỉ gợi ý, còn người phụ trách sẽ chọn và duyệt"
+      },
+      "install": {
+        "question": "Có cần cài phần mềm không?",
+        "answer": "Không. Bạn mở 2TY bằng trình duyệt trên máy tính hoặc máy tính bảng"
+      },
+      "account": {
+        "question": "Làm sao để có tài khoản?",
+        "answer": "Quản trị viên của đơn vị bạn tạo tài khoản. Bạn sẽ nhận email để đặt mật khẩu"
+      },
+      "privacy": {
+        "question": "Thông tin khách hàng có được bảo vệ không?",
+        "answer": "Có. Mỗi người chỉ xem được kho mình phụ trách. Tên khách và điều khoản hợp đồng được che trước khi gửi tới dịch vụ AI bên ngoài"
+      },
+      "dangerous": {
+        "question": "Có quản lý hàng nguy hiểm không?",
+        "answer": "Hiện chưa. 2TY chỉ hỗ trợ hàng thông thường"
+      }
+    },
+    "closing": {
+      "title": "Đã có tài khoản?",
+      "description": "Nếu chưa, hãy nhờ quản trị viên của đơn vị bạn tạo giúp"
+    },
+    "footer": {
+      "description": "Phần mềm quản lý kho cho cảng biển, từ lúc báo hàng đến khi xuất kho",
+      "page": "Tìm hiểu",
+      "account": "Tài khoản",
+      "getAccount": "Cách có tài khoản",
+      "privacy": "Bảo vệ thông tin",
+      "devices": "Dùng trên",
+      "devicesDescription": "Máy tính và máy tính bảng, mở bằng trình duyệt",
+      "copyright": "© {{year}} 2TY",
+      "backToTop": "Lên đầu trang"
+    }
+  },
+  "home": {
+    "title": "Trang chủ",
+    "description": "Khung giao diện đã sẵn sàng. Các chức năng sẽ được thêm dần."
   }
 }

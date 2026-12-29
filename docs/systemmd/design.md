@@ -49,7 +49,7 @@ Hiện đại, tinh gọn, bo tròn nhẹ: hơi mềm nhưng vẫn chắc. Trôn
 - Dấu ấn riêng là **ô vuông nhỏ bo góc**: chấm trạng thái, loader, đếm giờ, đếm kiện. Không dùng chấm tròn.
 - Icon chỉ lấy từ `@ant-design/icons` kiểu Outlined. Riêng mũi tên mở, thu gọn, chuyển trang, hoàn tác dùng nét tròn đầu như ở `#icon`. Loại hàng không có icon.
 - Chuyển động ngắn, chỉ để đáp lại thao tác, và chỗ nào bấm được cũng phải có. Chỉ phần thay đổi mới động, không dựng lại cả khối. Tôn trọng `prefers-reduced-motion`.
-- Chữ ngắn, bắt đầu bằng động từ, viết hoa chữ đầu câu. Không IN HOA cả nhãn, không dấu chấm than, không gạch dài, không dấu chấm giữa dòng.
+- Chữ ngắn, bắt đầu bằng động từ, viết hoa chữ đầu câu. Không IN HOA cả nhãn, không dấu chấm than, không gạch dài, không dấu chấm giữa dòng. Tiêu đề, mô tả ngắn, nhãn và thông báo không có dấu chấm ở cuối.
 
 ### Màu
 
@@ -95,6 +95,15 @@ Ant Design tô mục đang chọn bằng `colorPrimary`. Ở đây mục đang c
 | Quản trị                        | `phan-quyen`, `ma-tran`, `dich-vu`, `tac-vu`                                                               |
 | Trợ lý AI                       | `chat`, `khai-bao`                                                                                         |
 | Mọi trang có tải dữ liệu        | `skeleton` khi tải lần đầu, `trong-loi` khi trống hoặc lỗi, `dai-bao` khi mất kết nối, `toast` báo kết quả |
+
+## Trang giới thiệu
+
+`/landing` là ngoại lệ được Camellya duyệt. Trang này có nút, cỡ chữ và chuyển động riêng, nằm trong `src/features/landing/`. Không dùng chúng ở trang khác, và không lấy trang này làm mẫu cho màn hình trong ứng dụng.
+
+- Vẫn theo màu trong `theme.ts` và font Be Vietnam Pro.
+- Rê vào nút thì màu thứ hai dâng từ dưới lên phủ kín nút trong 600ms, chữ đứng yên và luôn màu trắng. Phủ xong thì đổi luôn màu nền bên dưới để không lộ viền màu cũ.
+- Chuyển động đi theo vị trí cuộn, cuộn ngược thì chạy ngược. Mọi chuyển động đăng ký qua `motion/stage.ts`, không tự gọi `requestAnimationFrame`, để trang đứng yên thì không tốn CPU.
+- Không thêm khách hàng, số liệu, giá hay thông tin liên hệ chưa có thật.
 
 ## Cần gì, dùng gì
 
