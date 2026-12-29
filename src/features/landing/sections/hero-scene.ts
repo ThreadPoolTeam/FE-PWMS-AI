@@ -1,8 +1,8 @@
-import type { ContainerFrames } from '../motion/container-frames'
-import { CONTAINER_RATIO, controlContainer } from '../motion/crane-container'
-import { NARROW, styleWriter } from '../motion/dom'
-import { clamp01, lerp, smoothRange } from '../motion/math'
-import type { Scene, Stage, View } from '../motion/stage'
+import type { ContainerFrames } from '@/features/landing/motion/container-frames'
+import { CONTAINER_RATIO, controlContainer } from '@/features/landing/motion/crane-container'
+import { NARROW, styleWriter } from '@/features/landing/motion/dom'
+import { clamp01, lerp, smoothRange } from '@/features/landing/motion/math'
+import type { Scene, Stage, View } from '@/features/landing/motion/stage'
 
 interface HeroElements {
   section: HTMLElement

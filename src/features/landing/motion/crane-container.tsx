@@ -1,6 +1,6 @@
 import type { Ref } from 'react'
-import ropes from '../images/container/ropes.png'
-import shadow from '../images/container/shadow.avif'
+import ropes from '@/features/landing/images/container/ropes.png'
+import shadow from '@/features/landing/images/container/shadow.avif'
 import type { ContainerFrames } from './container-frames'
 import styles from './crane-container.module.css'
 import { styleWriter } from './dom'

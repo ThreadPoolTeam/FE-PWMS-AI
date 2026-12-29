@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { pageTop } from '../motion/dom'
-import type { Stage } from '../motion/stage'
+import { pageTop } from '@/features/landing/motion/dom'
+import type { Stage } from '@/features/landing/motion/stage'
 import styles from './landing-header.module.css'
 import { SECTION_IDS, type JumpTo, type SectionId } from './section-ids'
 

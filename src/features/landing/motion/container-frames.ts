@@ -1,5 +1,5 @@
-import largeUrl from '../images/container/large.bin?url'
-import smallUrl from '../images/container/small.bin?url'
+import largeUrl from '@/features/landing/images/container/large.bin?url'
+import smallUrl from '@/features/landing/images/container/small.bin?url'
 import { NARROW } from './dom'
 import { readFramePack } from './frame-pack'
 
