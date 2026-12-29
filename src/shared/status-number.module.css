@@ -1,0 +1,167 @@
+@property --lens-x {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --lens-y {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.number {
+  display: block;
+  width: min(100%, var(--width) * var(--status-scale, 1) * 1px);
+  overflow: visible;
+  font-size: 133.3px;
+  font-weight: 700;
+  user-select: none;
+  fill: var(--pw-ink);
+}
+
+.number g,
+.number circle {
+  transform-box: view-box;
+}
+
+.white {
+  fill: var(--pw-card);
+}
+
+.red {
+  fill: var(--pw-red);
+}
+
+.muted {
+  fill: var(--pw-number-muted);
+}
+
+.outlined {
+  stroke: var(--pw-card);
+  stroke-width: 2.4;
+  paint-order: stroke;
+}
+
+.barrier {
+  transform-origin: -18px 54px;
+  animation: barrier 9s infinite;
+}
+
+@keyframes barrier {
+  0%,
+  30%,
+  41%,
+  88%,
+  96%,
+  100% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+  36% {
+    transform: rotate(-2.5deg);
+  }
+
+  62%,
+  72% {
+    transform: rotate(-13deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+  92% {
+    transform: rotate(-1.6deg);
+  }
+}
+
+.slide {
+  transform: translate(-20px, 3.2px);
+  animation: slide 9s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+@keyframes slide {
+  0%,
+  16%,
+  92%,
+  100% {
+    transform: none;
+  }
+
+  22%,
+  30% {
+    transform: translate(-3px, 0.48px);
+  }
+
+  50% {
+    transform: translate(-20px, 3.2px);
+  }
+
+  72% {
+    transform: translate(-22px, 3.52px);
+  }
+}
+
+/* Two sine moves, one twice as fast, trace a figure eight over the digits. */
+.lens {
+  --lens-x: calc(var(--reach) * 0.55);
+  --lens-y: 13px;
+
+  animation:
+    lens-x 7.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
+    lens-y 3.75s -1.875s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+
+@keyframes lens-x {
+  from {
+    --lens-x: calc(var(--reach) * -1);
+  }
+
+  to {
+    --lens-x: var(--reach);
+  }
+}
+
+@keyframes lens-y {
+  from {
+    --lens-y: -15px;
+  }
+
+  to {
+    --lens-y: 15px;
+  }
+}
+
+.lensMove {
+  transform: translate(var(--lens-x), var(--lens-y));
+}
+
+/* Scales around the lens center, wherever the lens is. */
+.magnified {
+  transform: translate(calc(var(--lens-x) * -0.22), calc(var(--lens-y) * -0.22)) scale(1.22);
+}
+
+.handle,
+.handleGap,
+.ring {
+  fill: none;
+  stroke: var(--pw-red);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.handleGap {
+  stroke: var(--pw-card);
+  stroke-width: 13;
+}
+
+.ring {
+  stroke-width: 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barrier,
+  .slide,
+  .lens {
+    animation: none;
+  }
+}

@@ -1,6 +1,13 @@
 {
-  "app": { "name": "PWMS-AI, quản lý kho cảng" },
-  "menu": { "home": "Trang chủ" },
+  "app": {
+    "name": "PWMS-AI, quản lý kho cảng"
+  },
+  "menu": {
+    "label": "Điều hướng chính",
+    "collapse": "Thu gọn",
+    "expand": "Mở rộng",
+    "home": "Trang chủ"
+  },
   "home": {
     "title": "Trang chủ",
     "description": "Khung giao diện đã sẵn sàng. Các chức năng sẽ được thêm dần."

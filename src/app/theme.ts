@@ -32,6 +32,17 @@ export const palette = {
   redSoftEdge: '#EFC6CD',
   field: '#F8F8F9',
   fieldError: '#FFF9FA',
+  dark: '#26262B',
+  numberMuted: '#DEDEE4',
+  // Bottom edge of the toast and colored keys of the banner. Not for anything else.
+  keyWarning: '#D08A1E',
+  keyInfo: '#3B72C4',
+  keyInfoEdge: '#234C8C',
+  keySuccess: '#2C8A5B',
+  keySuccessEdge: '#17502F',
+  keyNeutral: '#5B5B66',
+  keyNeutralEdge: '#3A3A42',
+  redBannerBorder: '#F0C3CA',
 } as const
 
 /** Same colors as CSS variables (`--pw-red-edge`), for the CSS files. */
