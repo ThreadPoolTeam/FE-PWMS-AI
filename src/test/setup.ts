@@ -15,3 +15,10 @@ window.matchMedia = (query) => ({
   removeEventListener: () => {},
   dispatchEvent: () => false,
 })
+
+// jsdom has no ResizeObserver, which Ant Design needs for dialogs and long text.
+window.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}

@@ -4,6 +4,7 @@ import viVN from 'antd/locale/vi_VN'
 import { useState, type ReactNode } from 'react'
 import '@/shared/date'
 import '@/shared/i18n'
+import { ToastProvider } from '@/shared/toast/toast-provider'
 import { createQueryClient } from './query-client'
 import { paletteCss, theme } from './theme'
 
@@ -16,7 +17,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
         {paletteCss}
       </style>
       <AntdApp>
-        <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+        <ToastProvider>
+          <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+        </ToastProvider>
       </AntdApp>
     </ConfigProvider>
   )

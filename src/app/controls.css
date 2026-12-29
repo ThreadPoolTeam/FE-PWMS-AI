@@ -10,6 +10,10 @@
   --edge-color: var(--pw-red-edge);
 }
 
+.ant-btn-variant-solid.ant-btn-color-default {
+  --edge-color: var(--pw-dark-edge);
+}
+
 .ant-btn-variant-outlined.ant-btn-color-dangerous {
   --edge-color: var(--pw-red-soft-edge);
 }

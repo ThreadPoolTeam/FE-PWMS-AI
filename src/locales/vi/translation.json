@@ -26,5 +26,25 @@
       "title": "Đã có lỗi xảy ra",
       "description": "Vui lòng tải lại trang. Nếu vẫn lỗi, hãy báo quản trị viên."
     }
+  },
+  "toast": {
+    "region": "Thông báo",
+    "success": "Thao tác thành công",
+    "successShort": "Thành công",
+    "error": "Thao tác không thành công",
+    "errorShort": "Không thành công",
+    "retry": "Thử lại",
+    "undo": "Hoàn tác",
+    "details": "Xem chi tiết",
+    "close": "Đóng thông báo",
+    "closeDetails": "Đóng",
+    "status": "Mã {{status}}.",
+    "time": "Lúc",
+    "requestId": "Mã yêu cầu"
+  },
+  "banner": {
+    "close": "Đóng dải báo",
+    "more": "Còn {{count}} tin nữa",
+    "less": "Thu gọn"
   }
 }

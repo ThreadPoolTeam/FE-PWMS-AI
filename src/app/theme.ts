@@ -33,6 +33,8 @@ export const palette = {
   field: '#F8F8F9',
   fieldError: '#FFF9FA',
   dark: '#26262B',
+  darkHover: '#34343B',
+  darkEdge: '#050506',
   numberMuted: '#DEDEE4',
   // Bottom edge of the toast and colored keys of the banner. Not for anything else.
   keyWarning: '#D08A1E',
@@ -97,6 +99,9 @@ export const theme: ThemeConfig = {
     colorErrorText: palette.redText,
     colorErrorBg: palette.redBg,
     colorErrorBorder: palette.redBg,
+    colorBgSolid: palette.dark,
+    colorBgSolidHover: palette.darkHover,
+    colorBgSolidActive: palette.ink,
     colorSuccess: palette.success,
     colorSuccessText: palette.success,
     colorSuccessBg: palette.successBg,

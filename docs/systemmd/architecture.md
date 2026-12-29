@@ -23,5 +23,5 @@ Oxlint chỉ kiểm phần của `shared`. Các dòng còn lại phải tự ki�
 ## Thêm chức năng mới
 
 1. Tạo `src/features/<tên>/` với trang, form và file `<tên>-api.ts`.
-2. Thêm đường dẫn vào `src/app/routes.tsx`, menu vào `src/app/app-layout.tsx`.
+2. Thêm đường dẫn vào `src/app/routes.tsx`, menu vào mảng `items` trong `src/app/app-layout.tsx`.
 3. Thêm chữ hiển thị vào `src/locales/vi/translation.json`.
