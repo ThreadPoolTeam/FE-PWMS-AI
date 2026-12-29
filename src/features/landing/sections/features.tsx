@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { pageTop } from '../motion/dom'
-import { clamp01 } from '../motion/math'
-import { RevealHeading } from '../motion/reveal-heading'
-import type { Stage } from '../motion/stage'
+import { pageTop } from '@/features/landing/motion/dom'
+import { clamp01 } from '@/features/landing/motion/math'
+import { RevealHeading } from '@/features/landing/motion/reveal-heading'
+import type { Stage } from '@/features/landing/motion/stage'
 import styles from './features.module.css'
 
 const FEATURES = ['map', 'placement', 'movement', 'stocktake', 'report'] as const

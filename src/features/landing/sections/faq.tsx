@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { RevealHeading } from '../motion/reveal-heading'
-import type { Stage } from '../motion/stage'
+import { RevealHeading } from '@/features/landing/motion/reveal-heading'
+import type { Stage } from '@/features/landing/motion/stage'
 import styles from './faq.module.css'
 
 const QUESTIONS = ['audience', 'ai', 'install', 'account', 'privacy', 'dangerous'] as const

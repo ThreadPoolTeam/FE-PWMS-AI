@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { NARROW, pageTop, styleWriter } from '../motion/dom'
-import { easeOut } from '../motion/math'
-import { RevealHeading } from '../motion/reveal-heading'
-import type { Stage } from '../motion/stage'
+import { NARROW, pageTop, styleWriter } from '@/features/landing/motion/dom'
+import { easeOut } from '@/features/landing/motion/math'
+import { RevealHeading } from '@/features/landing/motion/reveal-heading'
+import type { Stage } from '@/features/landing/motion/stage'
 import styles from './process.module.css'
 
 const STEPS = ['declare', 'choose', 'approve', 'store'] as const
