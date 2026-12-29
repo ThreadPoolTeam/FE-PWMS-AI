@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { ContainerFrames } from '@/features/landing/motion/container-frames'
-import { CraneContainer } from '@/features/landing/motion/crane-container'
+import type { ContainerFrames } from '@/features/landing/container/container-frames'
+import { CraneContainer } from '@/features/landing/container/crane-container'
 import type { Stage } from '@/features/landing/motion/stage'
+import type { JumpTo } from '@/features/landing/section-ids'
 import { createHeroScene } from './hero-scene'
 import styles from './hero.module.css'
-import type { JumpTo } from './section-ids'
 
 interface HeroProps {
   stage: Stage

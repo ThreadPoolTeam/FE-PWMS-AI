@@ -1,5 +1,5 @@
-import type { ContainerFrames } from '@/features/landing/motion/container-frames'
-import { CONTAINER_RATIO, controlContainer } from '@/features/landing/motion/crane-container'
+import type { ContainerFrames } from '@/features/landing/container/container-frames'
+import { CONTAINER_RATIO, controlContainer } from '@/features/landing/container/crane-container'
 import { NARROW, styleWriter } from '@/features/landing/motion/dom'
 import { clamp01, lerp, smoothRange } from '@/features/landing/motion/math'
 import type { Scene, Stage, View } from '@/features/landing/motion/stage'

@@ -1,9 +1,9 @@
 import type { Ref } from 'react'
 import ropes from '@/features/landing/images/container/ropes.png'
 import shadow from '@/features/landing/images/container/shadow.avif'
+import { styleWriter } from '@/features/landing/motion/dom'
 import type { ContainerFrames } from './container-frames'
 import styles from './crane-container.module.css'
-import { styleWriter } from './dom'
 
 /** Height divided by width of every picture in `images/container`. */
 export const CONTAINER_RATIO = 1152 / 1358

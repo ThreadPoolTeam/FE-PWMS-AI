@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { SECTION_IDS, type JumpTo } from '@/features/landing/section-ids'
 import styles from './landing-footer.module.css'
-import { SECTION_IDS, type JumpTo } from './section-ids'
 
 const YEAR = new Date().getFullYear()
 
