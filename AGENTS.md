@@ -18,7 +18,7 @@ Quy ước API nằm ở repo backend: [docs/systemmd/api.md](https://github.com
 
 SRS và SDS là tài liệu tham khảo, không phải luật. Khi chúng khác `docs/systemmd/`, theo `docs/systemmd/`.
 
-Skill dùng chung nằm trong `.agents/skills/`. Skill nào trái với file này, ví dụ chỗ lưu kế hoạch, thì theo file này.
+Skill nào trái với file này, ví dụ chỗ lưu kế hoạch, thì theo file này.
 
 ## Dừng lại và hỏi
 
