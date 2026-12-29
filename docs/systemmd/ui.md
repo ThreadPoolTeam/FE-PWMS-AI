@@ -3,7 +3,8 @@
 Hình dáng, màu và cách phản hồi theo [design.md](design.md), bắt buộc đọc trước. File này chỉ ghi quy ước code.
 
 - Dựng bằng component của Ant Design, chỉnh cho giống thư viện mẫu. Chỉ tự viết khi component có trong thư viện mẫu mà Ant Design không có. Không thêm thư viện giao diện khác.
-- Màu, font, bo góc chỉnh ở `src/app/theme.ts`, không ghi cứng mã màu trong component.
+- Màu, cỡ chữ, bo góc nằm ở `src/app/theme.ts`, không ghi cứng mã màu trong component. Cần màu trong code thì lấy qua `theme.useToken()` của Ant Design.
+- Font nằm sẵn trong `src/app/fonts/`, không nạp từ mạng ngoài. `src/app/global.css` chỉ chứa thứ Ant Design không có token.
 - Mọi chữ hiển thị lấy qua `t()`, không viết thẳng trong component.
 - Ngày giờ hiển thị bằng `formatDateTime()`, luôn theo giờ của kho.
 - Thông báo và hộp thoại lấy từ `App.useApp()`, không gọi `message` hay `Modal.confirm` trực tiếp, để nhận đúng theme.

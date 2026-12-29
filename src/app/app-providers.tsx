@@ -5,13 +5,16 @@ import { useState, type ReactNode } from 'react'
 import '@/shared/date'
 import '@/shared/i18n'
 import { createQueryClient } from './query-client'
-import { theme } from './theme'
+import { paletteCss, theme } from './theme'
 
 export function AppProviders({ children }: { children: ReactNode }) {
   const [queryClient] = useState(createQueryClient)
 
   return (
-    <ConfigProvider locale={viVN} theme={theme}>
+    <ConfigProvider locale={viVN} theme={theme} wave={{ disabled: true }}>
+      <style href="palette" precedence="default">
+        {paletteCss}
+      </style>
       <AntdApp>
         <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
       </AntdApp>
