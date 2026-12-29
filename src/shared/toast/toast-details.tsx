@@ -1,7 +1,7 @@
 import { Button, Modal, Typography } from 'antd'
 import { useTranslation } from 'react-i18next'
 import { formatDateTime } from '@/shared/date'
-import { StatusNumber } from '@/shared/status-number'
+import { StatusNumber } from '@/shared/status-number/status-number'
 import type { ToastData } from './toast-context'
 import { toastIcons } from './toast-icon'
 import styles from './toast.module.css'

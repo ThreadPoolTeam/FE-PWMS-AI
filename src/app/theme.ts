@@ -36,6 +36,7 @@ export const palette = {
   darkHover: '#34343B',
   darkEdge: '#050506',
   numberMuted: '#DEDEE4',
+  numberDash: '#8C8C96',
   // Bottom edge of the toast and colored keys of the banner. Not for anything else.
   keyWarning: '#D08A1E',
   keyInfo: '#3B72C4',

@@ -32,3 +32,10 @@
   color: var(--pw-ink-secondary);
   text-wrap: balance;
 }
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
