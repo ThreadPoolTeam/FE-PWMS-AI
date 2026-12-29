@@ -15,7 +15,7 @@
 
 - Trang giới thiệu có nút, cỡ chữ và chuyển động riêng, khác thư viện mẫu. Xem mục "Trang giới thiệu" trong `design.md`.
 - Tên hiển thị trên trang này là 2TY, chưa có logo. Phần còn lại của ứng dụng vẫn là PWMS-AI.
-- Container là bộ ảnh dựng sẵn theo góc, không dùng Three.js, để máy yếu vẫn mượt.
+- Container là bộ ảnh dựng sẵn theo góc, không dùng Three.js, để máy yếu vẫn mượt. Mỗi cỡ màn hình gộp thành một file bằng `scripts/pack-frames.mjs`, nên chỉ tốn một yêu cầu thay vì 63.
 
 ## Còn lại
 

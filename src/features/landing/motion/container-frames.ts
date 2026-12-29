@@ -1,24 +1,11 @@
+import largeUrl from '../images/container/large.bin?url'
+import smallUrl from '../images/container/small.bin?url'
 import { NARROW } from './dom'
+import { readFramePack } from './frame-pack'
 
-const sorted = (files: Record<string, string>) =>
-  Object.keys(files)
-    .sort()
-    .map((path) => files[path] ?? '')
-
-const LARGE = sorted(
-  import.meta.glob<string>('../images/container/large/*.avif', {
-    eager: true,
-    query: '?url',
-    import: 'default',
-  }),
-)
-const SMALL = sorted(
-  import.meta.glob<string>('../images/container/small/*.avif', {
-    eager: true,
-    query: '?url',
-    import: 'default',
-  }),
-)
+/** How many pictures each file holds. */
+const LARGE = { url: largeUrl, count: 63 }
+const SMALL = { url: smallUrl, count: 32 }
 
 /** Every fourth picture stays decoded, so fast scrolling always has one close enough. */
 const KEEP_EVERY = 4
@@ -35,8 +22,8 @@ interface Frame {
  * the current angle are decoded, because all of them together would take over 200 MB.
  */
 export function createContainerFrames(onChange: () => void) {
-  const urls = window.innerWidth <= NARROW ? SMALL : LARGE
-  const frames: Frame[] = urls.map(() => ({}))
+  const { url, count } = window.innerWidth <= NARROW ? SMALL : LARGE
+  const frames: Frame[] = Array.from({ length: count }, () => ({}))
   let focused = 0
   let running = false
 
@@ -56,41 +43,32 @@ export function createContainerFrames(onChange: () => void) {
     onChange()
   }
 
-  const load = async (index: number, signal: AbortSignal) => {
-    const frame = frames[index]
-    const url = urls[index]
-    if (!frame || !url) return
+  const load = async (signal: AbortSignal) => {
+    // React runs effects twice in development. Waiting a moment skips the download that it drops.
+    await Promise.resolve()
+    if (signal.aborted) return
     try {
       const response = await fetch(url, { signal })
-      if (!response.ok) return
-      frame.blob = await response.blob()
-      if (wanted(index)) await decode(frame, index)
+      if (!response.ok || !response.body) return
+      await readFramePack(response.body, (index, blob) => {
+        const frame = frames[index]
+        if (!frame || signal.aborted) return
+        frame.blob = blob
+        if (wanted(index)) void decode(frame, index)
+      })
     } catch {
-      // The picture is decoration and `nearest` falls back to its neighbor.
-    }
-  }
-
-  const loadAll = async (signal: AbortSignal) => {
-    await load(0, signal)
-    // Coarse steps first, so turning works long before the last file arrives.
-    for (const step of [8, 4, 2, 1]) {
-      const batch = urls.map((_, index) => index)
-      await Promise.all(
-        batch
-          .filter((index) => index % step === 0 && !frames[index]?.blob)
-          .map((index) => load(index, signal)),
-      )
+      // The pictures are decoration and `nearest` falls back to the ones that did arrive.
     }
   }
 
   return {
-    last: urls.length - 1,
+    last: count - 1,
 
     start() {
       if (typeof createImageBitmap === 'undefined') return () => {}
       const controller = new AbortController()
       running = true
-      void loadAll(controller.signal)
+      void load(controller.signal)
 
       return () => {
         running = false
