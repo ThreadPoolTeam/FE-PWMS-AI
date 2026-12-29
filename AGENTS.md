@@ -62,7 +62,7 @@ Skill nào trái với file này, ví dụ chỗ lưu kế hoạch, thì theo fi
 2. `npm test` qua. Chức năng mới có test kèm theo.
 3. Đã mở trình duyệt thử màn hình bị ảnh hưởng, gồm cả lúc đang tải, không có dữ liệu và lỗi.
 4. Đụng tới giao diện thì đã qua hết mục "Trước khi báo xong" trong `docs/systemmd/design.md`.
-5. Tự đọc lại toàn bộ thay đổi: không có file thừa, bí mật hay phần ngoài yêu cầu.
+5. Tự đọc lại toàn bộ thay đổi: không có file thừa, bí mật hay phần ngoài yêu cầu. File nào cũng nằm đúng chỗ theo mục "Quy định thư mục" trong `docs/systemmd/architecture.md`.
 6. Đổi quy ước nào trong `docs/systemmd/` thì sửa file đó trong cùng commit. Tính năng theo đúng quy ước cũ thì không cần sửa.
 7. PR đáng kể có một nhật ký mới trong `docs/journals/`, viết theo mẫu ở `docs/journals/README.md`.
 
