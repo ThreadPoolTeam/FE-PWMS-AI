@@ -22,6 +22,11 @@
   --base: var(--pw-info);
 }
 
+.item[data-kind='loading'],
+.badge[data-kind='loading'] {
+  --base: var(--pw-key-neutral-edge);
+}
+
 .item[data-kind='success'],
 .badge[data-kind='success'] {
   --base: var(--pw-success);
@@ -206,6 +211,24 @@
   white-space: nowrap;
 }
 
+.countdown[data-running='true'] i {
+  animation: run 1.8s calc(var(--place) * 110ms) linear infinite backwards;
+}
+
+@keyframes run {
+  0%,
+  34%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.7);
+  }
+
+  14% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Details dialog */
 
 .details :global(.ant-modal-title) {
@@ -314,7 +337,8 @@
   .item,
   .card,
   .icon,
-  .countdown i {
+  .countdown i,
+  .countdown[data-running='true'] i {
     transition: none;
     animation: none;
   }

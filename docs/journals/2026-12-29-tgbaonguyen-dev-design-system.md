@@ -10,7 +10,9 @@
 - Điền `theme.ts` theo thiết kế: màu, cỡ chữ, bo góc, kích thước, kiểu riêng của từng component.
 - Đưa font Be Vietnam Pro vào repo, không tải từ mạng ngoài.
 - Nút nhích lên khi rê, lún khi bấm. Ô nhập lõm xuống, dropdown nổi như nút.
-- Làm lại thanh bên và trang lỗi theo mẫu. Thêm toast và dải báo dùng chung.
+- Làm lại thanh bên và 19 trang lỗi theo mẫu. Thêm toast và dải báo dùng chung.
+- Thanh bên hiện người đang đăng nhập và nút đăng xuất, lấy từ `/profile`.
+- Thêm âm thanh cho thao tác, tạo bằng Web Audio nên không cần package hay tệp tiếng. Có nút tắt ở đầu trang.
 - Thêm test báo lỗi khi màu chính, font hoặc cỡ chuẩn bị đổi.
 
 ## Đã chốt
@@ -21,7 +23,6 @@
 
 ## Còn lại
 
-- Thanh bên chưa có nút đổi kho và người dùng, chờ chức năng đăng nhập.
-- Số trên trang lỗi mới động ở 403, 404 và 500. Mã khác hiện số đứng yên.
-- Toast chưa có kiểu đang tải, làm khi có việc chạy lâu đầu tiên.
-- Chưa chọn cách làm âm thanh, sơ đồ 2D và 3D.
+- Chưa có nút đổi kho vì backend chưa có API kho.
+- Chưa có trang đăng nhập, nên chưa thử nút tài khoản với backend thật.
+- Chưa chọn thư viện cho sơ đồ 2D và 3D.

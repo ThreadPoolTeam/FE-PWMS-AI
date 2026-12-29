@@ -16,11 +16,22 @@ export type ToastOptions = {
 /** `task` names what the user did, such as "Lưu phiếu nhập PN-0231". */
 type ShowToast = (task: string, options?: ToastOptions) => void
 
-export type ToastApi = Record<ToastKind, ShowToast>
+/** A toast that stays until the work ends, then turns into the result in the same place. */
+export type LoadingToast = {
+  progress: (percent: number) => void
+  success: (options?: ToastOptions) => void
+  error: (options?: ToastOptions) => void
+}
+
+export type ToastApi = Record<ToastKind, ShowToast> & {
+  loading: (task: string) => LoadingToast
+}
 
 export type ToastData = Omit<ToastOptions, 'error'> & {
   id: number
-  kind: ToastKind
+  kind: ToastKind | 'loading'
+  /** 0 to 100, only while loading and only when it can be measured. */
+  percent?: number
   task: string
   shownAt: string
   /** Direction it slides out: 1 is right, -1 is left. */

@@ -12,6 +12,8 @@ type SidebarProps = {
   collapsed: boolean
   onToggle: () => void
   onNavigate: () => void
+  /** Shown at the very bottom. */
+  footer: ReactNode
 }
 
 /** The black background spreads from where the item was pressed. */
@@ -22,7 +24,7 @@ function markPressPoint(event: MouseEvent<HTMLElement>) {
   event.currentTarget.style.setProperty('--y', `${event.clientY - box.top}px`)
 }
 
-export function Sidebar({ items, collapsed, onToggle, onNavigate }: SidebarProps) {
+export function Sidebar({ items, collapsed, onToggle, onNavigate, footer }: SidebarProps) {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const toggleLabel = t(collapsed ? 'menu.expand' : 'menu.collapse')
@@ -59,6 +61,7 @@ export function Sidebar({ items, collapsed, onToggle, onNavigate }: SidebarProps
           <span className={styles.label}>{t('menu.collapse')}</span>
         </button>
       </Tooltip>
+      {footer}
     </aside>
   )
 }

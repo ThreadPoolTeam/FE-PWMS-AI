@@ -6,8 +6,10 @@ import {
   ReloadOutlined,
   RollbackOutlined,
 } from '@ant-design/icons'
+import { Loader } from '@/shared/loader/loader'
 
 export const toastIcons = {
+  loading: <Loader />,
   success: <CheckOutlined aria-hidden />,
   error: <CloseOutlined aria-hidden />,
   warning: <ExclamationOutlined aria-hidden />,

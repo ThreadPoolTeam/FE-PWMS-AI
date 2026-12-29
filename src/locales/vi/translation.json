@@ -109,11 +109,20 @@
     "closeDetails": "Đóng",
     "status": "Mã {{status}}.",
     "time": "Lúc",
-    "requestId": "Mã yêu cầu"
+    "requestId": "Mã yêu cầu",
+    "loading": "Đang xử lý"
   },
   "banner": {
     "close": "Đóng dải báo",
     "more": "Còn {{count}} tin nữa",
     "less": "Thu gọn"
+  },
+  "sound": {
+    "mute": "Tắt âm thanh",
+    "unmute": "Bật âm thanh"
+  },
+  "account": {
+    "menu": "Tài khoản {{name}}",
+    "logout": "Đăng xuất"
   }
 }

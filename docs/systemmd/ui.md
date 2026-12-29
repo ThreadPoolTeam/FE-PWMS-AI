@@ -8,6 +8,8 @@ Hình dáng, màu và cách phản hồi theo [design.md](design.md), bắt bu�
 - Mọi chữ hiển thị lấy qua `t()`, không viết thẳng trong component.
 - Ngày giờ hiển thị bằng `formatDateTime()`, luôn theo giờ của kho.
 - Báo kết quả một việc bằng `useToast()` trong `src/shared/toast/`, không dùng `message` hay `notification` của Ant Design. Có `ApiError` thì truyền vào `error` để tự lấy mã status và mã yêu cầu.
+- Việc chạy lâu thì gọi `toast.loading()`, xong gọi `success()` hoặc `error()` trên chính nó để đổi tại chỗ.
+- Nút, ô nhập, công tắc của Ant Design tự có tiếng nhờ `src/shared/sound/`. Component không tự phát tiếng.
 - Chuyện còn kéo dài và ảnh hưởng cả trang dùng `Banner`, nhiều tin cùng lúc dùng `BannerStack`, trong `src/shared/banner/`.
 - Hộp thoại lấy từ `App.useApp()`, không gọi `Modal.confirm` trực tiếp, để nhận đúng theme.
 

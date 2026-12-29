@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import '@/shared/i18n'
 import { ApiError } from '@/shared/http'
-import { useToast, type ToastApi } from './toast-context'
+import { useToast, type LoadingToast, type ToastApi } from './toast-context'
 import { ToastProvider } from './toast-provider'
 
 let toast: ToastApi
@@ -83,4 +83,33 @@ it('runs the action once and closes', async () => {
 
   expect(run).toHaveBeenCalledOnce()
   expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+})
+
+it('keeps a loading toast until the work ends, then shows the result in its place', async () => {
+  let upload!: LoadingToast
+  act(() => {
+    upload = toast.loading('Tải bảng kê')
+  })
+  act(() => upload.progress(40))
+  await wait(20_000)
+  expect(screen.getByRole('status')).toHaveTextContent('Đang xử lý')
+  expect(screen.getByRole('status')).toHaveTextContent('40%')
+
+  act(() => upload.success())
+  expect(screen.getAllByRole('status')).toHaveLength(1)
+  expect(screen.getByRole('status')).toHaveTextContent('Thao tác thành công')
+  await wait(6000)
+  expect(screen.queryByRole('status')).not.toBeInTheDocument()
+})
+
+it('still reports the result when the loading toast was closed', async () => {
+  let upload!: LoadingToast
+  act(() => {
+    upload = toast.loading('Tải bảng kê')
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Đóng thông báo' }))
+  await wait(400)
+
+  act(() => upload.error())
+  expect(screen.getByRole('alert')).toHaveTextContent('Tải bảng kê')
 })

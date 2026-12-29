@@ -24,7 +24,7 @@ Dừng phần đang vướng, nêu rõ đang cần gì, trong thư viện có g�
 - Không component nào trong thư viện đáp ứng được.
 - Cần màu, cỡ chữ, icon, chuyển động hoặc âm thanh chưa có.
 - Ant Design không làm được đúng như mẫu, hoặc phải thêm package.
-- Làm âm thanh, sơ đồ 2D hoặc 3D, vì chưa chốt cách làm trong FE.
+- Làm sơ đồ 2D hoặc 3D, vì chưa chốt cách làm trong FE.
 - Yêu cầu nghiệp vụ, file này và trang mẫu nói khác nhau.
 - Có hai cách ghép đều hợp lý và kết quả nhìn khác hẳn nhau.
 

@@ -35,7 +35,7 @@ export function ToastItem(props: ToastItemProps) {
   })
 
   const dragging = drag !== undefined
-  const stopped = paused || dragging || toast.leaving !== undefined
+  const stopped = toast.kind === 'loading' || paused || dragging || toast.leaving !== undefined
 
   useEffect(() => {
     if (stopped) return
@@ -58,10 +58,12 @@ export function ToastItem(props: ToastItemProps) {
     setDrag(undefined)
   }
 
-  const { kind, task, status, action } = toast
+  const { kind, task, status, action, percent } = toast
+  const loading = kind === 'loading'
   // Success and failure read the same everywhere. The task itself is in the details.
-  const generic = kind === 'success' || kind === 'error'
-  const litSquares = Math.ceil((left / SHOW_MS) * SQUARES)
+  const generic = kind === 'success' || kind === 'error' || loading
+  const lit = loading ? (percent ?? 0) / 100 : left / SHOW_MS
+  const litSquares = Math.ceil(lit * SQUARES)
 
   return (
     <div
@@ -89,14 +91,16 @@ export function ToastItem(props: ToastItemProps) {
             {generic ? (
               <>
                 <span className={styles.long}>{t(`toast.${kind}`)}</span>
-                <span className={styles.short}>{t(`toast.${kind}Short`)}</span>
+                <span className={styles.short}>
+                  {t(loading ? 'toast.loading' : `toast.${kind}Short`)}
+                </span>
               </>
             ) : (
               task
             )}
           </strong>
           {generic && <span className={styles.srOnly}>{task}</span>}
-          <span className={styles.status}>{status}</span>
+          <span className={styles.status}>{percent === undefined ? status : `${percent}%`}</span>
           {action && (
             <Tooltip title={t(`toast.${action.kind}`)}>
               <Button
@@ -123,9 +127,17 @@ export function ToastItem(props: ToastItemProps) {
             onClick={() => onDismiss()}
           />
         </div>
-        <div className={styles.countdown} aria-hidden>
+        <div
+          className={styles.countdown}
+          data-running={loading && percent === undefined}
+          aria-hidden
+        >
           {Array.from({ length: SQUARES }, (_, index) => (
-            <i key={index} data-on={index < litSquares} />
+            <i
+              key={index}
+              data-on={index < litSquares}
+              style={{ '--place': index } as CSSProperties}
+            />
           ))}
         </div>
       </div>

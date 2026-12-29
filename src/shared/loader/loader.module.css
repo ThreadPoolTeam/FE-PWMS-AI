@@ -1,0 +1,33 @@
+.loader {
+  display: inline-grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.125em;
+  width: 1em;
+  height: 1em;
+}
+
+.loader i {
+  background: currentcolor;
+  border-radius: 0.07em;
+  opacity: 0.16;
+  animation: fade 1.2s calc(var(--delay) * -1.2s) linear infinite;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 1;
+  }
+
+  55%,
+  100% {
+    opacity: 0.16;
+  }
+}
+
+/* Someone who prefers less motion still needs to see that work goes on. */
+@media (prefers-reduced-motion: reduce) {
+  .loader i {
+    animation-duration: 3s;
+  }
+}

@@ -158,16 +158,23 @@
 }
 
 .header {
+  display: flex;
   flex: none;
+  gap: 6px;
+  align-items: center;
   height: 56px;
-  padding: 0 22px;
+  padding: 0 12px 0 22px;
+  border-bottom: 1px solid var(--pw-border);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 15px;
   font-weight: 600;
-  line-height: 56px;
-  text-overflow: ellipsis;
   white-space: nowrap;
-  border-bottom: 1px solid var(--pw-border);
 }
 
 .content {

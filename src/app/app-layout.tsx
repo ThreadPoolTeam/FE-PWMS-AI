@@ -2,6 +2,8 @@ import { HomeOutlined } from '@ant-design/icons'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet } from 'react-router'
+import { AccountMenu } from '@/features/account/account-menu'
+import { SoundButton } from '@/shared/sound/sound-button'
 import styles from './app-layout.module.css'
 import { Sidebar } from './sidebar'
 
@@ -26,9 +28,13 @@ export function AppLayout() {
         collapsed={collapsed}
         onToggle={() => setCollapsed(!collapsed)}
         onNavigate={collapseOnPhone}
+        footer={<AccountMenu collapsed={collapsed} />}
       />
       <div className={styles.page} onPointerDown={collapseOnPhone}>
-        <header className={styles.header}>{t('app.name')}</header>
+        <header className={styles.header}>
+          <span className={styles.name}>{t('app.name')}</span>
+          <SoundButton />
+        </header>
         <main className={styles.content}>
           <Outlet />
         </main>
