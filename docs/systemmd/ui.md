@@ -1,6 +1,8 @@
 # Giao diện
 
-- Dùng component của Ant Design trước. Thiếu mới tự viết, không thêm thư viện giao diện khác.
+Hình dáng, màu và cách phản hồi theo [design.md](design.md), bắt buộc đọc trước. File này chỉ ghi quy ước code.
+
+- Dựng bằng component của Ant Design, chỉnh cho giống thư viện mẫu. Chỉ tự viết khi component có trong thư viện mẫu mà Ant Design không có. Không thêm thư viện giao diện khác.
 - Màu, font, bo góc chỉnh ở `src/app/theme.ts`, không ghi cứng mã màu trong component.
 - Mọi chữ hiển thị lấy qua `t()`, không viết thẳng trong component.
 - Ngày giờ hiển thị bằng `formatDateTime()`, luôn theo giờ của kho.
@@ -9,7 +11,7 @@
 ## Trang
 
 - Trang tải dữ liệu phải có đủ trạng thái: đang tải, không có dữ liệu, lỗi kèm nút thử lại.
-- Không hiện UUID, mã lỗi kỹ thuật hay JSON lỗi của backend. Thiếu tên thì hiện "Chưa cập nhật".
+- Không hiện UUID, mã lỗi kỹ thuật hay JSON lỗi của backend. Ngoại lệ: mã status HTTP trên toast, hộp thông báo và trang lỗi, cùng mã yêu cầu để báo hỗ trợ, theo mẫu trong `design.md`. Thiếu tên thì hiện "Chưa cập nhật".
 - Thao tác khó hoàn tác, như xóa hay duyệt, phải hỏi xác nhận.
 - Dùng được bằng bàn phím. Nút chỉ có icon phải có `aria-label`. Không chỉ dùng màu để phân biệt trạng thái.
 
@@ -21,4 +23,4 @@
 
 ## 2D và 3D
 
-Chưa chọn thư viện. Cần thì đưa lựa chọn và chờ duyệt trước khi thêm package.
+Hình dáng đã chốt trong `design.md`, thư viện để dựng thì chưa. Cần thì đưa lựa chọn và chờ Camellya duyệt trước khi thêm package.
