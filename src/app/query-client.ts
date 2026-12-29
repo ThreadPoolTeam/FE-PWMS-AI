@@ -1,4 +1,5 @@
-import { QueryClient } from '@tanstack/react-query'
+import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
+import { profileQuery } from '@/features/account/account-api'
 import { ApiError } from '@/shared/http'
 
 const MAX_RETRIES = 2
@@ -10,11 +11,26 @@ export function shouldRetry(failureCount: number, error: Error): boolean {
 }
 
 export function createQueryClient(): QueryClient {
-  return new QueryClient({
+  /** The session ended while the app was open: asks who is signed in, then RequireLogin decides. */
+  const checkSession = (error: Error) => {
+    if (error instanceof ApiError && error.problem.code === 'UNAUTHENTICATED') {
+      void client.invalidateQueries(profileQuery)
+    }
+  }
+  const [profileKey] = profileQuery.queryKey
+
+  const client = new QueryClient({
+    queryCache: new QueryCache({
+      onError: (error, query) => {
+        if (query.queryKey[0] !== profileKey) checkSession(error)
+      },
+    }),
+    mutationCache: new MutationCache({ onError: checkSession }),
     defaultOptions: {
       queries: { retry: shouldRetry },
       // Writes are never resent automatically, to avoid duplicate stock operations.
       mutations: { retry: false },
     },
   })
+  return client
 }

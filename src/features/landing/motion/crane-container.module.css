@@ -41,6 +41,11 @@
   }
 }
 
+/* Behind a dialog. Blurring something that moves would cost a repaint on every frame. */
+[inert] .sway {
+  animation-play-state: paused;
+}
+
 .sway canvas {
   position: relative;
   display: block;

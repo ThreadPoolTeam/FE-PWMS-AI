@@ -1,0 +1,201 @@
+import { useQuery } from '@tanstack/react-query'
+import { act, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { createMemoryRouter } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
+import { beforeEach, expect, it, vi } from 'vitest'
+import { http, resetCsrfToken } from '@/shared/http'
+import { AppProviders } from './app-providers'
+import { RequireLogin } from './require-login'
+import { routes } from './routes'
+
+const EMAIL = 'nam.tran@congty.vn'
+const PASSWORD = 'Cang7Song2Neo'
+const WAIT = { timeout: 5000 }
+
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status })
+const refuse = (status: number, code: string) => json({ code }, status)
+const done = () => new Response(null, { status: 204 })
+
+let signedIn: boolean
+let emailConfirmed: boolean
+let sent: { path: string; body: Record<string, string> }[]
+
+/** Answers like the backend, with one account and 123456 as the right code. */
+function answer(path: string, body: Record<string, string>): Response {
+  switch (path) {
+    case '/auth/antiforgery':
+      return json({ requestToken: 'token' })
+    case '/auth/login':
+      if (body.password !== PASSWORD) return refuse(401, 'INVALID_CREDENTIALS')
+      signedIn = true
+      return json({ emailConfirmed })
+    case '/auth/logout':
+      signedIn = false
+      return done()
+    case '/auth/forgot-password':
+      return done()
+    case '/auth/forgot-password/verify-otp':
+      return body.otp === '123456'
+        ? json({ resetToken: 'reset-1' })
+        : refuse(400, 'OTP_INVALID_OR_EXPIRED')
+    case '/auth/reset-password':
+      return body.resetToken === 'used' ? refuse(400, 'INVALID_RESET_TOKEN') : done()
+    case '/profile':
+      if (signedIn) return json({ fullName: 'Trần Nam', emailConfirmed, roles: [] })
+      return refuse(401, 'UNAUTHENTICATED')
+    default:
+      return refuse(401, 'UNAUTHENTICATED')
+  }
+}
+
+beforeEach(() => {
+  signedIn = false
+  emailConfirmed = true
+  sent = []
+  resetCsrfToken()
+  vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+    const path = url.replace('/api/v1', '')
+    const body = (init.body ? JSON.parse(init.body as string) : {}) as Record<string, string>
+    if (init.method !== 'GET') sent.push({ path, body })
+    return answer(path, body)
+  })
+})
+
+function renderAt(path: string, pages = routes) {
+  const router = createMemoryRouter(pages, { initialEntries: [path] })
+  render(
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>,
+  )
+  return router
+}
+
+const heading = (name: string) => screen.findByRole('heading', { name }, WAIT)
+const press = (name: string) => userEvent.click(screen.getByRole('button', { name }))
+
+it('asks to log in, then returns to the page that was opened', async () => {
+  const router = renderAt('/forbidden?tab=2')
+
+  await heading('Đăng nhập')
+  await userEvent.type(screen.getByLabelText('Email'), EMAIL)
+  await userEvent.type(screen.getByLabelText('Mật khẩu'), 'sai')
+  await press('Đăng nhập')
+  expect(await screen.findByText('Email hoặc mật khẩu không đúng')).toBeInTheDocument()
+
+  await userEvent.clear(screen.getByLabelText('Mật khẩu'))
+  await userEvent.type(screen.getByLabelText('Mật khẩu'), `${PASSWORD}{Enter}`)
+  expect(await screen.findByText('Không có quyền truy cập', {}, WAIT)).toBeVisible()
+  expect(router.state.location.pathname + router.state.location.search).toBe('/forbidden?tab=2')
+})
+
+it('says which fields are empty without calling the backend', async () => {
+  renderAt('/login')
+
+  await heading('Đăng nhập')
+  await press('Đăng nhập')
+  expect(await screen.findByText('Nhập email')).toBeInTheDocument()
+  expect(screen.getByText('Nhập mật khẩu')).toBeInTheDocument()
+  expect(sent.some(({ path }) => path === '/auth/login')).toBe(false)
+})
+
+it('skips the login page when already signed in', async () => {
+  signedIn = true
+  renderAt('/login')
+
+  expect(await heading('Tính năng này chưa có')).toBeVisible()
+})
+
+it('logs out from the page that stands in for the home', async () => {
+  signedIn = true
+  renderAt('/')
+
+  await heading('Tính năng này chưa có')
+  await press('Đăng xuất')
+  expect(await heading('Đăng nhập')).toBeInTheDocument()
+})
+
+it('opens nothing by itself after the dialog was left', async () => {
+  const router = renderAt('/login')
+
+  await heading('Đăng nhập')
+  await userEvent.type(screen.getByLabelText('Email'), EMAIL)
+  await userEvent.type(screen.getByLabelText('Mật khẩu'), `${PASSWORD}{Enter}`)
+  await screen.findByText('Đăng nhập thành công')
+  await act(() => router.navigate('/landing'))
+  await new Promise((resolve) => setTimeout(resolve, 2200))
+  expect(router.state.location.pathname).toBe('/landing')
+})
+
+it('resets a forgotten password with the code from the email', async () => {
+  renderAt('/login')
+
+  await heading('Đăng nhập')
+  await userEvent.type(screen.getByLabelText('Email'), EMAIL)
+  await press('Quên mật khẩu?')
+  await heading('Quên mật khẩu')
+  await press('Gửi mã')
+  await heading('Kiểm tra hộp thư')
+  await userEvent.type(screen.getByLabelText('Mã xác thực 6 số'), '000000')
+  expect(await screen.findByText('Mã không đúng hoặc đã hết hạn')).toBeInTheDocument()
+  await waitFor(() => expect(screen.getByLabelText('Mã xác thực 6 số')).toHaveValue(''))
+  await userEvent.type(screen.getByLabelText('Mã xác thực 6 số'), '123456')
+
+  await heading('Đặt mật khẩu mới')
+  await userEvent.type(screen.getByLabelText('Mật khẩu mới'), PASSWORD)
+  await userEvent.type(screen.getByLabelText('Nhập lại'), PASSWORD)
+  await press('Lưu mật khẩu')
+  await heading('Đăng nhập')
+  expect(screen.getByLabelText('Email')).toHaveValue(EMAIL)
+  expect(sent.at(-1)?.body).toEqual({
+    resetToken: 'reset-1',
+    newPassword: PASSWORD,
+    confirmPassword: PASSWORD,
+  })
+}, 15_000)
+
+it('takes the invitation token out of the address and explains an expired one', async () => {
+  const router = renderAt('/login#activation=used')
+
+  await heading('Đặt mật khẩu lần đầu')
+  await waitFor(() => expect(router.state.location.hash).toBe(''))
+  await userEvent.type(screen.getByLabelText('Mật khẩu mới'), PASSWORD)
+  await userEvent.type(screen.getByLabelText('Nhập lại'), PASSWORD)
+  await press('Lưu mật khẩu')
+  expect(await heading('Đã hết hạn')).toBeInTheDocument()
+})
+
+it('asks to verify the email before opening the app', async () => {
+  signedIn = true
+  emailConfirmed = false
+  renderAt('/')
+
+  expect(await heading('Kiểm tra hộp thư')).toBeInTheDocument()
+})
+
+it('returns to the login page when the session ends while the app is open', async () => {
+  signedIn = true
+  function Lots() {
+    const { refetch } = useQuery({
+      queryKey: ['lots'],
+      queryFn: () => http('/lots'),
+      enabled: false,
+    })
+    return <button onClick={() => void refetch()}>Tải lô hàng</button>
+  }
+  const lots = {
+    path: '/lots',
+    element: (
+      <RequireLogin>
+        <Lots />
+      </RequireLogin>
+    ),
+  }
+  renderAt('/lots', [lots, ...routes])
+
+  await screen.findByRole('button', { name: 'Tải lô hàng' })
+  signedIn = false
+  await press('Tải lô hàng')
+  expect(await heading('Đăng nhập')).toBeInTheDocument()
+})

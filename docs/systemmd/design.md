@@ -105,6 +105,18 @@ Ant Design tô mục đang chọn bằng `colorPrimary`. Ở đây mục đang c
 - Chuyển động đi theo vị trí cuộn, cuộn ngược thì chạy ngược. Mọi chuyển động đăng ký qua `motion/stage.ts`, không tự gọi `requestAnimationFrame`, để trang đứng yên thì không tốn CPU.
 - Không thêm khách hàng, số liệu, giá hay thông tin liên hệ chưa có thật.
 
+## Đăng nhập
+
+`/login` cũng được Camellya duyệt riêng. Đây là hộp thoại mở đè lên trang giới thiệu, nằm trong `src/features/account/login/`.
+
+- Không dùng ảnh. Nền đỏ là một hình tròn rất lớn, chỉ lộ một phần. Đăng nhập thì đỏ nằm bên trái, form bên phải. Sang quên mật khẩu hoặc xác thực email thì đỏ trượt qua phải trong 1 giây, form đổi lúc đỏ đang phủ kín. Màn hẹp thì đỏ nằm trên, trượt xuống dưới.
+- Trên nền đỏ chỉ có tên 2TY cỡ lớn và một câu ngắn, trượt cùng mảng đỏ. Không đặt nút hay việc phụ như quên mật khẩu lên đó, chúng nằm trong form. Nút đóng nằm trên đỏ thì dấu trắng, rê vào có nền trắng mờ.
+- Ô nhập, nút, OTP theo `o-nhap`, `mat-khau`, `otp`, `nut`. Từng ký tự hiện dần và nhích lên 3px trong 240ms, ô đứng yên, mật khẩu hiện bằng ô vuông nhỏ.
+- Sai thì ô lắc một nhịp, viền đỏ, lời nhắc mở ra dưới ô mà không làm nút nhảy chỗ.
+- Đang chờ máy chủ thì mép đỏ trắng khẽ sóng. Sai thì lặng lại thành hai màu tách bạch. Đăng nhập được thì hai màu xoáy vào nhau, tan thành nền trắng, tên 2TY hiện ra rồi vào ứng dụng. Không phủ đỏ cả hộp. Phần này nằm trong `red-side/`, máy không có WebGL hoặc tắt chuyển động thì đỏ chỉ mờ đi.
+- Tiêu đề mọi bước nằm cùng một độ cao, việc phụ nằm sát đáy.
+- Nút chữ không gạch chân, rê vào thì có nền xám nhạt.
+
 ## Trang lỗi
 
 Mọi mã dùng chung `StatusPage` trong `src/app/status-pages.tsx`.

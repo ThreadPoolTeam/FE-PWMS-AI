@@ -1,0 +1,119 @@
+import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Navigate, useNavigate } from 'react-router'
+import { useToast } from '@/shared/toast/toast-context'
+import { checkResetCode, confirmEmail, requestResetCode, sendEmailCode } from '../account-api'
+import { useLogOut } from '../use-log-out'
+import { CodeForm } from './code-form'
+import { ForgotForm } from './forgot-form'
+import { LoginForm } from './login-form'
+import { LoginFrame } from './login-frame'
+import { NewPasswordForm } from './new-password-form'
+import { TextButton } from './text-button'
+import { useLoginFlow } from './use-login-flow'
+
+/** Opens over the landing page, which stays where it was. */
+export function LoginDialog() {
+  const { t } = useTranslation()
+  const toast = useToast()
+  const navigate = useNavigate()
+  const { step, formSide, redSide, entering, skipTo, goTo, goToAfterDone, enter } = useLoginFlow()
+  const backToLogin = (email = '') => goTo({ name: 'login', email })
+  const logout = useLogOut(() => backToLogin())
+
+  useEffect(() => {
+    const previous = document.title
+    document.title = t('login.pageTitle')
+    return () => {
+      document.title = previous
+    }
+  }, [t])
+
+  if (skipTo) return <Navigate to={skipTo} replace />
+
+  return (
+    <LoginFrame
+      formSide={formSide}
+      redSide={redSide}
+      entering={entering}
+      onClosed={() => void navigate('/landing')}
+    >
+      {step.name === 'login' && (
+        <LoginForm
+          email={step.email}
+          onForgot={(email) => goTo({ name: 'forgot', email })}
+          onLoggedIn={(emailConfirmed, email) => {
+            if (emailConfirmed) enter()
+            else goToAfterDone({ name: 'verifyEmail', email })
+          }}
+        />
+      )}
+      {step.name === 'forgot' && (
+        <ForgotForm
+          email={step.email}
+          onSent={(email) => goTo({ name: 'resetCode', email })}
+          onBack={() => backToLogin(step.email)}
+        />
+      )}
+      {step.name === 'resetCode' && (
+        <CodeForm
+          key="reset"
+          description={
+            <>
+              {t('code.resetDescription')}
+              <br />
+              <strong>{step.email}</strong>
+            </>
+          }
+          check={(code) => checkResetCode(step.email, code)}
+          resend={() => requestResetCode(step.email)}
+          onChecked={(token) => goToAfterDone({ name: 'newPassword', token, email: step.email })}
+          back={
+            <TextButton onClick={() => goTo({ name: 'forgot', email: step.email })}>
+              {t('code.otherEmail')}
+            </TextButton>
+          }
+        />
+      )}
+      {step.name === 'verifyEmail' && (
+        <CodeForm
+          key="verify"
+          description={
+            <>
+              {t('code.verifyDescription')}
+              {step.email && (
+                <>
+                  <br />
+                  <strong>{step.email}</strong>
+                </>
+              )}
+            </>
+          }
+          check={confirmEmail}
+          resend={sendEmailCode}
+          onChecked={enter}
+          back={
+            <TextButton disabled={logout.isPending} onClick={() => logout.mutate()}>
+              {t('code.otherAccount')}
+            </TextButton>
+          }
+        />
+      )}
+      {step.name === 'newPassword' && (
+        <NewPasswordForm
+          key={step.token}
+          token={step.token}
+          email={step.email}
+          onSaved={() => {
+            toast.success(t('newPassword.submit'))
+            goToAfterDone({ name: 'login', email: step.email ?? '' })
+          }}
+          onBack={() => backToLogin(step.email)}
+          onRestart={
+            step.email ? () => goTo({ name: 'forgot', email: step.email ?? '' }) : undefined
+          }
+        />
+      )}
+    </LoginFrame>
+  )
+}

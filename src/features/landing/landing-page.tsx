@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Outlet, useMatch } from 'react-router'
 import styles from './landing-page.module.css'
 import { createContainerFrames } from './motion/container-frames'
 import { pageTop } from './motion/dom'
@@ -17,6 +18,8 @@ import type { JumpTo } from './sections/section-ids'
 /** Public page that introduces the product. Its look is separate from the app, see design.md. */
 export function LandingPage() {
   const { t } = useTranslation()
+  /** The login opens as a dialog over this page. */
+  const covered = useMatch('/login') !== null
   const root = useRef<HTMLDivElement>(null)
   const [stage] = useState(createStage)
   const [frames] = useState(() => createContainerFrames(stage.request))
@@ -32,6 +35,7 @@ export function LandingPage() {
   }, [stage, frames])
 
   useEffect(() => {
+    if (covered) return
     const previous = document.title
     document.title = t('landing.pageTitle')
     // The page loads after the browser has already looked for the linked part.
@@ -40,7 +44,7 @@ export function LandingPage() {
     return () => {
       document.title = previous
     }
-  }, [t])
+  }, [t, covered])
 
   const jumpTo = useCallback<JumpTo>(
     (event) => {
@@ -60,17 +64,20 @@ export function LandingPage() {
   )
 
   return (
-    <div ref={root} id="top" className={styles.page}>
-      <LandingHeader stage={stage} onJump={jumpTo} />
-      <main>
-        <Hero stage={stage} frames={frames} onJump={jumpTo} />
-        <Features stage={stage} />
-        <Cargo stage={stage} />
-        <Process stage={stage} />
-        <Faq stage={stage} />
-        <Closing stage={stage} frames={frames} />
-      </main>
-      <LandingFooter onJump={jumpTo} />
-    </div>
+    <>
+      <div ref={root} id="top" className={styles.page} inert={covered}>
+        <LandingHeader stage={stage} onJump={jumpTo} />
+        <main>
+          <Hero stage={stage} frames={frames} onJump={jumpTo} />
+          <Features stage={stage} />
+          <Cargo stage={stage} />
+          <Process stage={stage} />
+          <Faq stage={stage} />
+          <Closing stage={stage} frames={frames} />
+        </main>
+        <LandingFooter onJump={jumpTo} />
+      </div>
+      <Outlet />
+    </>
   )
 }

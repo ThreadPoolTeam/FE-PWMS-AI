@@ -1,0 +1,168 @@
+.side,
+.track,
+.liquid {
+  position: absolute;
+  inset: 0;
+}
+
+.side {
+  --size: 2000px;
+
+  pointer-events: none;
+}
+
+.liquid {
+  display: none;
+  width: 100%;
+  height: 100%;
+  color: var(--pw-red);
+}
+
+.liquid[data-active='true'] {
+  display: block;
+}
+
+.liquid[data-active='true'] + .track {
+  visibility: hidden;
+}
+
+/* The red is a circle much larger than the dialog. The track moves by a share of the dialog and the
+   circle by its own size, which together bring it exactly to the other side. */
+.track,
+.circle,
+.brand {
+  transition: transform var(--move);
+}
+
+.circle {
+  position: absolute;
+  top: calc(-10% - var(--size) / 2);
+  right: 48%;
+  width: var(--size);
+  height: var(--size);
+  background: var(--pw-red);
+  border-radius: 50%;
+}
+
+.side[data-side='right'] .track:has(.circle) {
+  transform: translateX(-4%);
+}
+
+.side[data-side='right'] .circle {
+  transform: translateX(100%);
+}
+
+/* Moves together with the red, as if printed on it. */
+.side[data-side='right'] .track:has(.brand) {
+  transform: translateX(60%);
+}
+
+.brand {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  width: 40%;
+  padding-bottom: 24px;
+  font-size: 15px;
+  color: var(--pw-card);
+}
+
+.brand strong,
+.welcome strong {
+  /* The tight spacing also pulls in the end of the word, which would push it off center. */
+  padding-right: 0.07em;
+  font-size: 124px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.side[data-entering='true'] .brand {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+/* Only seen without the liquid, which hides the circle. */
+.side[data-entering='true'] .circle {
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+
+.welcome {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--pw-ink);
+  animation: clear 0.6s 0.85s ease-out backwards;
+}
+
+@keyframes clear {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+/* The red lies above the form, then below it. */
+@media (width <= 820px) {
+  .side {
+    --size: 1500px;
+  }
+
+  .circle {
+    top: calc(var(--band) - var(--size));
+    right: auto;
+    left: calc(30% - var(--size) / 2);
+  }
+
+  .side[data-side='right'] .track:has(.circle),
+  .side[data-side='right'] .track:has(.brand) {
+    transform: translateY(100%);
+  }
+
+  .side[data-side='right'] .circle {
+    transform: translateY(calc(100% - 2 * var(--band)));
+  }
+
+  .brand {
+    bottom: auto;
+    gap: 4px;
+    align-items: flex-start;
+    width: 100%;
+    height: var(--band);
+    padding: 0 24px 22px;
+    font-size: 14px;
+  }
+
+  .side[data-side='right'] .brand {
+    padding: 22px 24px 0;
+    transform: translateY(-100%);
+  }
+
+  .brand strong {
+    font-size: 52px;
+  }
+
+  .welcome strong {
+    font-size: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side *,
+  .side[data-entering] * {
+    transition: none;
+    animation: none;
+  }
+}

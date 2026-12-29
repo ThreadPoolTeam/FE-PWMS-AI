@@ -296,5 +296,72 @@
       "copyright": "© {{year}} 2TY",
       "backToTop": "Lên đầu trang"
     }
+  },
+  "login": {
+    "pageTitle": "Đăng nhập, 2TY",
+    "title": "Đăng nhập",
+    "description": "Dùng email công việc của bạn",
+    "submit": "Đăng nhập",
+    "email": {
+      "label": "Email",
+      "missing": "Nhập email",
+      "invalid": "Email chưa đúng, ví dụ ten@congty.vn"
+    },
+    "password": {
+      "label": "Mật khẩu",
+      "missing": "Nhập mật khẩu"
+    },
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "capsLock": "Đang bật Caps Lock",
+    "tagline": "Quản lý kho cảng biển",
+    "forgot": "Quên mật khẩu?",
+    "refused": "Email hoặc mật khẩu không đúng",
+    "refusedOften": "Email hoặc mật khẩu không đúng. Sai nhiều lần thì tài khoản bị khóa tạm",
+    "tooMany": "Thử quá nhiều lần, chờ {{count}} giây rồi làm lại",
+    "noAccount": "Chưa có tài khoản? Liên hệ quản trị viên",
+    "back": "Về đăng nhập",
+    "done": "Đăng nhập thành công"
+  },
+  "forgot": {
+    "title": "Quên mật khẩu",
+    "description": "Nhập email để nhận mã đặt lại mật khẩu",
+    "submit": "Gửi mã"
+  },
+  "code": {
+    "title": "Kiểm tra hộp thư",
+    "label": "Mã xác thực 6 số",
+    "task": "Kiểm tra mã xác thực",
+    "resetDescription": "Nếu email này có tài khoản, mã 6 số sẽ tới trong ít phút",
+    "verifyDescription": "Nhập mã 6 số vừa gửi để xác thực email",
+    "wrong": "Mã không đúng hoặc đã hết hạn",
+    "right": "Đã xác thực",
+    "missing": "Chưa nhận được?",
+    "resendIn": "Gửi lại sau",
+    "resend": "Gửi lại mã",
+    "otherEmail": "Dùng email khác",
+    "otherAccount": "Dùng tài khoản khác"
+  },
+  "newPassword": {
+    "title": "Đặt mật khẩu mới",
+    "firstTitle": "Đặt mật khẩu lần đầu",
+    "firstDescription": "Xong bước này là đăng nhập được",
+    "label": "Mật khẩu mới",
+    "confirm": "Nhập lại",
+    "submit": "Lưu mật khẩu",
+    "weak": "Mật khẩu chưa đủ điều kiện bên dưới",
+    "tooLong": "Mật khẩu tối đa 128 ký tự",
+    "different": "Chưa trùng với ô trên",
+    "rules": {
+      "length": "Từ 10 ký tự",
+      "mix": "Có chữ và số",
+      "email": "Không chứa tên email"
+    },
+    "expired": {
+      "title": "Đã hết hạn",
+      "reset": "Lượt đặt lại mật khẩu này không dùng được nữa",
+      "invitation": "Liên kết trong thư không dùng được nữa. Nhờ quản trị viên gửi lại thư mới",
+      "again": "Nhận mã mới"
+    }
   }
 }
