@@ -1,0 +1,12 @@
+/* Extra room so Vietnamese accents are not cut off. */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  margin: -0.24em -0.05em -0.2em;
+  padding: 0.24em 0.05em 0.2em;
+  vertical-align: bottom;
+}
+
+.word > span {
+  display: inline-block;
+}
