@@ -1,0 +1,59 @@
+.track {
+  display: none;
+}
+
+/* Touch screens keep their own scrollbar, which already hides by itself. */
+@media (hover: hover) and (pointer: fine) {
+  :global(html) {
+    scrollbar-width: none;
+  }
+
+  .track:not([hidden]) {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 2;
+    display: block;
+    width: 18px;
+    touch-action: none;
+  }
+}
+
+.thumb::before {
+  position: absolute;
+  top: 6px;
+  right: 5px;
+  bottom: 6px;
+  width: 6px;
+  border-radius: 5px;
+  background: var(--pw-border-control-hover);
+  content: '';
+  opacity: 0;
+  transform: translateX(12px);
+  transition:
+    opacity 0.25s,
+    transform 0.35s var(--pw-ease),
+    width 0.2s var(--pw-ease),
+    background-color 0.2s;
+}
+
+.track:hover .thumb::before,
+.track[data-dragging] .thumb::before {
+  opacity: 1;
+  transform: none;
+}
+
+.thumb:hover::before {
+  width: 9px;
+  background: var(--pw-ink);
+}
+
+.track[data-dragging] .thumb::before {
+  width: 9px;
+  background: var(--pw-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb::before {
+    transition: none;
+  }
+}
