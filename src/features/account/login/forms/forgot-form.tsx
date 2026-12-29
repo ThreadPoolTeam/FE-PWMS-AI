@@ -6,12 +6,12 @@ import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 import { requestResetCode } from '@/features/account/account-api'
-import { AuthCard } from '@/features/account/login/frame/auth-card'
-import { useFailureToast } from './auth-error'
 import { Field } from '@/features/account/login/controls/field'
-import styles from './form.module.css'
 import { SubmitButton } from '@/features/account/login/controls/submit-button'
 import { TextButton } from '@/features/account/login/controls/text-button'
+import { AuthCard } from '@/features/account/login/frame/auth-card'
+import { useFailureToast } from './auth-error'
+import styles from './form.module.css'
 
 const schema = z.object({
   email: z.string().trim().min(1, 'login.email.missing').pipe(z.email('login.email.invalid')),

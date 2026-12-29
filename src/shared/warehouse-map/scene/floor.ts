@@ -1,9 +1,9 @@
 import { Group, Mesh, MeshBasicMaterial, ShapeGeometry, type CanvasTexture } from 'three'
+import type { WarehouseLayout } from '@/shared/warehouse-map/types'
+import { zoneNames } from '@/shared/warehouse-map/zone-names'
 import { blockGeometry, roundedShape, zoneGeometry } from './geometry'
 import { flatText, readColor, sideMaterial, zoneTexture, type FlatText } from './paint'
 import { SoftShadow } from './soft-shadow'
-import type { WarehouseLayout } from '@/shared/warehouse-map/types'
-import { zoneNames } from '@/shared/warehouse-map/zone-names'
 
 /** Room around the storage area for zone and door names. */
 const MARGIN = 2.1

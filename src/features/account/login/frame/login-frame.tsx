@@ -2,8 +2,8 @@ import { useIsMutating } from '@tanstack/react-query'
 import { Modal } from 'antd'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import styles from './login-frame.module.css'
 import { RedSide } from '@/features/account/login/red-side/red-side'
+import styles from './login-frame.module.css'
 
 type Side = 'left' | 'right'
 

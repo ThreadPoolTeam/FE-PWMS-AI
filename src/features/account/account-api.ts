@@ -8,7 +8,7 @@ export type Profile = {
   roles: { id: string; name: string; isActive: boolean }[]
 }
 
-export function getProfile(signal: AbortSignal): Promise<Profile> {
+function getProfile(signal: AbortSignal): Promise<Profile> {
   return http<Profile>('/profile', { signal })
 }
 

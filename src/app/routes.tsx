@@ -1,7 +1,7 @@
 import { Outlet, type RouteObject } from 'react-router'
+import { ForbiddenPage, NotFoundPage, RouteErrorPage } from '@/app/status-pages/status-pages'
 import { HomePage } from './home-page'
 import { RequireLogin } from './require-login'
-import { ForbiddenPage, NotFoundPage, RouteErrorPage } from '@/app/status-pages/status-pages'
 
 export const routes: RouteObject[] = [
   {

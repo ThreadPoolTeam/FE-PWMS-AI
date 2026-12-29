@@ -1,6 +1,6 @@
 import type { OrthographicCamera } from 'three'
-import { TILT } from './geometry'
 import type { WarehouseLayout } from '@/shared/warehouse-map/types'
+import { TILT } from './geometry'
 
 /** Drawing size and center of the approved design, which the camera reproduces. */
 export const DESIGN_WIDTH = 760

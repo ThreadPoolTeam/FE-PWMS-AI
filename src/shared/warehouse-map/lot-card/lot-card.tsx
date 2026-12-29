@@ -3,9 +3,9 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { daysBetween, formatDay } from '@/shared/date'
 import { lotColorVariable } from '@/shared/warehouse-map/colors'
+import type { LotKind } from '@/shared/warehouse-map/types'
 import styles from './lot-card.module.css'
 import { LotShape } from './lot-shape'
-import type { LotKind } from '@/shared/warehouse-map/types'
 
 const STAY_SQUARES = 14
 

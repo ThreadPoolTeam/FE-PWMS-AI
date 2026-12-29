@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState, type RefObject } from 'react'
-import type { MapProps } from './types'
 import type { SceneFrame, WarehouseScene } from '@/shared/warehouse-map/scene/warehouse-scene'
+import type { MapProps } from './types'
 
 type SceneInputs = MapProps & {
   focusedId?: string

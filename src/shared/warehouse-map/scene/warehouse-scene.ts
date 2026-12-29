@@ -8,6 +8,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
+import type { MapLot, WarehouseLayout } from '@/shared/warehouse-map/types'
 import { Floor } from './floor'
 import { HEIGHT_SCALE } from './geometry'
 import { LotBlock } from './lot-block'
@@ -15,7 +16,6 @@ import { aimCamera, DESIGN_WIDTH } from './map-camera'
 import { approach } from './motion'
 import { disposeObject } from './paint'
 import { SoftShadow } from './soft-shadow'
-import type { MapLot, WarehouseLayout } from '@/shared/warehouse-map/types'
 
 const START_ANGLE = 36
 
