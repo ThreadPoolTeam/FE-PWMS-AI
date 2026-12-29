@@ -27,9 +27,11 @@ export function createQueryClient(): QueryClient {
     }),
     mutationCache: new MutationCache({ onError: checkSession }),
     defaultOptions: {
-      queries: { retry: shouldRetry },
+      // Without a network everything fails at once, so the page can say so. By default requests
+      // wait silently and are sent when the network returns, which must never happen to a write.
+      queries: { retry: shouldRetry, networkMode: 'always' },
       // Writes are never resent automatically, to avoid duplicate stock operations.
-      mutations: { retry: false },
+      mutations: { retry: false, networkMode: 'always' },
     },
   })
   return client

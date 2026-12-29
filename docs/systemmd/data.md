@@ -4,7 +4,7 @@
 - Hàm gọi API và kiểu dữ liệu của một chức năng nằm trong `<tên>-api.ts` của feature đó.
 - Dữ liệu từ server giữ trong TanStack Query, không chép sang state khác. Ghi xong thì làm mới query liên quan.
 - Bộ lọc và số trang để trên URL, tải lại trang không mất.
-- Không tự gửi lại request ghi dữ liệu, tránh nhập xuất trùng. Ngoại lệ duy nhất nằm trong `http()`, khi backend từ chối vì hết phiên hoặc sai CSRF và chưa xử lý gì.
+- Không tự gửi lại request ghi dữ liệu, tránh nhập xuất trùng. Ngoại lệ duy nhất nằm trong `http()`, khi backend từ chối vì hết phiên hoặc sai CSRF và chưa xử lý gì. Mất mạng thì báo lỗi ngay, không giữ lại để gửi sau.
 
 ## Đăng nhập
 
