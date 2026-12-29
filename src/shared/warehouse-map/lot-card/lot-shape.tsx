@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { colorStyle } from './colors'
+import { colorStyle } from '@/shared/warehouse-map/colors'
 import styles from './lot-card.module.css'
 
 type LotShapeProps = { width: number; depth: number; tiers: number; color: string }

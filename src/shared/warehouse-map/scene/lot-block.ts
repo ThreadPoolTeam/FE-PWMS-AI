@@ -1,10 +1,10 @@
 import { Color, Group, Mesh, MeshBasicMaterial, type ShaderMaterial } from 'three'
 import type { Line2 } from 'three/addons/lines/Line2.js'
-import { lotColorVariable } from './colors'
+import { lotColorVariable } from '@/shared/warehouse-map/colors'
 import { blockGeometry, INSET, PLATE_HEIGHT, roundedShape, TIER_HEIGHT } from './geometry'
 import { outline } from './outline'
 import { disposeObject, flatText, readColor, sideMaterial, type FlatText } from './paint'
-import type { MapLot, WarehouseLayout } from './types'
+import type { MapLot, WarehouseLayout } from '@/shared/warehouse-map/types'
 
 export type BlockLook = {
   selected: boolean

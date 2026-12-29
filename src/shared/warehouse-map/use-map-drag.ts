@@ -1,6 +1,6 @@
 import { useRef, type PointerEvent } from 'react'
 import { playSound } from '@/shared/sound/sound'
-import type { WarehouseScene } from './warehouse-scene'
+import type { WarehouseScene } from '@/shared/warehouse-map/scene/warehouse-scene'
 
 /** A press that moves further than this is a drag, not a click. */
 const CLICK_PX = 5

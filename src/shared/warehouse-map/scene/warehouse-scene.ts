@@ -15,7 +15,7 @@ import { aimCamera, DESIGN_WIDTH } from './map-camera'
 import { approach } from './motion'
 import { disposeObject } from './paint'
 import { SoftShadow } from './soft-shadow'
-import type { MapLot, WarehouseLayout } from './types'
+import type { MapLot, WarehouseLayout } from '@/shared/warehouse-map/types'
 
 const START_ANGLE = 36
 
