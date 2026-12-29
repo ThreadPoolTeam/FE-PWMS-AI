@@ -210,6 +210,7 @@ Ant Design tô mục đang chọn bằng `colorPrimary`. Ở đây mục đang c
 - Khung "Còn 3 chỗ cần sửa" phía trên biểu mẫu.
 - Bộ lọc xếp nhãn làm vỡ hàng. Ngăn kéo để trống quá nửa.
 - Toast nhiều chữ, có nút chữ, có chữ trên đế màu, hoặc ô vuông dàn đều hết bề ngang.
+- Viền màu mảnh lộ ra quanh góc bo của phần trắng, như ở đế toast. Hai lớp cùng bo góc thì không xếp trùng khít lên nhau: lớp màu bên dưới chỉ bắt đầu từ chỗ nó cần lộ ra. Viền ngoài của thẻ dùng màu mực trong suốt, không dùng xám đặc vì trên nền tối nó thành viền trắng. Phóng ảnh 3 lần để kiểm tra góc, trên cả nền sáng lẫn nền tối.
 - Dải báo nền nhạt phẳng. Gạch chân bước hiện tại.
 - Trang lỗi chạy theo chuột, xếp số bằng khối hàng, hoặc ghi "Mất mạng". Dùng "Offline" hoặc "Mất kết nối".
 - Bắt bấm trúng ô tích mới chọn được hàng.

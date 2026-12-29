@@ -63,20 +63,30 @@
 }
 
 .card {
-  overflow: hidden;
+  position: relative;
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
-  background: var(--base);
   border-radius: 14px;
   box-shadow:
-    0 0 0 1px var(--pw-border),
+    0 0 0 1px rgb(23 23 26 / 8%),
     0 16px 34px -14px rgb(23 23 26 / 30%);
   transform: translateX(var(--drag));
   transition:
     transform 0.35s var(--pw-ease),
     opacity 0.35s;
   animation: enter 0.5s var(--pw-ease);
+}
+
+/* The color starts where the white row begins to curve. Laid under the whole row, it would show
+   through as a thin line around the white corners. The outline of the card is see-through for the
+   same reason: solid gray looks like a white line around the color on a dark background. */
+.card::before {
+  position: absolute;
+  inset: calc(var(--row) - 14px) 0 0;
+  content: '';
+  background: var(--base);
+  border-radius: 0 0 14px 14px;
 }
 
 .card[data-dragging='true'] {
@@ -101,6 +111,7 @@
 }
 
 .row {
+  position: relative;
   container-type: inline-size;
   display: flex;
   gap: 2px;
@@ -177,6 +188,7 @@
 }
 
 .countdown {
+  position: relative;
   display: flex;
   gap: 3px;
   align-items: center;
@@ -240,7 +252,7 @@
 }
 
 .visual {
-  --status-scale: 0.86;
+  --status-unit: 0.86px;
 
   display: grid;
   place-items: center;
