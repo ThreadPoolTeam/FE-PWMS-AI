@@ -27,6 +27,7 @@ function answer(path: string, body: Record<string, string>): Response {
     case '/auth/antiforgery':
       return json({ requestToken: 'token' })
     case '/auth/login':
+      if ((body.password?.length ?? 0) > 128) return refuse(422, 'VALIDATION_FAILED')
       if (body.password !== PASSWORD) return refuse(401, 'INVALID_CREDENTIALS')
       signedIn = true
       return json({ emailConfirmed })
@@ -88,6 +89,17 @@ it('asks to log in, then returns to the page that was opened', async () => {
   await userEvent.type(screen.getByLabelText('Mật khẩu'), `${PASSWORD}{Enter}`)
   expect(await screen.findByText('Không có quyền truy cập', {}, WAIT)).toBeVisible()
   expect(router.state.location.pathname + router.state.location.search).toBe('/forbidden?tab=2')
+})
+
+it('says the password is wrong when it is longer than any can be', async () => {
+  renderAt('/login')
+
+  await heading('Đăng nhập')
+  await userEvent.type(screen.getByLabelText('Email'), EMAIL)
+  await userEvent.click(screen.getByLabelText('Mật khẩu'))
+  await userEvent.paste('x'.repeat(200))
+  await press('Đăng nhập')
+  expect(await screen.findByText('Email hoặc mật khẩu không đúng')).toBeInTheDocument()
 })
 
 it('says which fields are empty without calling the backend', async () => {

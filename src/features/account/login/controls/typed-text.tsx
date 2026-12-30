@@ -1,3 +1,4 @@
+import { letters } from '@/shared/letters'
 import styles from './typed-text.module.css'
 
 /**
@@ -7,8 +8,8 @@ import styles from './typed-text.module.css'
 export function TypedText({ value, masked }: { value: string; masked: boolean }) {
   return (
     <span className={styles.text} data-masked={masked} aria-hidden>
-      {value.split('').map((character, index) => (
-        <i key={masked ? index : `${index}-${character}`}>{masked ? '•' : character}</i>
+      {letters(value).map((letter, index) => (
+        <i key={masked ? index : `${index}-${letter}`}>{masked ? '•' : letter}</i>
       ))}
     </span>
   )

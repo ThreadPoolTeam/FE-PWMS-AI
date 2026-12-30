@@ -44,7 +44,8 @@ export function LoginForm({ email, onForgot, onLoggedIn }: LoginFormProps) {
     onSuccess: ({ emailConfirmed }, values) => onLoggedIn(emailConfirmed, values.email),
     onError: (error, values) => {
       const wait = waitSeconds(error)
-      if (hasCode(error, 'INVALID_CREDENTIALS')) {
+      // The backend also refuses what no account can have, such as a password that is too long.
+      if (hasCode(error, 'INVALID_CREDENTIALS') || hasCode(error, 'VALIDATION_FAILED')) {
         setRefused(refused + 1)
         const key = refused + 1 >= WARN_AFTER ? 'login.refusedOften' : 'login.refused'
         form.setError('password', { type: 'refused', message: key }, { shouldFocus: true })
