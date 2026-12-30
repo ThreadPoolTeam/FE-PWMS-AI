@@ -42,7 +42,8 @@ export function useChange<V, R>({ task, run, onDone, onFieldErrors }: ChangeOpti
       const { errors = {}, code } = error instanceof ApiError ? error.problem : {}
       if (onFieldErrors?.(errors, code)) return
       toast.error(name(values), { error, reason: explain(error, t) })
-      if (error instanceof ApiError && error.status === 409) void refresh()
+      // Somebody else may have saved first, or a part of this change went through.
+      void refresh()
     },
   })
 }

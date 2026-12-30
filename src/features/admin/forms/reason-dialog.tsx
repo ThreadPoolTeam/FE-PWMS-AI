@@ -49,7 +49,12 @@ export function ReasonDialog(props: ReasonDialogProps) {
   }
 
   return (
-    <FitDialog {...dialog} onSubmit={submit} afterClose={reset}>
+    <FitDialog
+      {...dialog}
+      edited={chosen !== '' || text !== ''}
+      onSubmit={submit}
+      afterClose={reset}
+    >
       <div className={styles.form}>
         {children}
         <div>

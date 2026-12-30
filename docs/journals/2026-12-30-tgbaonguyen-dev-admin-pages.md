@@ -15,6 +15,7 @@
 - Thanh lưu nằm ở đầu trang, chỉ hiện khi có thay đổi. Ctrl+K tìm nhanh trang và người.
 - Khung quản trị dùng thanh cuộn riêng của dự án và có nút về đầu trang.
 - Thử lại với dữ liệu lạ và sửa: ngày sai trên đường dẫn làm sập trang Nhật ký, bấm đúp gửi hai lần, chữ đang gõ bị mất khi người khác lưu trước, emoji bị cắt đôi ở ô tên. Đường dẫn có bộ lọc sai thì báo rõ và có nút "Xem tất cả".
+- Hai người cùng sửa quyền, vai trò hoặc cấu hình thì giữ thay đổi của cả hai. Rời trang khi chưa lưu thì được hỏi lại. Ô đăng nhập không còn cắt đôi emoji.
 - Chạy thử trên Chrome với backend và hộp thư thử ở máy cá nhân, từ 320px đến 1650px.
 
 ## Đã chốt
@@ -28,4 +29,5 @@
 
 - Các lý do có sẵn do FE tự đặt, nhóm cần xem lại.
 - Hồ sơ cá nhân (sửa hồ sơ, đổi mật khẩu, ảnh, phiên đăng nhập) chưa có trang.
+- Màn đặt mật khẩu luôn ghi "Từ 10 ký tự" dù cấu hình yêu cầu dài hơn, vì chưa có API công khai trả về quy định. Gửi lên thì backend báo đúng số.
 - Chưa thử trên Firefox, Safari và điện thoại thật.

@@ -38,7 +38,10 @@ Bốn trang trong `src/features/admin/` là mẫu cho các trang sau. Trang mớ
 - Lỗi hiện ngay dưới ô nhập. Lỗi 422 từ backend gắn về đúng ô.
 - Khóa nút gửi khi đang gửi. Lệnh ghi dùng `useChange` hoặc `useSingleMutation`, vì `isPending` đổi chậm hơn cú bấm đúp.
 - Người khác lưu trước thì giữ chữ đang gõ, chỉ cập nhật ô chưa sửa (`keepDirtyValues`). Đang gõ dở thì Esc không đóng biểu mẫu.
-- Lấy chữ cái đầu hoặc cắt ngắn chữ thì dùng `letters()`, không dùng `slice` hay `charAt`, vì chúng cắt đôi emoji.
+- Danh sách ô tích và cấu hình chỉ giữ phần người dùng vừa đổi (`Picks`, `applyPicks`), không giữ bản sao cả danh sách, vì lưu lại sẽ ghi đè thay đổi của người khác.
+- `SaveBar` tự hỏi trước khi rời trang lúc còn thay đổi chưa lưu.
+- Ngăn chi tiết không tải được thì dùng `LoadFailed`: mục không có thật thì cho đóng, lỗi máy chủ thì cho thử lại.
+- Lấy chữ cái đầu hoặc cắt ngắn chữ thì dùng `letters()`, không dùng `slice`, `charAt` hay `split('')`, vì chúng cắt đôi emoji.
 
 ## 2D và 3D
 

@@ -9,13 +9,13 @@ const manager = role('manager', 'read', 'write')
 const staff = role('staff')
 
 it('counts every added and removed permission', () => {
-  const draft = { manager: ['read', 'export'], staff: ['read'] }
+  const draft = { manager: { write: false, export: true }, staff: { read: true } }
 
   expect(countChanges([manager, staff], draft)).toEqual({ count: 3, roles: [manager, staff] })
 })
 
 it('sees no change when everything is back as it was', () => {
-  expect(countChanges([manager, staff], { manager: ['write', 'read'] })).toEqual({
+  expect(countChanges([manager, staff], { manager: { read: true, export: false } })).toEqual({
     count: 0,
     roles: [],
   })

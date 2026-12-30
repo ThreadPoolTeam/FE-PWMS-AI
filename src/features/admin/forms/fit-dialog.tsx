@@ -9,13 +9,15 @@ type FitDialogProps = {
   title: string
   description?: string
   confirm: string
+  /** Says "Hủy" when left out. */
+  cancel?: string
   pending: boolean
   /** Something was typed, so Esc must not throw it away. */
   edited?: boolean
   onSubmit: () => void
   onClose: () => void
   afterClose?: () => void
-  children: ReactNode
+  children?: ReactNode
 }
 
 /** For two to five fields. Hugs its content instead of leaving half a drawer empty. */
@@ -25,6 +27,7 @@ export function FitDialog(props: FitDialogProps) {
     title,
     description,
     confirm,
+    cancel,
     pending,
     edited = false,
     onSubmit,
@@ -58,7 +61,7 @@ export function FitDialog(props: FitDialogProps) {
         {props.children}
         <footer className={styles.actions}>
           <Button disabled={pending} onClick={onClose}>
-            {t('admin.cancel')}
+            {cancel ?? t('admin.cancel')}
           </Button>
           <SaveButton label={confirm} pending={pending} />
         </footer>

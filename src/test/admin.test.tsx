@@ -327,3 +327,130 @@ it('refuses settings out of range and shows before and after when saving', async
   expect(dialog.getByText('15 phút')).toBeInTheDocument()
   expect(dialog.getByText('30 phút')).toBeInTheDocument()
 })
+
+/** Somebody else saves first: the next write is refused, and `path` answers with their version. */
+async function whenSomebodyElseSaved(path: string, theirs: unknown, act: () => Promise<void>) {
+  const before = answers[path]
+  answers[path] = theirs
+  refusal = { status: 409, body: { code: 'VERSION_CONFLICT' } }
+  try {
+    await act()
+  } finally {
+    answers[path] = before
+  }
+}
+
+it('keeps a permission somebody else gave while this table was open', async () => {
+  renderAt('/system/roles')
+  const name = 'Nhân viên kho: Quản lý tài khoản'
+  await userEvent.click(await screen.findByRole('checkbox', { name }, WAIT))
+  const theirs = page([roles[0], { ...roles[1], version: 2, permissions: [permissions[1]] }])
+  await whenSomebodyElseSaved('/roles', theirs, async () => {
+    await userEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+    const given = screen.getByRole('checkbox', { name: 'Nhân viên kho: Tra cứu nhật ký' })
+    await waitFor(() => expect(given).toBeChecked(), WAIT)
+    expect(screen.getByRole('checkbox', { name })).toBeChecked()
+
+    refusal = undefined
+    await new Promise((resolve) => setTimeout(resolve, 600))
+    await userEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+    await waitFor(() => expect(sent).toHaveLength(2))
+    expect(sent[1]?.body).toEqual({ version: 2, permissionIds: ['p2', 'p1'] })
+  })
+}, 15_000)
+
+it('keeps typed settings and takes the ones somebody else saved', async () => {
+  renderAt('/system/security')
+  const lockout = await screen.findByLabelText('Khóa trong', {}, WAIT)
+  await userEvent.clear(lockout)
+  await userEvent.type(lockout, '30')
+  await userEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+  const dialog = within(await screen.findByRole('dialog'))
+  await userEvent.click(dialog.getAllByRole('radio')[0]!)
+  await userEvent.type(dialog.getByRole('textbox'), 'Siết lại cách đăng nhập')
+  const theirs = { ...settings, version: 4, value: { ...settings.value, passwordMinLength: 14 } }
+  await whenSomebodyElseSaved('/security-settings', theirs, async () => {
+    await userEvent.click(dialog.getAllByRole('button').at(-1)!)
+    await waitFor(() => expect(screen.getByLabelText('Độ dài tối thiểu')).toHaveValue('14'), WAIT)
+    expect(lockout).toHaveValue('30')
+  })
+}, 15_000)
+
+it('asks before unsaved permissions are lost, but not when only filtering', async () => {
+  const router = renderAt('/system/roles')
+  const cell = await screen.findByRole('checkbox', { name: 'Nhân viên kho: Tra cứu nhật ký' }, WAIT)
+  await userEvent.click(cell)
+  await userEvent.click(screen.getByRole('button', { name: /^Đang dùng/ }))
+  expect(router.state.location.search).toBe('?state=active')
+
+  const leave = () => router.navigate('/system/users')
+  void leave()
+  await userEvent.click(await screen.findByRole('button', { name: 'Ở lại' }))
+  expect(router.state.location.pathname).toBe('/system/roles')
+  void leave()
+  await userEvent.click(await screen.findByRole('button', { name: 'Bỏ thay đổi và rời đi' }))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/system/users'))
+}, 15_000)
+
+it.each(['/system/users', '/system/roles', '/system/audit'])(
+  'says that a record in the address of %s is not there',
+  async (path) => {
+    const router = renderAt(`${path}?open=abc`)
+    expect(await screen.findByText('Không tìm thấy mục này', {}, WAIT)).toBeInTheDocument()
+    const drawer = within(screen.getByRole('dialog'))
+    expect(drawer.queryByRole('button', { name: 'Thử lại' })).not.toBeInTheDocument()
+    await userEvent.click(drawer.getByText('Đóng'))
+    await waitFor(() => expect(router.state.location.search).toBe(''))
+  },
+  15_000,
+)
+
+it('leads out of an address whose filter the backend refuses', async () => {
+  const usual = globalThis.fetch
+  vi.stubGlobal('fetch', async (url: string, init: RequestInit) =>
+    url.includes('roleId=abc') ? Response.json({}, { status: 400 }) : usual(url, init),
+  )
+  const router = renderAt('/system/users?role=abc')
+  await userEvent.click(await screen.findByRole('button', { name: 'Xem tất cả' }, WAIT))
+  expect(await screen.findByText('Lê Thu Hà', {}, WAIT)).toBeVisible()
+  expect(router.state.location.search).toBe('')
+}, 15_000)
+
+/** The drawer around `field`, unless it is on its way out. */
+const isStaying = (field: HTMLElement) =>
+  !/-leave/.test(field.closest('.ant-drawer-content-wrapper')?.className ?? '-leave')
+
+it('does not throw a half-filled account away on Escape', async () => {
+  renderAt('/system/users')
+  await userEvent.click(await screen.findByRole('button', { name: 'Tạo tài khoản' }, WAIT))
+  const name = await screen.findByLabelText('Họ tên')
+  await userEvent.type(name, 'Trần Hà')
+  await userEvent.keyboard('{Escape}')
+  expect(isStaying(name)).toBe(true)
+
+  await userEvent.clear(name)
+  await userEvent.keyboard('{Escape}')
+  expect(isStaying(name)).toBe(false)
+}, 15_000)
+
+it('keeps a role somebody else gave while the roles were being changed', async () => {
+  renderAt('/system/users?open=u1')
+  await userEvent.click(await screen.findByRole('button', { name: 'Đổi vai trò' }, WAIT))
+  const reason = await screen.findByRole('textbox', { name: 'Mô tả' })
+  const dialog = within(reason.closest('form')!)
+  await userEvent.click(await dialog.findByRole('checkbox', { name: 'Nhân viên kho' }))
+  await userEvent.click(dialog.getByRole('checkbox', { name: 'Quản trị viên' }))
+  await userEvent.click(dialog.getAllByRole('radio')[0]!)
+  await userEvent.type(reason, 'Chuyển sang bộ phận khác')
+  const given = { id: 'r3', code: 'NEW', name: 'Vai trò mới', isActive: true }
+  const theirs = { ...user, version: 8, roles: [...user.roles, given] }
+  await whenSomebodyElseSaved('/users/u1', theirs, async () => {
+    const send = () => userEvent.click(dialog.getAllByRole('button').at(-1)!)
+    await send()
+    refusal = undefined
+    await new Promise((resolve) => setTimeout(resolve, 600))
+    await send()
+    await waitFor(() => expect(sent).toHaveLength(2))
+    expect(sent[1]?.body).toMatchObject({ version: 8, roleIds: ['r3', 'r1'] })
+  })
+}, 15_000)

@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { HeaderSlot } from '@/shared/header-slot'
 import { Loader } from '@/shared/loader/loader'
+import { LeaveGuard } from './leave-guard'
 import styles from './save-bar.module.css'
 
 type SaveBarProps = {
@@ -50,5 +51,10 @@ export function SaveBar(props: SaveBarProps) {
       </Button>
     </div>
   )
-  return slot ? createPortal(bar, slot) : bar
+  return (
+    <>
+      {slot ? createPortal(bar, slot) : bar}
+      <LeaveGuard />
+    </>
+  )
 }
