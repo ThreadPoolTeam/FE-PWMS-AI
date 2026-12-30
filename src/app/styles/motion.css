@@ -1,0 +1,51 @@
+/*
+ * Motion shared by every page. Put `data-motion` on what appears, and `--order` on the ones that
+ * follow each other. Only new elements move: what was already there stays still.
+ */
+
+[data-motion='rise'] {
+  animation: pw-rise 0.44s var(--pw-ease) calc(var(--order, 0) * 26ms) backwards;
+}
+
+[data-motion='pop'] {
+  animation: pw-pop 0.36s var(--pw-spring) calc(var(--order, 0) * 26ms) backwards;
+}
+
+[data-motion='grow'] {
+  transform-origin: bottom;
+  animation: pw-grow 0.5s var(--pw-ease) calc(var(--order, 0) * 26ms) backwards;
+}
+
+@keyframes pw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes pw-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes pw-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] {
+    animation: none;
+  }
+
+  /* Not zero: some components wait for the end of a transition. */
+  *,
+  ::before,
+  ::after {
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,267 @@
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 18px;
+}
+
+.table th {
+  height: 38px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pw-ink-muted);
+  background: var(--pw-page);
+  border-bottom: 1px solid var(--pw-border);
+}
+
+.table th button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 28px;
+  padding: 0 8px;
+  margin-left: -8px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    transform 0.18s var(--pw-ease);
+}
+
+.table th button:hover {
+  color: var(--pw-ink);
+  background: var(--pw-soft-strong);
+}
+
+.table th button:active {
+  transform: scale(0.96);
+}
+
+.table th button:focus-visible {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: -2px;
+}
+
+.table th :global(.anticon) {
+  font-size: 11px;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    transform 0.35s var(--pw-spring);
+}
+
+.table th button:hover :global(.anticon) {
+  transform: translateY(-1px) scale(1.15);
+}
+
+.table th button:hover :global(.anticon) {
+  opacity: 0.5;
+}
+
+.table th button[data-active='true'] {
+  font-weight: 600;
+  color: var(--pw-ink);
+}
+
+.table th button[data-active='true'] :global(.anticon) {
+  opacity: 1;
+}
+
+.table tbody tr {
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.table td {
+  height: 54px;
+  color: var(--pw-ink-secondary);
+}
+
+.table tbody tr + tr td {
+  border-top: 1px solid var(--pw-soft-strong);
+}
+
+.table tbody tr:hover {
+  background: var(--pw-page);
+}
+
+.table tbody tr:active {
+  background: var(--pw-soft);
+}
+
+.table tbody tr[data-open='true'] {
+  background: var(--pw-soft);
+}
+
+.table tr[data-off='true'] td {
+  color: var(--pw-ink-muted);
+}
+
+.open {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  font: inherit;
+  color: var(--pw-ink);
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+.open::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.open:focus-visible::after {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: -3px;
+  border-radius: 10px;
+}
+
+.table tr[data-off='true'] .open > * {
+  opacity: 0.62;
+}
+
+/* Text for wide tables, and the shorter one that takes its place in narrow ones. */
+.table [data-until] {
+  display: none;
+}
+
+.table .go {
+  width: 44px;
+  padding: 0 18px 0 0;
+  text-align: right;
+}
+
+.go :global(.anticon) {
+  font-size: 12px;
+  color: var(--pw-border-control-hover);
+  transition:
+    color 0.2s,
+    transform 0.35s var(--pw-spring);
+}
+
+.table tr[data-open='true'] .go :global(.anticon) {
+  color: var(--pw-ink);
+  transform: translateX(4px);
+}
+
+.table [data-face] {
+  transition: transform 0.35s var(--pw-spring);
+}
+
+@media (hover: hover) {
+  .table tbody tr:hover .go :global(.anticon) {
+    color: var(--pw-ink);
+    transform: translateX(4px);
+  }
+
+  .table tbody tr:hover [data-face] {
+    transform: rotate(-5deg) scale(1.08);
+  }
+}
+
+.table tbody tr:active [data-face] {
+  transform: scale(0.92);
+}
+
+@container (width <= 980px) {
+  .table th:first-child {
+    width: 38% !important;
+  }
+
+  .table [data-from='wide'] {
+    display: none;
+  }
+
+  .table [data-until='wide'] {
+    display: block;
+  }
+}
+
+@container (width <= 680px) {
+  .table [data-from='medium'] {
+    display: none;
+  }
+
+  .table [data-until='medium'] {
+    display: inline;
+  }
+
+  .table th:first-child {
+    width: auto !important;
+  }
+}
+
+/* No room for two columns: the last one moves below the name. */
+@container (width <= 480px) {
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table td {
+    display: block;
+  }
+
+  .table tbody tr {
+    display: grid;
+    gap: 4px;
+    padding: 10px 40px 10px 14px;
+  }
+
+  .table tbody tr + tr {
+    border-top: 1px solid var(--pw-soft-strong);
+  }
+
+  .table tbody tr + tr td {
+    border-top: 0;
+  }
+
+  .table td,
+  .table td:first-child {
+    height: auto;
+    padding: 0;
+  }
+
+  /* Lines up with the name, next to the picture. */
+  .table td:nth-last-child(2) {
+    padding-left: 48px;
+  }
+
+  .table td:empty {
+    display: none;
+  }
+
+  .table .go {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    width: auto;
+    padding: 0;
+    translate: 0 -50%;
+  }
+}

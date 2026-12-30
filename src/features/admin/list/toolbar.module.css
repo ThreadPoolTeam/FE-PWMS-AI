@@ -1,0 +1,17 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--pw-border);
+}
+
+/* Search gets a whole row when the tabs fill the first one. */
+@container (width <= 980px) {
+  .toolbar > [data-quick-tabs] + :has(input) {
+    flex: 1 1 100%;
+  }
+}

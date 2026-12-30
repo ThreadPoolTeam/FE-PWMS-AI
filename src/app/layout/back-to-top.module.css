@@ -1,0 +1,72 @@
+.top {
+  --edge: 3px;
+
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 16px;
+  color: var(--pw-ink);
+  cursor: pointer;
+  background: var(--pw-card);
+  border: 1px solid var(--pw-border-control);
+  border-radius: 14px;
+  box-shadow:
+    0 var(--edge) 0 var(--pw-border-control),
+    0 14px 24px -12px rgb(23 23 26 / 30%);
+  opacity: 0;
+  transform: translateY(16px) scale(0.8);
+  transition:
+    opacity 0.2s,
+    transform 0.4s var(--pw-spring),
+    box-shadow 0.18s var(--pw-ease);
+}
+
+.top[data-shown='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stays clear of the bar with the save button. */
+:global(body:has(main [data-bottom-actions])) .top {
+  bottom: 98px;
+}
+
+.top :global(.anticon) {
+  transition: transform 0.35s var(--pw-spring);
+}
+
+.top:hover :global(.anticon) {
+  transform: translateY(-3px);
+}
+
+.top[data-shown='true']:active {
+  --edge: 0px;
+
+  transform: translateY(3px);
+  transition-duration: 0.05s;
+}
+
+.top:focus-visible {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: 3px;
+}
+
+@media (width <= 640px) {
+  .top {
+    right: 14px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top,
+  .top :global(.anticon) {
+    transition: none;
+  }
+}

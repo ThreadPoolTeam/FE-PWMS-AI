@@ -3,6 +3,8 @@
   color-scheme: light;
   --pw-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pw-spring: cubic-bezier(0.34, 1.5, 0.5, 1);
+  /* The chosen item of a vertical list fades in while the old one fades out. */
+  --pw-fade: 0.28s ease;
 }
 
 /* Ant Design has no token for body weight or figure style. */
@@ -21,4 +23,35 @@ textarea {
 /* Ant Design keeps pagination on one line, which overflows narrow phones. */
 .ant-pagination {
   flex-wrap: wrap;
+}
+
+/* Lists, drawers and menus that scroll. The page itself uses PageScrollbar. */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--pw-border-control) padding-box;
+    border: 3px solid transparent;
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--pw-ink-muted);
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: none;
+  }
+
+  /* Firefox */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--pw-border-control) transparent;
+      scrollbar-width: thin;
+    }
+  }
 }

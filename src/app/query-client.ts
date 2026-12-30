@@ -1,5 +1,5 @@
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
-import { profileQuery } from '@/features/account/account-api'
+import { profileQuery } from '@/shared/profile'
 import { ApiError } from '@/shared/http'
 
 const MAX_RETRIES = 2

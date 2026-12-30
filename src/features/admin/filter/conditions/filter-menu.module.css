@@ -1,0 +1,39 @@
+.anchor {
+  position: absolute;
+  inset: 0 0 -4px;
+  pointer-events: none;
+}
+
+/* The button grows with the number, so neither covers the other. */
+.with.with {
+  width: auto;
+  padding: 0 8px 0 11px;
+  color: var(--pw-ink);
+}
+
+.chosen {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.count {
+  min-width: 20px;
+  padding: 0 5px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--pw-card);
+  background: var(--pw-ink);
+  border-radius: 7px;
+}
+
+.popover {
+  max-width: none;
+}
+
+.popover .box {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}

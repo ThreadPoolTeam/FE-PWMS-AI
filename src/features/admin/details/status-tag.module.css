@@ -1,0 +1,40 @@
+.tag {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pw-ink-secondary);
+  white-space: nowrap;
+  background: var(--pw-soft);
+  border-radius: 9px;
+}
+
+.tag i {
+  width: 6px;
+  height: 6px;
+  background: currentcolor;
+  border-radius: 2px;
+}
+
+.tag[data-tone='success'] {
+  color: var(--pw-success);
+  background: var(--pw-success-bg);
+}
+
+.tag[data-tone='info'] {
+  color: var(--pw-info);
+  background: var(--pw-info-bg);
+}
+
+.tag[data-tone='warning'] {
+  color: var(--pw-warning);
+  background: var(--pw-warning-bg);
+}
+
+.tag[data-tone='error'] {
+  color: var(--pw-red-text);
+  background: var(--pw-red-bg);
+}

@@ -1,3 +1,5 @@
+import { announceRenewal } from './session-renewal'
+
 const API_BASE = '/api/v1'
 
 /** Error body returned by the backend (RFC 9457, `application/problem+json`). */
@@ -31,6 +33,8 @@ export type HttpOptions = {
   /** Extra headers, such as `If-Match` or `Idempotency-Key`. */
   headers?: Record<string, string>
   signal?: AbortSignal
+  /** Resolve with the raw file instead of JSON. Use `httpFile`. */
+  file?: boolean
 }
 
 let csrfToken: Promise<string> | null = null
@@ -64,10 +68,17 @@ async function readProblem(response: Response): Promise<ProblemDetails> {
   }
 }
 
+let clockOffset = 0
+
+/** Use this to compare with times from the backend: the computer's clock may be wrong. */
+export function serverNow(): number {
+  return Date.now() + clockOffset
+}
+
 async function send<T>(path: string, options: HttpOptions = {}): Promise<T> {
-  const { method = 'GET', body, headers: extraHeaders, signal } = options
+  const { method = 'GET', body, headers: extraHeaders, signal, file } = options
   const headers = new Headers(extraHeaders)
-  headers.set('Accept', 'application/json')
+  headers.set('Accept', file ? '*/*' : 'application/json')
 
   let requestBody: BodyInit | undefined
   if (body instanceof FormData) {
@@ -86,6 +97,8 @@ async function send<T>(path: string, options: HttpOptions = {}): Promise<T> {
     credentials: 'same-origin',
     signal,
   })
+  const answeredAt = Date.parse(response.headers.get('Date') ?? '')
+  if (!Number.isNaN(answeredAt)) clockOffset = answeredAt - Date.now()
 
   if (!response.ok) {
     throw new ApiError(
@@ -95,7 +108,7 @@ async function send<T>(path: string, options: HttpOptions = {}): Promise<T> {
     )
   }
   if (response.status === 204) return undefined as T
-  return (await response.json()) as T
+  return (await (file ? response.blob() : response.json())) as T
 }
 
 /** How long another tab needs to store the cookies it has just renewed. */
@@ -108,6 +121,7 @@ async function renewSession(): Promise<boolean> {
   resetCsrfToken()
   try {
     await send<void>('/auth/refresh', { method: 'POST' })
+    announceRenewal()
     return true
   } catch (error) {
     if (!(error instanceof ApiError)) throw error
@@ -148,4 +162,23 @@ export async function http<T>(path: string, options: HttpOptions = {}): Promise<
     if (expired && !renewed) throw error
     return send<T>(path, options)
   }
+}
+
+/** Downloads a file, with the same session and error handling as `http`. */
+export function httpFile(path: string): Promise<Blob> {
+  return http<Blob>(path, { file: true })
+}
+
+type QueryValue = string | number | boolean | undefined
+
+/** `?a=1&b=2&b=3`, leaving out what is empty. */
+export function toQuery(values: Record<string, QueryValue | string[]>): string {
+  const query = new URLSearchParams()
+  for (const [name, value] of Object.entries(values)) {
+    for (const one of [value].flat()) {
+      if (one !== undefined && one !== '') query.append(name, String(one))
+    }
+  }
+  const text = query.toString()
+  return text && `?${text}`
 }

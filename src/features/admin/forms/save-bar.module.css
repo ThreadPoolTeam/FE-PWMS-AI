@@ -1,0 +1,83 @@
+.bar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  height: 40px;
+  padding: 4px 4px 4px 16px;
+  color: var(--pw-card);
+  background: var(--pw-ink);
+  border-radius: 14px;
+  animation: drop 0.42s var(--pw-spring);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.94);
+  }
+}
+
+.bar output {
+  min-width: 0;
+  margin-right: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bar[data-blocked='true'] output::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  content: '';
+  background: var(--pw-red-hover);
+  border-radius: 3px;
+}
+
+.bar .discard {
+  flex: none;
+  color: var(--pw-card);
+}
+
+.bar .discard:hover:enabled {
+  color: var(--pw-card);
+  background: var(--pw-dark-hover);
+}
+
+.bar .save {
+  flex: none;
+  color: var(--pw-ink);
+  background: var(--pw-card);
+  border-color: transparent;
+}
+
+.bar .save:disabled {
+  color: var(--pw-faint);
+  background: var(--pw-dark-hover);
+}
+
+.bar :focus-visible {
+  outline: 2px solid var(--pw-card);
+  outline-offset: -4px;
+}
+
+@media (width <= 640px) {
+  .bar {
+    width: 100%;
+  }
+
+  .bar output {
+    flex: 1;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}

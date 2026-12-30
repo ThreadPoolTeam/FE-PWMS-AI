@@ -35,5 +35,5 @@ Mẫu để theo: `src/features/account/login/` và `src/features/landing/`.
 ## Thêm chức năng mới
 
 1. Tạo `src/features/<tên>/` với trang, form và file `<tên>-api.ts`.
-2. Thêm đường dẫn vào `src/app/routes.tsx`, menu vào mảng `items` trong `src/app/layout/app-layout.tsx`.
+2. Thêm đường dẫn theo [routes.md](routes.md) vào `src/app/routes.tsx`, trang và quyền cần có vào `src/app/sections.tsx`.
 3. Thêm chữ hiển thị vào `src/locales/vi/translation.json`.

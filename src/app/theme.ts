@@ -36,6 +36,12 @@ export const palette = {
   darkHover: '#34343B',
   darkEdge: '#050506',
   avatar: '#E3E8F2',
+  // Avatars only, one per person.
+  avatarPeach: '#F6D9C6',
+  avatarGreen: '#CFE3D6',
+  avatarBlue: '#D5DDF3',
+  avatarPurple: '#EADCF1',
+  avatarYellow: '#F5E5B8',
   numberMuted: '#DEDEE4',
   numberDash: '#8C8C96',
   // Bottom edge of the toast and colored keys of the banner. Not for anything else.

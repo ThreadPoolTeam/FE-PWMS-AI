@@ -4,6 +4,7 @@ import 'antd/dist/reset.css'
 import '@/app/styles/fonts.css'
 import '@/app/styles/global.css'
 import '@/app/styles/controls.css'
+import '@/app/styles/motion.css'
 import { App } from '@/app/app'
 import { installControlSounds } from '@/shared/sound/control-sounds'
 

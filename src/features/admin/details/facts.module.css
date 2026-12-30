@@ -1,0 +1,62 @@
+.facts {
+  margin: 0;
+}
+
+.facts > div {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--pw-border);
+}
+
+.facts > div:last-child {
+  border: 0;
+}
+
+.facts dt {
+  flex: none;
+  color: var(--pw-ink-muted);
+}
+
+.facts dd {
+  min-width: 0;
+  margin: 0 0 0 auto;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.facts :global(.ant-typography-copy) {
+  color: var(--pw-ink);
+}
+
+.missing {
+  font-weight: 500;
+  color: var(--pw-ink-muted);
+}
+
+.blocked {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  color: var(--pw-red-text);
+  background: var(--pw-red-bg);
+  border-radius: 12px;
+}
+
+.blocked :global(.anticon) {
+  margin-top: 3px;
+}
+
+.blocked p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.blocked b {
+  display: block;
+  font-weight: 600;
+}

@@ -20,6 +20,87 @@
   overflow: hidden;
 }
 
+.find {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  align-items: center;
+  height: 38px;
+  padding: 0 7px 0 12px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  font: inherit;
+  color: var(--pw-ink-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--pw-card);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--pw-border-control);
+  transition:
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.find:hover {
+  color: var(--pw-ink);
+  box-shadow: inset 0 0 0 1px var(--pw-border-control-hover);
+}
+
+.find:focus-visible {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: -2px;
+}
+
+.find :global(.anticon) {
+  font-size: 16px;
+}
+
+.find kbd {
+  padding: 1px 7px;
+  margin-left: auto;
+  font: inherit;
+  font-size: 12px;
+  background: var(--pw-soft);
+  border-radius: 7px;
+}
+
+.alert {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  margin-left: auto;
+  line-height: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pw-card);
+  background: var(--pw-red);
+  border-radius: 7px;
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* No room for the number, so a small square at the corner of the icon says it. */
+.shell[data-collapsed='true'] .alert {
+  position: absolute;
+  top: 6px;
+  right: 5px;
+  min-width: 0;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  font-size: 0;
+  border-radius: 3px;
+}
+
 .nav {
   display: grid;
   flex: 1;
@@ -27,6 +108,24 @@
   gap: 2px;
   overflow: hidden auto;
   scrollbar-width: none;
+}
+
+.group {
+  padding: 14px 12px 4px;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--pw-ink-muted);
+  text-transform: capitalize;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.group:first-child {
+  padding-top: 4px;
+}
+
+.shell[data-collapsed='true'] .group {
+  opacity: 0;
 }
 
 .item,
@@ -41,8 +140,8 @@
   white-space: nowrap;
   border-radius: 10px;
   transition:
-    color 0.2s,
-    background-color 0.15s;
+    color var(--pw-fade),
+    background-color var(--pw-fade);
 }
 
 .item {
@@ -50,6 +149,7 @@
   isolation: isolate;
   overflow: hidden;
   color: var(--pw-ink-secondary);
+  text-transform: capitalize;
 }
 
 .item::before {
@@ -59,23 +159,11 @@
   content: '';
   background: var(--pw-ink);
   opacity: 0;
-  transition: opacity 0.16s;
+  transition: opacity var(--pw-fade);
 }
 
 .item[aria-current]::before {
   opacity: 1;
-  transition: none;
-  animation: bloom 0.34s var(--pw-ease);
-}
-
-@keyframes bloom {
-  from {
-    clip-path: circle(0 at var(--x, 20px) var(--y, 50%));
-  }
-
-  to {
-    clip-path: circle(240px at var(--x, 20px) var(--y, 50%));
-  }
 }
 
 .item:hover {
@@ -92,14 +180,6 @@
   font-size: 16px;
 }
 
-.item :global(.anticon) {
-  transition: transform 0.35s var(--pw-spring);
-}
-
-.item:active :global(.anticon) {
-  transform: scale(0.8);
-}
-
 .item:focus-visible,
 .toggle:focus-visible {
   outline: 2px solid var(--pw-ink);
@@ -113,8 +193,8 @@
 
 .toggle {
   font: inherit;
-  font-size: 13px;
   color: var(--pw-ink-muted);
+  text-transform: capitalize;
   cursor: pointer;
   background: none;
   border: 0;
@@ -167,21 +247,58 @@
   border-bottom: 1px solid var(--pw-border);
 }
 
-.name {
+.find .label {
+  text-transform: capitalize;
+}
+
+.crumbs {
+  text-transform: capitalize;
+  display: flex;
   flex: 1;
+  gap: 9px;
+  align-items: center;
   min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 15px;
-  font-weight: 600;
+  color: var(--pw-ink-muted);
   white-space: nowrap;
 }
 
-.content {
+.crumbs i {
+  font-style: normal;
+  color: var(--pw-border-control-hover);
+}
+
+.crumbs b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: var(--pw-ink);
+}
+
+.slot {
+  flex: none;
+}
+
+.body {
+  position: relative;
+  display: grid;
   flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   min-height: 0;
-  padding: 26px 28px;
-  overflow: auto;
+}
+
+.content {
+  padding: 24px 28px 76px;
+  overflow: hidden auto;
+  outline: none;
+}
+
+/* Page scrollbar draws its own. Touch screens keep theirs, which hides by itself. */
+@media (hover: hover) and (pointer: fine) {
+  .content {
+    scrollbar-width: none;
+  }
 }
 
 @media (width <= 640px) {
@@ -213,13 +330,29 @@
     grid-column: 2;
   }
 
+  .parent,
+  .crumbs i {
+    display: none;
+  }
+
+  /* Unsaved changes need the whole line. */
+  .crumbs:has(+ .slot:not(:empty)) {
+    display: none;
+  }
+
+  .slot:not(:empty) {
+    flex: 1;
+    min-width: 0;
+  }
+
   .content {
-    padding: 20px 16px;
+    padding: 16px 14px 80px;
   }
 }
 
 @media (pointer: coarse) {
   .item,
+  .find,
   .toggle {
     height: 44px;
   }
@@ -230,6 +363,5 @@
   .shell *,
   .item::before {
     transition: none;
-    animation: none;
   }
 }

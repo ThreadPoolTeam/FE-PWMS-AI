@@ -1,0 +1,61 @@
+.who {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.who > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.who b,
+.who small {
+  display: block;
+}
+
+.who b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.who small {
+  font-size: 12px;
+  color: var(--pw-ink-muted);
+}
+
+.times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.times button {
+  height: 32px;
+  padding: 0 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--pw-ink-secondary);
+  cursor: pointer;
+  background: var(--pw-soft);
+  border: 0;
+  border-radius: 10px;
+}
+
+.times button:hover {
+  background: var(--pw-soft-strong);
+}
+
+.times button[aria-pressed='true'] {
+  color: var(--pw-card);
+  background: var(--pw-ink);
+}
+
+.times button:focus-visible {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: 2px;
+}

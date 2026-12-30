@@ -4,7 +4,7 @@
 
 - Tên file: `<yyyy-mm-dd>-<tên GitHub>-<chủ đề>.md`. Chủ đề bằng tiếng Anh, kebab-case.
 - Tối đa khoảng 30 dòng. Ghi kết quả thật, không chép lại kế hoạch hay liệt kê từng file.
-- Không sửa nhật ký của PR khác. Có thay đổi thì ghi trong nhật ký mới.
+- Không sửa nhật ký của PR khác hay của người khác. Review mà có sửa code thì người review ghi nhật ký riêng.
 - Không lập danh sách nhật ký ở đây, vì file chung sẽ gây conflict.
 
 ## Mẫu
@@ -14,7 +14,7 @@
 
 - **Người làm:** <tên GitHub>
 - **Chức năng:** <feature>
-- **PR:** #<số>
+- **PR:** [#<số>](<link PR>)
 
 ## Đã làm
 

@@ -1,0 +1,164 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 32%);
+  gap: 16px;
+  align-items: start;
+}
+
+.groups {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.group {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  overflow: clip;
+  background: var(--pw-card);
+  border: 1px solid var(--pw-border);
+  border-radius: 20px;
+  container-type: inline-size;
+}
+
+.about {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 18px 14px;
+}
+
+.about > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  background: var(--pw-soft);
+  border-radius: 13px;
+}
+
+.about p {
+  margin: 0;
+  color: var(--pw-ink-secondary);
+}
+
+.rows {
+  margin: 0 14px 14px;
+  border: 1px solid var(--pw-border);
+  border-radius: 14px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(90px, 26%) 136px;
+  gap: 18px;
+  align-items: center;
+  min-height: 66px;
+  padding: 8px 10px 8px 16px;
+}
+
+.row + .row {
+  border-top: 1px solid var(--pw-border);
+}
+
+.row label {
+  font-weight: 600;
+}
+
+.row small {
+  display: block;
+  font-size: 12px;
+  color: var(--pw-ink-muted);
+}
+
+.row small[data-error='true'] {
+  color: var(--pw-red-text);
+}
+
+.row .slider {
+  margin: 0;
+}
+
+.row .slider :global(.ant-slider-rail) {
+  background: var(--pw-soft-strong);
+}
+
+.row .slider :global(.ant-slider-track) {
+  background: var(--pw-ink);
+}
+
+.row .slider :global(.ant-slider-handle)::after {
+  background: var(--pw-card);
+  border-radius: 5px;
+  box-shadow: 0 0 0 2px var(--pw-ink);
+}
+
+.row .slider :global(.ant-slider-handle):focus-visible::after {
+  box-shadow:
+    0 0 0 2px var(--pw-ink),
+    0 0 0 6px rgb(23 23 26 / 14%);
+}
+
+.row .input {
+  width: 100%;
+  height: 44px;
+}
+
+.row .input :global(.ant-input-number-suffix) {
+  color: var(--pw-ink-muted);
+}
+
+.row[data-changed='true'] .input {
+  font-weight: 600;
+}
+
+/* The same mark as an unsaved permission. */
+.row[data-changed='true'] label::after {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  vertical-align: 2px;
+  content: '';
+  background: var(--pw-red);
+  border-radius: 2.5px;
+}
+
+.since {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 11px 18px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--pw-ink-secondary);
+  background: var(--pw-page);
+  border-top: 1px solid var(--pw-border);
+}
+
+@media (width <= 1100px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (width <= 540px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 124px;
+    gap: 12px;
+  }
+
+  .row .slider {
+    display: none;
+  }
+}
+
+@container (width <= 290px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+}

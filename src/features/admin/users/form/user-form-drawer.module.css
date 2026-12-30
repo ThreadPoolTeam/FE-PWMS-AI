@@ -1,0 +1,58 @@
+.form {
+  display: grid;
+  gap: 28px;
+}
+
+.count {
+  flex: 1;
+}
+
+.count > span {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.count i {
+  width: 7px;
+  height: 7px;
+  background: var(--pw-soft-strong);
+  border-radius: 2.5px;
+  transition:
+    background-color 0.3s,
+    transform 0.35s var(--pw-spring);
+}
+
+.count i[data-on='true'] {
+  background: var(--pw-ink);
+}
+
+.count small,
+.invite small {
+  display: block;
+  font-size: 12px;
+  color: var(--pw-ink-muted);
+}
+
+.reason {
+  display: grid;
+  gap: 12px;
+}
+
+.reason p {
+  padding: 12px 14px;
+  margin: 0;
+  color: var(--pw-warning);
+  background: var(--pw-warning-bg);
+  border-radius: 12px;
+}
+
+.invite small {
+  padding-left: 30px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count i {
+    transition: none;
+  }
+}

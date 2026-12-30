@@ -1,0 +1,50 @@
+.space {
+  flex: 1;
+}
+
+.description {
+  margin: 10px 0 0;
+  color: var(--pw-ink-secondary);
+}
+
+.description + .link {
+  margin-top: 10px;
+}
+
+.link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+  color: var(--pw-ink);
+}
+
+.link:hover {
+  color: var(--pw-red-text);
+}
+
+.link :global(.anticon) {
+  font-size: 12px;
+}
+
+.permissions {
+  padding: 0;
+  margin: 0 0 12px;
+  list-style: none;
+}
+
+.permissions li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 600;
+}
+
+.permissions li::before {
+  width: 10px;
+  height: 10px;
+  content: '';
+  background: var(--pw-ink);
+  border-radius: 3px;
+}

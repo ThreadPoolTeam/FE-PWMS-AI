@@ -31,6 +31,7 @@ export function StatusPage(props: StatusCornerProps) {
 
 export const ForbiddenPage = () => <StatusPage status={403} />
 export const NotFoundPage = () => <StatusPage status={404} />
+export const NotReadyPage = () => <StatusPage status={501} />
 
 export function RouteErrorPage() {
   const error = useRouteError()

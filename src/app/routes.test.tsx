@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { expect, it, vi } from 'vitest'
+import { beforeEach, expect, it, vi } from 'vitest'
 import { AppLayout } from '@/app/layout/app-layout'
 import { AppProviders } from './app-providers'
 import { routes } from './routes'
@@ -16,12 +16,34 @@ function renderAt(path: string, pages = routes) {
   )
 }
 
-/** No route uses the layout until the first real page exists. */
+const person = {
+  id: 'me',
+  fullName: 'Trần Nam',
+  emailConfirmed: true,
+  roles: [],
+  permissions: ['USER_MANAGE', 'AUDIT_VIEW'],
+}
+
+let profile: typeof person
+
+beforeEach(() => {
+  profile = person
+  vi.stubGlobal('fetch', async (url: string) =>
+    url.endsWith('/profile')
+      ? Response.json(profile)
+      : Response.json({ items: [], totalCount: 0, page: 1, pageSize: 25 }),
+  )
+})
+
 const inLayout = [
-  { element: <AppLayout />, children: [{ index: true, element: <h1>Tồn kho</h1> }] },
+  {
+    element: <AppLayout />,
+    children: [{ path: '/system/users', element: <h1>Tồn kho</h1> }],
+  },
 ]
 
-it('says that the home page is not ready', async () => {
+it('says that the home page is not ready for people without a page yet', async () => {
+  profile = { ...person, permissions: [] }
   renderAt('/')
 
   expect(await screen.findByRole('heading', { name: 'Tính năng này chưa có' })).toBeVisible()
@@ -29,19 +51,22 @@ it('says that the home page is not ready', async () => {
 })
 
 it('shows a page inside the layout', async () => {
-  renderAt('/', inLayout)
+  renderAt('/system/users', inLayout)
 
   expect(await screen.findByRole('heading', { name: 'Tồn kho' })).toBeVisible()
-  expect(screen.getByRole('link', { name: 'Trang chủ' })).toHaveAttribute('aria-current', 'page')
+  expect(await screen.findByRole('link', { name: 'Tài khoản' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
 })
 
 it('collapses and expands the sidebar', async () => {
-  renderAt('/', inLayout)
+  renderAt('/system/users', inLayout)
 
   await userEvent.click(await screen.findByRole('button', { name: 'Thu gọn' }))
 
   expect(screen.getByRole('button', { name: 'Mở rộng' })).toHaveAttribute('aria-expanded', 'false')
-  expect(screen.getByRole('link', { name: 'Trang chủ' })).toBeInTheDocument()
+  expect(await screen.findByRole('link', { name: 'Tài khoản' })).toBeInTheDocument()
 })
 
 it('shows the forbidden page', async () => {
@@ -51,12 +76,23 @@ it('shows the forbidden page', async () => {
 })
 
 it('shows 404 for unknown paths and goes back home', async () => {
+  profile = { ...person, permissions: [] }
   renderAt('/khong-ton-tai')
 
   expect(await screen.findByText('Không tìm thấy trang')).toBeVisible()
   await userEvent.click(screen.getByRole('button', { name: 'Về trang chủ' }))
   expect(await screen.findByRole('heading', { name: 'Tính năng này chưa có' })).toBeVisible()
 })
+
+it.each(['/me', '/contracts', '/master-data/customers', '/ai-assistant'])(
+  'says that %s is not ready yet',
+  async (path) => {
+    renderAt(path)
+
+    expect(await screen.findByRole('heading', { name: 'Tính năng này chưa có' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Về trang chủ' })).toBeVisible()
+  },
+)
 
 it('shows the landing page without the app menu', async () => {
   vi.stubGlobal('scrollTo', vi.fn<(x: number, y: number) => void>())
@@ -66,4 +102,19 @@ it('shows the landing page without the app menu', async () => {
     'Quản lý kho cho cảng biển',
   )
   expect(screen.queryByRole('button', { name: 'Thu gọn' })).not.toBeInTheDocument()
+})
+
+it('opens the first admin page and lists only the allowed ones', async () => {
+  renderAt('/')
+
+  expect(await screen.findByRole('heading', { name: 'Tài khoản' }, { timeout: 5000 })).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Nhật ký' })).toBeVisible()
+  expect(screen.queryByRole('link', { name: 'Vai trò' })).not.toBeInTheDocument()
+})
+
+it('shows the forbidden page, without the menu, for an admin page that is not allowed', async () => {
+  renderAt('/system/roles')
+
+  expect(await screen.findByText('Không có quyền truy cập')).toBeVisible()
+  expect(screen.queryByRole('link', { name: 'Tài khoản' })).not.toBeInTheDocument()
 })

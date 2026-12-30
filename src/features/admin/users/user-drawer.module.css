@@ -1,0 +1,14 @@
+.space {
+  flex: 1;
+}
+
+.identity {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.identity p {
+  margin: 6px 0 0;
+  color: var(--pw-ink-secondary);
+}

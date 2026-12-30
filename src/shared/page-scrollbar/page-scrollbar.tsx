@@ -1,13 +1,16 @@
-import { useEffect, useRef, type PointerEvent } from 'react'
+import { useEffect, useRef, type PointerEvent, type RefObject } from 'react'
 import styles from './page-scrollbar.module.css'
 
 const MIN_THUMB = 56
 
 /**
- * Replaces the scrollbar of the browser for the whole page. It stays hidden until the mouse comes to
- * the right edge. Wheel, keyboard and touch scrolling do not depend on it.
+ * Replaces the scrollbar of the browser. It stays hidden until the mouse comes to the right edge.
+ * Wheel, keyboard and touch scrolling do not depend on it.
+ *
+ * Without `area` it moves the whole page. With one, place it beside that element, in a box that is
+ * exactly as tall, and give the element a single child so that growing content is noticed.
  */
-export function PageScrollbar() {
+export function PageScrollbar({ area }: { area?: RefObject<HTMLElement | null> }) {
   const track = useRef<HTMLDivElement>(null)
   const thumb = useRef<HTMLDivElement>(null)
   /** Distance from the top of the thumb to the pointer while dragging. */
@@ -16,15 +19,16 @@ export function PageScrollbar() {
   const range = useRef({ page: 0, thumb: 0 })
 
   useEffect(() => {
+    const box = area?.current
     const place = () => {
       const { page, thumb: room } = range.current
-      const top = page ? (window.scrollY / page) * room : 0
+      const top = page ? ((box ? box.scrollTop : window.scrollY) / page) * room : 0
       if (thumb.current) thumb.current.style.transform = `translateY(${top}px)`
     }
     const measure = () => {
       if (!track.current || !thumb.current) return
-      const view = window.innerHeight
-      const full = document.documentElement.scrollHeight
+      const view = box ? box.clientHeight : window.innerHeight
+      const full = (box ?? document.documentElement).scrollHeight
       const height = Math.max(MIN_THUMB, (view / full) * view)
       range.current = { page: full - view, thumb: view - height }
       track.current.hidden = full <= view
@@ -34,21 +38,25 @@ export function PageScrollbar() {
 
     const sizes = new ResizeObserver(measure)
     // The box around the pages. Ant Design keeps the body itself at one screen tall.
-    if (track.current?.parentElement) sizes.observe(track.current.parentElement)
+    const watched = box ? [box, box.firstElementChild] : [track.current?.parentElement]
+    for (const element of watched) if (element) sizes.observe(element)
+    const scroller = box ?? window
     window.addEventListener('resize', measure)
-    window.addEventListener('scroll', place, { passive: true })
+    scroller.addEventListener('scroll', place, { passive: true })
     measure()
     return () => {
       sizes.disconnect()
       window.removeEventListener('resize', measure)
-      window.removeEventListener('scroll', place)
+      scroller.removeEventListener('scroll', place)
     }
-  }, [])
+  }, [area])
 
-  const drag = (event: PointerEvent) => {
+  const drag = (event: PointerEvent<HTMLDivElement>) => {
     if (grip.current === null || range.current.thumb <= 0) return
-    const top = event.clientY - grip.current
-    window.scrollTo(0, (top / range.current.thumb) * range.current.page)
+    const top = event.clientY - event.currentTarget.getBoundingClientRect().top - grip.current
+    const target = (top / range.current.thumb) * range.current.page
+    const scroller = area?.current ?? window
+    scroller.scrollTo(0, target)
   }
 
   const grab = (event: PointerEvent<HTMLDivElement>) => {
@@ -73,6 +81,7 @@ export function PageScrollbar() {
     <div
       ref={track}
       className={styles.track}
+      data-area={Boolean(area)}
       aria-hidden
       onPointerDown={grab}
       onPointerMove={drag}

@@ -1,0 +1,7 @@
+.records {
+  transition: opacity 0.2s;
+}
+
+.records[data-stale='true'] {
+  opacity: 0.55;
+}

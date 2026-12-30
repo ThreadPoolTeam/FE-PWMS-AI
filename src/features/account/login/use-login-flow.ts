@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
-import { profileQuery } from '@/features/account/account-api'
+import { profileQuery } from '@/shared/profile'
 
 /** Kept in memory only: reset tokens must not reach the address bar, history or storage. */
 export type Step =

@@ -1,7 +1,27 @@
 import { Outlet, type RouteObject } from 'react-router'
-import { ForbiddenPage, NotFoundPage, RouteErrorPage } from '@/app/status-pages/status-pages'
+import {
+  ForbiddenPage,
+  NotFoundPage,
+  NotReadyPage,
+  RouteErrorPage,
+} from '@/app/status-pages/status-pages'
+import { SessionWarning } from '@/features/account/session-warning'
+import { AppArea } from './app-area'
 import { HomePage } from './home-page'
 import { RequireLogin } from './require-login'
+
+/** Paths from `docs/systemmd/routes.md` without a page yet. Remove one when its first page is added. */
+const notReady = [
+  'me',
+  'master-data',
+  'layout',
+  'contracts',
+  'inventory',
+  'placement',
+  'reporting',
+  'ai-assistant',
+  'notifications',
+]
 
 export const routes: RouteObject[] = [
   {
@@ -26,14 +46,46 @@ export const routes: RouteObject[] = [
     element: (
       <RequireLogin>
         <Outlet />
+        <SessionWarning />
       </RequireLogin>
     ),
     errorElement: <RouteErrorPage />,
     children: [
       { index: true, element: <HomePage /> },
       { path: 'forbidden', element: <ForbiddenPage /> },
+      ...notReady.map((path) => ({ path: `${path}/*`, element: <NotReadyPage /> })),
+      {
+        element: <AppArea />,
+        HydrateFallback: () => null,
+        children: [
+          {
+            path: 'system/users',
+            lazy: async () => ({
+              Component: (await import('@/features/admin/users/users-page')).UsersPage,
+            }),
+          },
+          {
+            path: 'system/roles',
+            lazy: async () => ({
+              Component: (await import('@/features/admin/roles/roles-page')).RolesPage,
+            }),
+          },
+          {
+            path: 'system/security',
+            lazy: async () => ({
+              Component: (await import('@/features/admin/security/security-page')).SecurityPage,
+            }),
+          },
+          {
+            path: 'system/audit',
+            lazy: async () => ({
+              Component: (await import('@/features/admin/audit/audit-page')).AuditPage,
+            }),
+          },
+        ],
+      },
     ],
   },
-  // Error pages fill the screen, so none of them sits inside AppLayout. The first real page brings AppLayout in.
+  // Error pages fill the screen, so none of them sits inside AppLayout.
   { path: '*', element: <NotFoundPage /> },
 ]

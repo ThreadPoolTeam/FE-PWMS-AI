@@ -1,0 +1,117 @@
+.header {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  align-items: center;
+  padding: 20px 22px 22px;
+  margin-bottom: 16px;
+  background: radial-gradient(circle, var(--pw-map-dot) 1px, transparent 1.4px) 8px 8px / 16px 16px
+    var(--pw-page);
+  border: 1px solid var(--pw-border);
+  border-radius: 20px;
+}
+
+.tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font-size: 26px;
+  color: var(--pw-card);
+  background: var(--pw-red);
+  border-radius: 18px;
+  --order: 5;
+  box-shadow:
+    0 4px 0 var(--pw-red-edge),
+    0 0 0 6px var(--pw-page);
+}
+
+/* The same dots in red, seen only around the pointer. */
+.header::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: radial-gradient(circle, var(--pw-red) 1.3px, transparent 1.7px) 8px 8px / 16px 16px;
+  border-radius: inherit;
+  opacity: 0;
+  mask: radial-gradient(130px circle at var(--x, 0) var(--y, 0), #000, transparent);
+  transition: opacity 0.35s;
+}
+
+@media (hover: hover) {
+  .header:hover::before {
+    opacity: 1;
+  }
+
+  .header:hover .tile :global(.anticon) {
+    transform: rotate(-8deg) scale(1.12);
+  }
+}
+
+.tile :global(.anticon) {
+  transition: transform 0.35s var(--pw-spring);
+}
+
+/* The dots stop around the words, so they never run through the letters. */
+.text {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 2px 12px 4px;
+  margin-left: -8px;
+  background: var(--pw-page);
+  border-radius: 14px;
+}
+
+.text h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  text-transform: capitalize;
+}
+
+.text p {
+  margin: 0;
+  color: var(--pw-ink-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-left: auto;
+}
+
+@media (width <= 640px) {
+  .header {
+    padding: 16px 14px 18px;
+  }
+
+  .tile {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    border-radius: 16px;
+  }
+
+  .text {
+    flex: 1;
+  }
+
+  .text h1 {
+    font-size: 24px;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions > * {
+    flex: 1;
+  }
+}

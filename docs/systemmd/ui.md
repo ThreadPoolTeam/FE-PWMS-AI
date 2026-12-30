@@ -4,7 +4,7 @@ Hình dáng, màu và cách phản hồi theo [design.md](design.md), bắt bu�
 
 - Dựng bằng component của Ant Design, chỉnh cho giống thư viện mẫu. Chỉ tự viết khi component có trong thư viện mẫu mà Ant Design không có. Không thêm thư viện giao diện khác.
 - Màu, cỡ chữ, bo góc nằm ở `src/app/theme.ts`, không ghi cứng mã màu trong component. Cần màu trong code thì lấy qua `theme.useToken()` của Ant Design, trong file CSS thì dùng biến `--pw-*` sinh từ `palette`.
-- Font nằm sẵn trong `src/app/styles/fonts/`, không nạp từ mạng ngoài. `src/app/styles/global.css` và `src/app/styles/controls.css` chỉ chứa thứ Ant Design không có token. Component tự viết dùng CSS Modules đặt cạnh nó.
+- Font nằm sẵn trong `src/app/styles/fonts/`, không nạp từ mạng ngoài. `global.css` và `controls.css` trong `src/app/styles/` chỉ chứa thứ Ant Design không có token. Component tự viết dùng CSS Modules đặt cạnh nó.
 - Mọi chữ hiển thị lấy qua `t()`, không viết thẳng trong component.
 - Ngày giờ hiển thị bằng `formatDateTime()`, luôn theo giờ của kho.
 - Báo kết quả một việc bằng `useToast()` trong `src/shared/toast/`, không dùng `message` hay `notification` của Ant Design. Có `ApiError` thì truyền vào `error` để tự lấy mã status và mã yêu cầu.
@@ -19,6 +19,18 @@ Hình dáng, màu và cách phản hồi theo [design.md](design.md), bắt bu�
 - Không hiện UUID, mã lỗi kỹ thuật hay JSON lỗi của backend. Ngoại lệ: mã status HTTP trên toast, hộp thông báo và trang lỗi, cùng mã yêu cầu để báo hỗ trợ, theo mẫu trong `design.md`. Thiếu tên thì hiện "Chưa cập nhật".
 - Thao tác khó hoàn tác, như xóa hay duyệt, phải hỏi xác nhận.
 - Dùng được bằng bàn phím. Nút chỉ có icon phải có `aria-label`. Không chỉ dùng màu để phân biệt trạng thái.
+
+## Trang quản trị
+
+Bốn trang trong `src/features/admin/` là mẫu cho các trang sau. Trang mới ghép từ các phần dưới đây, không tự làm bảng, bộ lọc hay ngăn kéo riêng.
+
+- Thứ tự trên trang: `PageHeader`, rồi `Card` chứa `Toolbar`, `FilterChips` và `RecordList`. Xem `users-page.tsx`.
+- Danh sách nào cũng dùng `DataTable`. Cột đầu là `Person` cho người, `TitleCell` cho thứ khác. Bấm một hàng thì mở `SideDrawer`. Cột ít quan trọng khai báo `from` để ẩn khi hẹp.
+- `Toolbar`: bên trái là `QuickTabs` hoặc `CardTitle`, bên phải là `SearchBar` gồm ô tìm, sắp xếp, ngày, bộ lọc theo đúng thứ tự đó.
+- `FilterMenu` cho chọn nhiều giá trị trong một điều kiện. Giá trị nằm trong URL, lặp lại tên tham số như `?role=a&role=b`, đọc bằng `list.all()`.
+- Có nhiều ô cần đổi rồi lưu một lần thì dùng `SaveBar`.
+- Tiêu đề trang, tiêu đề thẻ, tiêu đề ngăn kéo, đường dẫn và thanh bên viết hoa chữ đầu mỗi từ, do CSS của component dùng chung lo. File dịch vẫn viết hoa chữ đầu câu. Nút, nhãn, cột và trạng thái chỉ viết hoa chữ đầu câu.
+- Chuyển động dùng chung nằm ở `src/app/styles/motion.css`: gắn `data-motion="rise"`, `"pop"` hoặc `"grow"` cho phần mới hiện, thêm `--order` khi cần nối nhau. Mục đang chọn trong danh sách dọc chỉ mờ dần bằng `--pw-fade`. Số thay đổi dùng `Rolling`, ô tích dùng `Tick`.
 
 ## Form
 

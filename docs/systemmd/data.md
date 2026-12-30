@@ -10,6 +10,7 @@
 
 - Dùng cookie phiên, trình duyệt tự gửi. `http()` tự thêm header `X-CSRF-TOKEN` khi ghi.
 - Cookie truy cập chỉ sống vài phút. Gặp `UNAUTHENTICATED`, `http()` tự gia hạn phiên rồi gửi lại đúng một lần. Các request đang chờ dùng chung một lượt gia hạn. Feature không tự gọi `/auth/refresh`.
+- `SessionWarning` hỏi trước khi phiên tự hết 2 phút, hoặc một phần ba hạn nếu hạn quá ngắn. Giờ hết phiên lấy từ `/profile/sessions`, so theo `serverNow()` vì đồng hồ máy có thể sai. Các tab báo nhau khi phiên được gia hạn.
 - Trang cần đăng nhập nằm trong `RequireLogin` ở `routes.tsx`. Chưa đăng nhập, phiên bị thu hồi hoặc email chưa xác thực thì về `/login`, đăng nhập xong quay lại trang cũ.
 - `/login` gồm cả quên mật khẩu, đặt mật khẩu lần đầu từ thư mời và xác thực email. Mã đặt lại chỉ giữ trong bộ nhớ, không để trên URL.
 - Gọi `resetCsrfToken()` sau khi đăng nhập và đăng xuất.
