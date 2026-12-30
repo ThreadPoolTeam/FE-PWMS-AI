@@ -16,8 +16,6 @@
     "home": "Về trang đầu",
     "product": "Quản lý kho cảng",
     "accounts": {
-      "title": "Hoạt động",
-      "count": "{{active}} trên {{total}}",
       "locked": "{{count}} tài khoản đang bị khóa"
     }
   },

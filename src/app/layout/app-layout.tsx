@@ -9,7 +9,6 @@ import { can, profileQuery } from '@/shared/profile'
 import { PageScrollbar } from '@/shared/page-scrollbar/page-scrollbar'
 import { SoundButton } from '@/shared/sound/sound-button'
 import { sectionsFor } from '@/app/sections'
-import { AccountsCard } from './accounts-card'
 import styles from './app-layout.module.css'
 import { BackToTop } from './back-to-top'
 import { QuickSearch } from './quick-search'
@@ -75,7 +74,6 @@ export function AppLayout() {
           collapseOnPhone()
           setSearching(true)
         }}
-        extra={accounts && accounts.total > 0 && <AccountsCard summary={accounts} />}
         footer={<AccountMenu collapsed={collapsed} />}
       />
       <div className={styles.page} onPointerDown={collapseOnPhone}>
