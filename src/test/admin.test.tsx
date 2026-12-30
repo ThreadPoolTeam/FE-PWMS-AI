@@ -73,11 +73,13 @@ const answers: Record<string, unknown> = {
     permissions: ['USER_MANAGE', 'ROLE_MANAGE', 'CONFIG_MANAGE', 'AUDIT_VIEW'],
   },
   '/users': page([user]),
+  '/users/summary': { total: 5, active: 2, invited: 1, locked: 2, inactive: 0 },
   '/users/u1': user,
   '/roles': page(roles),
   '/permissions': permissions,
   '/security-settings': settings,
   '/audit-events': page([]),
+  '/audit-events/daily': [],
 }
 
 let sent: { method: string; path: string; body: unknown }[]
@@ -121,24 +123,48 @@ it('asks the backend for exactly the chosen state', async () => {
   expect(asked).toContain('/users?isActive=true&isLocked=true&page=1&pageSize=25')
 })
 
-it('filters only when the chosen conditions are applied together', async () => {
+it('filters by role only when the choice is applied, and by state at once', async () => {
   const router = renderAt('/admin/users')
   await userEvent.click(await screen.findByRole('button', { name: 'Bộ lọc' }, WAIT))
   const panel = within(await screen.findByRole('dialog', { name: 'Bộ lọc' }))
   await userEvent.click(panel.getByRole('checkbox', { name: 'Nhân viên kho' }))
-  await userEvent.click(panel.getByRole('tab', { name: 'Trạng thái' }))
-  await userEvent.click(panel.getByRole('checkbox', { name: 'Đang bị khóa' }))
   expect(router.state.location.search).toBe('')
-
   await userEvent.click(await panel.findByRole('button', { name: 'Xem 1 tài khoản' }))
+  expect(router.state.location.search).toBe('?role=r2')
+
+  const main = within(screen.getByRole('main'))
+  await userEvent.click(main.getByRole('button', { name: 'Đang bị khóa, 2' }))
   expect(router.state.location.search).toBe('?role=r2&state=locked')
   await waitFor(() =>
     expect(asked).toContain('/users?roleId=r2&isActive=true&isLocked=true&page=1&pageSize=25'),
   )
 
-  const main = within(screen.getByRole('main'))
-  await userEvent.click(main.getByRole('button', { name: 'Bỏ Đang bị khóa' }))
-  expect(router.state.location.search).toBe('?role=r2')
+  await userEvent.click(main.getByRole('button', { name: 'Bỏ Nhân viên kho' }))
+  expect(router.state.location.search).toBe('?state=locked')
+}, 15_000)
+
+it('sorts by a heading, and the other way round on the second press', async () => {
+  const router = renderAt('/admin/users')
+  await screen.findByText('Lê Thu Hà', {}, WAIT)
+  const heading = screen.getByRole('button', { name: 'Họ tên' })
+  await userEvent.click(heading)
+  await waitFor(() => expect(asked).toContain('/users?sort=fullName&page=1&pageSize=25'))
+  await userEvent.click(heading)
+  expect(router.state.location.search).toBe('?sort=-fullName')
+  expect(screen.getByRole('columnheader', { name: 'Họ tên' })).toHaveAttribute(
+    'aria-sort',
+    'descending',
+  )
+})
+
+it('finds a person from anywhere and opens the account', async () => {
+  const router = renderAt('/admin/security')
+  await screen.findByRole('spinbutton', { name: 'Khóa trong' }, WAIT)
+  await userEvent.keyboard('{Control>}k{/Control}')
+  const dialog = within(await screen.findByRole('dialog'))
+  await userEvent.type(dialog.getByRole('textbox'), 'thu ha')
+  await userEvent.click(await dialog.findByRole('button', { name: /Lê Thu Hà/ }, WAIT))
+  expect(router.state.location.pathname + router.state.location.search).toBe('/admin/users?open=u1')
 }, 15_000)
 
 it('closes the filter without changing anything on Escape', async () => {
@@ -200,10 +226,11 @@ it('shows what the backend refused next to its field', async () => {
 }, 15_000)
 
 it('saves permissions per changed role and keeps the administrator locked', async () => {
-  renderAt('/admin/roles?view=permissions')
+  renderAt('/admin/roles')
   const cell = await screen.findByRole('checkbox', { name: 'Nhân viên kho: Tra cứu nhật ký' }, WAIT)
   expect(screen.getByRole('checkbox', { name: 'Quản trị viên: Quản lý tài khoản' })).toBeDisabled()
 
+  expect(screen.queryByRole('button', { name: 'Lưu' })).not.toBeInTheDocument()
   await userEvent.click(cell)
   expect(screen.getByText('1 thay đổi ở 1 vai trò')).toBeVisible()
   await userEvent.click(screen.getByRole('button', { name: 'Lưu' }))

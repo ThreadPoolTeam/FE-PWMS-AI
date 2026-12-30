@@ -7,21 +7,7 @@
   gap: 14px;
   align-items: center;
   min-height: 65px;
-  padding: 0 4px;
-}
-
-.rows[data-shape='cards'] {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 292px), 1fr));
-  gap: 14px;
-}
-
-.rows[data-shape='cards'] .row {
-  min-height: 122px;
-  padding: 18px;
-  align-items: flex-start;
-  border: 1px solid var(--pw-border);
-  border-radius: 20px;
+  padding: 0 18px;
 }
 
 .row > span {

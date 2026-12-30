@@ -18,7 +18,7 @@ function initials(name: string): string {
     .join('')
 }
 
-type AvatarProps = { name: string; userId?: string; size?: 'normal' | 'large' }
+type AvatarProps = { name: string; userId?: string; size?: 'small' | 'normal' | 'large' }
 
 /** Pass `userId` only when the person has a picture. */
 export function Avatar({ name, userId, size = 'normal' }: AvatarProps) {

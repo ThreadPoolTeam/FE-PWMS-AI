@@ -1,10 +1,11 @@
 import { FilterOutlined } from '@ant-design/icons'
-import { Button, Popover } from 'antd'
+import { Popover } from 'antd'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { FilterGroup, FilterValues } from './filter-group'
 import styles from './filter-menu.module.css'
 import { FilterPanel } from './filter-panel'
+import { BarButton } from './search-bar'
 
 export type FilterMenuProps = {
   groups: FilterGroup[]
@@ -46,7 +47,7 @@ export function FilterMenu({ groups, values, onApply, total, show }: FilterMenuP
         open={open}
         onOpenChange={setOpen}
         trigger="click"
-        placement="bottomLeft"
+        placement="bottomRight"
         align={{ overflow: { adjustX: false, adjustY: true, shiftX: true } }}
         arrow={false}
         destroyOnHidden
@@ -67,23 +68,26 @@ export function FilterMenu({ groups, values, onApply, total, show }: FilterMenuP
       >
         <i className={styles.anchor} aria-hidden />
       </Popover>
-      <Button
+      <BarButton
         ref={button}
-        className={styles.open}
-        icon={<FilterOutlined aria-hidden />}
+        icon={
+          count > 0 ? (
+            <span className={styles.chosen}>
+              <FilterOutlined aria-hidden />
+              <b key={count} className={styles.count}>
+                {count}
+              </b>
+            </span>
+          ) : (
+            <FilterOutlined aria-hidden />
+          )
+        }
+        label={count ? t('admin.filter.openWith', { count }) : t('admin.filter.open')}
         onPointerDown={() => (wasOpen.current = open)}
         onClick={(event) => setOpen(event.detail === 0 ? !open : !wasOpen.current)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={count ? t('admin.filter.openWith', { count }) : t('admin.filter.open')}
-      >
-        <span className={styles.word}>{t('admin.filter.open')}</span>
-        {count > 0 && (
-          <b key={count} className={styles.count}>
-            {count}
-          </b>
-        )}
-      </Button>
+      />
     </>
   )
 }

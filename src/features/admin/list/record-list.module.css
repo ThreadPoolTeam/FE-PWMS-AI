@@ -1,11 +1,3 @@
-/* A surface for the few things that need one, such as an empty list. */
-.card {
-  overflow: hidden;
-  background: var(--pw-card);
-  border-radius: 20px;
-  border: 1px solid var(--pw-border);
-}
-
 .records {
   transition: opacity 0.2s;
 }

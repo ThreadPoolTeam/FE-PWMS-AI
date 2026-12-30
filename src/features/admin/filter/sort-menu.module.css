@@ -1,0 +1,7 @@
+.menu :global(.anticon) {
+  font-size: 12px;
+}
+
+.menu :global(.anticon)[data-on='false'] {
+  opacity: 0;
+}

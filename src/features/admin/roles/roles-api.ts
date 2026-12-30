@@ -15,12 +15,16 @@ export type Role = {
   isActive: boolean
   version: number
   permissions: PermissionView[]
+  /** Only in lists: how many hold it, and the first few of them. */
+  memberCount?: number
+  members?: { id: string; fullName: string; hasAvatar: boolean }[]
 }
 
 export type RoleFilter = {
   search?: string
   isActive?: boolean
   isSystem?: boolean
+  sort?: string
   page: number
   pageSize: number
 }

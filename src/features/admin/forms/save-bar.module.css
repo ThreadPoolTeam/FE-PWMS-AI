@@ -1,47 +1,83 @@
 .bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 4px;
   align-items: center;
-  min-height: 66px;
-  padding: 12px 12px 14px 20px;
-  margin-top: 16px;
-  background: var(--pw-card);
-  border-radius: 20px;
-  box-shadow:
-    0 0 0 1px var(--pw-border),
-    0 14px 30px -18px rgb(23 23 26 / 28%);
+  width: fit-content;
+  max-width: 100%;
+  height: 40px;
+  padding: 4px 4px 4px 16px;
+  color: var(--pw-card);
+  background: var(--pw-ink);
+  border-radius: 14px;
+  animation: drop 0.42s var(--pw-spring);
 }
 
-.bar > output {
-  flex: 1 1 140px;
-  color: var(--pw-ink-secondary);
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.94);
+  }
 }
 
-.bar[data-changed='true'] > output {
+.bar output {
+  min-width: 0;
+  margin-right: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.bar[data-blocked='true'] output::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  content: '';
+  background: var(--pw-red-hover);
+  border-radius: 3px;
+}
+
+.bar .discard {
+  flex: none;
+  color: var(--pw-card);
+}
+
+.bar .discard:hover:enabled {
+  color: var(--pw-card);
+  background: var(--pw-dark-hover);
+}
+
+.bar .save {
+  flex: none;
   color: var(--pw-ink);
+  background: var(--pw-card);
+  border-color: transparent;
 }
 
-.bar > div {
-  display: flex;
-  gap: 10px;
-  transition: opacity 0.2s;
+.bar .save:disabled {
+  color: var(--pw-faint);
+  background: var(--pw-dark-hover);
 }
 
-.bar[data-changed='false'] > div {
-  opacity: 0.4;
+.bar :focus-visible {
+  outline: 2px solid var(--pw-card);
+  outline-offset: -4px;
 }
 
-@media (width <= 480px) {
-  .bar[data-changed='false'] {
-    min-height: 48px;
+@media (width <= 640px) {
+  .bar {
+    width: 100%;
   }
 
-  .bar[data-changed='false'] > div {
-    display: none;
+  .bar output {
+    flex: 1;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
   }
 }

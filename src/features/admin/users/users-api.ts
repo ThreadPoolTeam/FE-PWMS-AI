@@ -32,6 +32,7 @@ export type UserFilter = {
   isActivated?: boolean
   isLocked?: boolean
   department?: string
+  sort?: string
   page: number
   pageSize: number
 }
@@ -40,6 +41,24 @@ export const usersQuery = (filter: UserFilter) =>
   queryOptions({
     queryKey: [ADMIN_KEY, 'users', 'list', filter],
     queryFn: ({ signal }) => http<Page<User>>(`/users${toQuery(filter)}`, { signal }),
+    placeholderData: keepPreviousData,
+  })
+
+/** Accounts by state. Every account is in exactly one. */
+export type UserSummary = {
+  total: number
+  active: number
+  invited: number
+  locked: number
+  inactive: number
+}
+
+export const usersSummaryQuery = (
+  filter: Pick<UserFilter, 'search' | 'roleId' | 'department'> = {},
+) =>
+  queryOptions({
+    queryKey: [ADMIN_KEY, 'users', 'summary', filter],
+    queryFn: ({ signal }) => http<UserSummary>(`/users/summary${toQuery(filter)}`, { signal }),
     placeholderData: keepPreviousData,
   })
 

@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
-import { Button } from 'antd'
 import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SaveBar } from '@/features/admin/forms/save-bar'
 import { useChange } from '@/features/admin/forms/use-change'
-import cardStyles from '@/features/admin/list/record-list.module.css'
+import { Card } from '@/features/admin/list/card'
 import { Scene } from '@/features/admin/list/scene'
 import { Skeleton } from '@/features/admin/list/skeleton'
+import { Toolbar } from '@/features/admin/list/toolbar'
 import { profileQuery } from '@/shared/profile'
 import { countChanges, permissionIdsOf, type Draft } from './permission-draft'
 import styles from './permission-table.module.css'
@@ -18,8 +18,15 @@ import {
   type Role,
 } from './roles-api'
 
+type PermissionTableProps = {
+  /** Roles to show, in this order. Changes to the others are kept. */
+  shown: string[] | undefined
+  /** The role that is pressed or pointed at elsewhere on the page. */
+  pointed: string
+}
+
 /** Who may do what, all roles side by side. Nothing changes until it is saved. */
-export function PermissionTable() {
+export function PermissionTable({ shown, pointed }: PermissionTableProps) {
   const { t } = useTranslation()
   const roles = useQuery(allRolesQuery)
   const permissions = useQuery(permissionsQuery)
@@ -41,18 +48,22 @@ export function PermissionTable() {
   const failed = roles.isError ? roles : permissions
   if (failed.isError && !failed.data) {
     return (
-      <section className={cardStyles.card}>
+      <Card>
         <Scene
           kind="failed"
           title={t('admin.failed.title')}
           description={t('admin.failed.server')}
           action={{ label: t('admin.failed.retry'), run: () => void failed.refetch() }}
         />
-      </section>
+      </Card>
     )
   }
   if (!roles.data || !permissions.data) {
-    return <Skeleton rows={4} />
+    return (
+      <Card>
+        <Skeleton rows={4} />
+      </Card>
+    )
   }
 
   const held = profile?.permissions ?? []
@@ -70,34 +81,54 @@ export function PermissionTable() {
     })
   }
   const { count, roles: changed } = countChanges(roles.data.items, draft)
+  const byId = new Map(roles.data.items.map((role) => [role.id, role]))
+  const columns = shown ? shown.flatMap((id) => byId.get(id) ?? []) : roles.data.items
   const groups = [...new Set(permissions.data.map(({ group }) => group))]
 
   return (
     <>
-      <section className={cardStyles.card}>
-        <div className={styles.legend} aria-hidden>
-          <span>
-            <i /> {t('admin.roles.denied')}
-          </span>
-          <span>
-            <i data-on /> {t('admin.roles.granted')}
-          </span>
-          <span>
-            <i data-on data-fixed /> {t('admin.roles.fixed')}
-          </span>
-          <span>
-            <i data-on data-changed /> {t('admin.roles.unsaved')}
-          </span>
-        </div>
+      <Card label={t('admin.roles.table')}>
+        <Toolbar>
+          <div className={styles.about}>
+            <h2>{t('admin.roles.table')}</h2>
+            <p>{t('admin.roles.tableHint')}</p>
+          </div>
+          <div className={styles.legend} aria-hidden>
+            <span>
+              <i /> {t('admin.roles.denied')}
+            </span>
+            <span>
+              <i data-on /> {t('admin.roles.granted')}
+            </span>
+            <span>
+              <i data-on data-fixed /> {t('admin.roles.fixed')}
+            </span>
+            <span>
+              <i data-on data-changed /> {t('admin.roles.unsaved')}
+            </span>
+          </div>
+        </Toolbar>
         <div className={styles.scroll}>
           <table className={styles.table}>
             <thead>
               <tr>
                 <th scope="col">{t('admin.roles.permission')}</th>
-                {roles.data.items.map((role) => (
-                  <th key={role.id} scope="col">
+                {columns.map((role) => (
+                  <th
+                    key={role.id}
+                    scope="col"
+                    style={{ width: `${66 / columns.length}%` }}
+                    data-pointed={role.id === pointed}
+                  >
                     {role.name}
-                    {!role.isActive && <small>{t('admin.roles.inactive')}</small>}
+                    <small>
+                      {role.isActive
+                        ? t('admin.roles.heldOf', {
+                            count: permissionIdsOf(role, draft).length,
+                            total: permissions.data.length,
+                          })
+                        : t('admin.roles.inactive')}
+                    </small>
                   </th>
                 ))}
               </tr>
@@ -107,7 +138,7 @@ export function PermissionTable() {
                 <Fragment key={group}>
                   {groups.length > 1 && (
                     <tr className={styles.group}>
-                      <th scope="rowgroup" colSpan={roles.data.items.length + 1}>
+                      <th scope="rowgroup" colSpan={columns.length + 1}>
                         {group}
                       </th>
                     </tr>
@@ -116,13 +147,18 @@ export function PermissionTable() {
                     .filter((permission) => permission.group === group)
                     .map((permission) => (
                       <tr key={permission.id}>
-                        <th scope="row">{permission.name}</th>
-                        {roles.data.items.map((role) => {
+                        <th scope="row">
+                          {permission.name}
+                          <small>
+                            {t(`admin.roles.about.${permission.code}`, { defaultValue: '' })}
+                          </small>
+                        </th>
+                        {columns.map((role) => {
                           const on = permissionIdsOf(role, draft).includes(permission.id)
                           const was = role.permissions.some(({ id }) => id === permission.id)
                           const locked = isLocked(role, permission)
                           return (
-                            <td key={role.id}>
+                            <td key={role.id} data-pointed={role.id === pointed}>
                               <label
                                 className={styles.cell}
                                 title={locked ? t('admin.roles.locked') : undefined}
@@ -149,18 +185,14 @@ export function PermissionTable() {
             </tbody>
           </table>
         </div>
-      </section>
+      </Card>
       <SaveBar
         changes={count}
         note={t('admin.roles.unsavedNote', { count, roles: changed.length })}
-      >
-        <Button disabled={save.isPending} onClick={() => setDraft({})}>
-          {t('admin.discard')}
-        </Button>
-        <Button type="primary" loading={save.isPending} onClick={() => save.mutate(changed)}>
-          {t('admin.save')}
-        </Button>
-      </SaveBar>
+        pending={save.isPending}
+        onDiscard={() => setDraft({})}
+        onSave={() => save.mutate(changed)}
+      />
     </>
   )
 }

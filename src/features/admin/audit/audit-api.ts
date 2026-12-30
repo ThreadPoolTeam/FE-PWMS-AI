@@ -31,7 +31,9 @@ export type AuditFilter = {
   succeeded?: boolean
 }
 
-export const auditQuery = (filter: AuditFilter & { page: number; pageSize: number }) =>
+export const auditQuery = (
+  filter: AuditFilter & { sort?: string; page: number; pageSize: number },
+) =>
   queryOptions({
     queryKey: [ADMIN_KEY, 'audit', 'list', filter],
     queryFn: ({ signal }) => http<Page<AuditEvent>>(`/audit-events${toQuery(filter)}`, { signal }),
@@ -56,6 +58,24 @@ export const summaryQuery = (day: string) =>
     queryKey: [ADMIN_KEY, 'audit', 'summary', day],
     queryFn: ({ signal }) =>
       http<AuditSummary>(`/audit-events/summary${toQuery({ day })}`, { signal }),
+    placeholderData: keepPreviousData,
+  })
+
+export type AuditDay = {
+  /** `YYYY-MM-DD` in the warehouse. */
+  day: string
+  total: number
+  failed: number
+  successfulLogins: number
+  failedLogins: number
+}
+
+/** One entry for each day, also for days when nothing happened. */
+export const daysQuery = (from: string, to: string) =>
+  queryOptions({
+    queryKey: [ADMIN_KEY, 'audit', 'days', from, to],
+    queryFn: ({ signal }) =>
+      http<AuditDay[]>(`/audit-events/daily${toQuery({ from, to })}`, { signal }),
     placeholderData: keepPreviousData,
   })
 

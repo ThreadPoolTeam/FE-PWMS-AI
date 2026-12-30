@@ -35,6 +35,7 @@ type RevisionFilter = {
   search?: string
   from?: string
   to?: string
+  sort?: string
   page: number
   pageSize: number
 }

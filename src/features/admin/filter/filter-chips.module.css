@@ -3,7 +3,8 @@
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-  margin: -6px 0 18px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--pw-border);
 }
 
 .chips > span {

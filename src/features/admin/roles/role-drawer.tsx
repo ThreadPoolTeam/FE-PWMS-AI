@@ -20,7 +20,7 @@ import { usersQuery } from '@/features/admin/users/users-api'
 import { can, profileQuery } from '@/shared/profile'
 import { RoleDialog } from './role-dialog'
 import styles from './role-drawer.module.css'
-import { RoleState } from './role-list'
+import { RoleState } from './role-state'
 import { roleQuery, switchRole, type Role } from './roles-api'
 
 export function RoleDrawer({ roleId, onClose }: { roleId?: string; onClose: () => void }) {
@@ -150,10 +150,6 @@ function Details({ role }: { role: Role }) {
         ) : (
           <p className={styles.description}>{t('admin.roles.noPermissionHint')}</p>
         )}
-        <Link className={styles.link} to="/admin/roles?view=permissions">
-          {t('admin.roles.changePermissions')}
-          <ArrowRightOutlined aria-hidden />
-        </Link>
       </DrawerSection>
     </>
   )

@@ -11,6 +11,12 @@
   border-radius: 13px;
 }
 
+.avatar[data-size='small'] {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+}
+
 .avatar[data-size='large'] {
   width: 52px;
   height: 52px;
@@ -41,7 +47,10 @@
 }
 
 .text b {
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .text small {

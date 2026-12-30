@@ -1,0 +1,190 @@
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 18px;
+}
+
+.table th {
+  height: 38px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pw-ink-muted);
+  background: var(--pw-page);
+  border-bottom: 1px solid var(--pw-border);
+}
+
+.table th button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 28px;
+  padding: 0 8px;
+  margin-left: -8px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+}
+
+.table th button:hover {
+  color: var(--pw-ink);
+  background: var(--pw-soft-strong);
+}
+
+.table th button:focus-visible {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: -2px;
+}
+
+.table th :global(.anticon) {
+  font-size: 11px;
+  opacity: 0;
+}
+
+.table th button:hover :global(.anticon) {
+  opacity: 0.5;
+}
+
+.table th button[data-active='true'] {
+  font-weight: 600;
+  color: var(--pw-ink);
+}
+
+.table th button[data-active='true'] :global(.anticon) {
+  opacity: 1;
+}
+
+.table tbody tr {
+  position: relative;
+  transition: background-color 0.14s;
+}
+
+.table td {
+  height: 54px;
+  color: var(--pw-ink-secondary);
+}
+
+.table tbody tr + tr td {
+  border-top: 1px solid var(--pw-soft-strong);
+}
+
+.table tbody tr:hover {
+  background: var(--pw-page);
+}
+
+.table tbody tr:active {
+  background: var(--pw-soft);
+}
+
+.table tr[data-off='true'] td {
+  color: var(--pw-ink-muted);
+}
+
+.open {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  font: inherit;
+  color: var(--pw-ink);
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+.open::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.open:focus-visible::after {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: -3px;
+  border-radius: 10px;
+}
+
+.table tr[data-off='true'] .open > * {
+  opacity: 0.62;
+}
+
+@container (width <= 980px) {
+  .table th:first-child {
+    width: 38% !important;
+  }
+
+  .table [data-from='wide'] {
+    display: none;
+  }
+}
+
+@container (width <= 680px) {
+  .table [data-from='medium'] {
+    display: none;
+  }
+
+  .table th:first-child {
+    width: auto !important;
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: 14px;
+  }
+}
+
+/* No room for two columns: the last one moves below the name. */
+@container (width <= 480px) {
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table td {
+    display: block;
+  }
+
+  .table tbody tr {
+    display: grid;
+    gap: 4px;
+    padding: 10px 14px;
+  }
+
+  .table tbody tr + tr {
+    border-top: 1px solid var(--pw-soft-strong);
+  }
+
+  .table tbody tr + tr td {
+    border-top: 0;
+  }
+
+  .table td,
+  .table td:first-child,
+  .table td:last-child {
+    height: auto;
+    padding: 0;
+  }
+
+  /* Lines up with the name, next to the picture. */
+  .table td:last-child {
+    padding-left: 48px;
+  }
+}

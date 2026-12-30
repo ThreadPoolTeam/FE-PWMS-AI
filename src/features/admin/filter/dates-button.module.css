@@ -1,0 +1,52 @@
+.dialog.dialog :global(.ant-modal-container) {
+  padding: 20px;
+  border-radius: 24px;
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.presets button {
+  height: 32px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pw-ink-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--pw-soft);
+  border: 0;
+  border-radius: 10px;
+}
+
+.presets button:hover {
+  color: var(--pw-ink);
+  background: var(--pw-soft-strong);
+}
+
+.presets button[aria-pressed='true'] {
+  color: var(--pw-card);
+  background: var(--pw-ink);
+}
+
+.presets button:focus-visible {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (pointer: coarse) {
+  .presets button {
+    height: 44px;
+  }
+}

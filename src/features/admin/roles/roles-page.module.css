@@ -1,0 +1,22 @@
+.title {
+  margin: 0 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  padding: 14px;
+  margin: 0;
+  list-style: none;
+  background: var(--pw-page);
+}
+
+/* Wider cards read better than a fourth column. */
+@container (width >= 960px) {
+  .roles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

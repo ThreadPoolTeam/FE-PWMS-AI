@@ -1,7 +1,8 @@
+import { HistoryOutlined, SafetyCertificateOutlined, SlidersOutlined } from '@ant-design/icons'
 import { useQuery } from '@tanstack/react-query'
 import { Tabs } from 'antd'
 import { useTranslation } from 'react-i18next'
-import cardStyles from '@/features/admin/list/record-list.module.css'
+import { Card } from '@/features/admin/list/card'
 import { PageHeader } from '@/features/admin/list/page-header'
 import { Scene } from '@/features/admin/list/scene'
 import { Skeleton } from '@/features/admin/list/skeleton'
@@ -30,16 +31,32 @@ export function SecurityPage() {
     <>
       <PageHeader
         title={t('menu.security')}
+        icon={<SafetyCertificateOutlined />}
         note={note && t(name ? 'admin.security.changedBy' : 'admin.security.changedAt', note)}
       />
       <Tabs
         activeKey={tab}
         onChange={(key) =>
-          list.set({ tab: key === 'history' ? key : '', search: '', from: '', to: '' })
+          list.set({
+            tab: key === 'history' ? key : '',
+            search: '',
+            from: '',
+            to: '',
+            sort: '',
+            open: '',
+          })
         }
         items={[
-          { key: 'current', label: t('admin.security.tabs.current') },
-          { key: 'history', label: t('admin.security.tabs.history') },
+          {
+            key: 'current',
+            icon: <SlidersOutlined aria-hidden />,
+            label: t('admin.security.tabs.current'),
+          },
+          {
+            key: 'history',
+            icon: <HistoryOutlined aria-hidden />,
+            label: t('admin.security.tabs.history'),
+          },
         ]}
       />
       {current && tab === 'history' && <RevisionList list={list} current={current} />}
@@ -47,14 +64,14 @@ export function SecurityPage() {
       {current && tab === 'current' && <PolicyForm key={current.version} current={current} />}
       {!current &&
         (query.isError ? (
-          <section className={cardStyles.card}>
+          <Card>
             <Scene
               kind="failed"
               title={t('admin.failed.one')}
               description={t('admin.failed.server')}
               action={{ label: t('admin.failed.retry'), run: () => void query.refetch() }}
             />
-          </section>
+          </Card>
         ) : (
           <Skeleton rows={7} />
         ))}

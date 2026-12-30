@@ -1,16 +1,26 @@
-import { Button, InputNumber } from 'antd'
-import { useId, useState } from 'react'
+import {
+  ClockCircleOutlined,
+  FieldTimeOutlined,
+  KeyOutlined,
+  LockOutlined,
+} from '@ant-design/icons'
+import { InputNumber, Slider } from 'antd'
+import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChangeList } from '@/features/admin/details/change-list'
 import { ReasonDialog } from '@/features/admin/forms/reason-dialog'
 import { SaveBar } from '@/features/admin/forms/save-bar'
 import { useChange } from '@/features/admin/forms/use-change'
-import cardStyles from '@/features/admin/list/record-list.module.css'
 import { policyChanges } from './policy-changes'
 import styles from './policy-form.module.css'
+import { PolicyPreview } from './policy-preview'
 import { policyFields, savePolicy, type Policy, type Revision } from './security-api'
 
-const GROUPS = ['password', 'lockout', 'session'] as const
+const GROUPS: { name: (typeof policyFields)[number]['group']; icon: ReactNode }[] = [
+  { name: 'password', icon: <KeyOutlined /> },
+  { name: 'lockout', icon: <LockOutlined /> },
+  { name: 'session', icon: <FieldTimeOutlined /> },
+]
 type Typed = Record<keyof Policy, number | null>
 
 /** Typed values stay as they are, right or wrong, until they are saved or dropped. */
@@ -37,15 +47,18 @@ export function PolicyForm({ current }: { current: Revision }) {
   })
 
   return (
-    <>
-      <section className={cardStyles.card}>
-        {GROUPS.map((group) => (
+    <div className={styles.page}>
+      <div className={styles.groups}>
+        {GROUPS.map(({ name: group, icon }) => (
           <fieldset key={group} className={styles.group} aria-labelledby={`policy-${group}`}>
             <div className={styles.about}>
-              <h2 id={`policy-${group}`}>{t(`admin.security.groups.${group}.title`)}</h2>
-              <p>{t(`admin.security.groups.${group}.description`)}</p>
+              <span aria-hidden>{icon}</span>
+              <div>
+                <h2 id={`policy-${group}`}>{t(`admin.security.groups.${group}.title`)}</h2>
+                <p>{t(`admin.security.groups.${group}.description`)}</p>
+              </div>
             </div>
-            <div>
+            <div className={styles.rows}>
               {policyFields
                 .filter((field) => field.group === group)
                 .map((field) => (
@@ -59,22 +72,25 @@ export function PolicyForm({ current }: { current: Revision }) {
                   />
                 ))}
             </div>
+            <p className={styles.since}>
+              <ClockCircleOutlined aria-hidden />
+              {t(`admin.security.groups.${group}.since`)}
+            </p>
           </fieldset>
         ))}
-      </section>
+      </div>
+      <PolicyPreview policy={next} current={current.value} />
       <SaveBar
         changes={touched}
         note={t(wrong ? 'admin.security.fixFirst' : 'admin.security.unsaved', { count: touched })}
-      >
-        <Button onClick={() => setTyped(current.value)}>{t('admin.discard')}</Button>
-        <Button type="primary" disabled={wrong} onClick={() => setAsking(true)}>
-          {t('admin.save')}
-        </Button>
-      </SaveBar>
+        blocked={wrong}
+        onDiscard={() => setTyped(current.value)}
+        onSave={() => setAsking(true)}
+      />
       <ReasonDialog
         open={asking}
         title={t('admin.security.saveTitle')}
-        confirm={t('admin.save')}
+        confirm={t('admin.security.saveNow')}
         reasons="admin.security.reasons"
         pending={save.isPending}
         onSubmit={(reason) => save.mutate(reason)}
@@ -82,7 +98,7 @@ export function PolicyForm({ current }: { current: Revision }) {
       >
         <ChangeList changes={policyChanges(current.value, next, t)} />
       </ReasonDialog>
-    </>
+    </div>
   )
 }
 
@@ -98,10 +114,11 @@ function PolicyRow({ field, value, wrong, changed, onChange }: PolicyRowProps) {
   const { t } = useTranslation()
   const id = useId()
   const { name, min, max } = field
+  const label = t(`admin.security.fields.${name}.label`)
   return (
     <div className={styles.row} data-changed={changed}>
       <div>
-        <label htmlFor={id}>{t(`admin.security.fields.${name}.label`)}</label>
+        <label htmlFor={id}>{label}</label>
         <small id={`${id}-note`} data-error={wrong} role={wrong ? 'alert' : undefined}>
           {t(wrong ? 'admin.security.outOfRange' : `admin.security.fields.${name}.hint`, {
             min,
@@ -109,11 +126,21 @@ function PolicyRow({ field, value, wrong, changed, onChange }: PolicyRowProps) {
           })}
         </small>
       </div>
+      <Slider
+        className={styles.slider}
+        min={min}
+        max={max}
+        value={value ?? min}
+        tooltip={{ open: false }}
+        ariaLabelForHandle={t('admin.security.drag', { name: label })}
+        onChange={onChange}
+      />
       <InputNumber<number>
         id={id}
         className={styles.input}
         value={value}
         precision={0}
+        controls={false}
         status={wrong ? 'error' : ''}
         suffix={t(`admin.security.fields.${name}.unit`)}
         aria-invalid={wrong}

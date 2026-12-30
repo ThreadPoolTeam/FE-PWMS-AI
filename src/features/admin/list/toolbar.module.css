@@ -1,20 +1,17 @@
 .toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px 16px;
   align-items: center;
   justify-content: space-between;
-  min-height: 52px;
-  margin-bottom: 20px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--pw-border);
 }
 
-/* The views keep their place when a view has nothing to search. */
-.toolbar > :global(.ant-segmented) {
-  margin-left: auto;
-}
-
-@media (width <= 640px) {
-  .toolbar > :global(.ant-segmented) {
-    margin-left: 0;
+/* Search gets a whole row when the tabs fill the first one. */
+@container (width <= 980px) {
+  .toolbar > [data-quick-tabs] + :has(input) {
+    flex: 1 1 100%;
   }
 }

@@ -1,0 +1,8 @@
+.events {
+  margin-top: 16px;
+}
+
+.nothing {
+  margin: 0;
+  color: var(--pw-ink-secondary);
+}

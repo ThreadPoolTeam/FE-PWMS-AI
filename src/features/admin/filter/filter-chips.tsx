@@ -7,8 +7,8 @@ import { labelOf, type FilterGroup, type FilterValues } from './filter-group'
 type FilterChipsProps = {
   groups: FilterGroup[]
   values: FilterValues
-  /** Conditions that come from a link and are not in the menu. */
-  more?: { name: string; label: string }[]
+  /** Conditions that are not in the menu, with the values that one removes. */
+  more?: { label: string; clears: string[] }[]
   onChange: (values: FilterValues) => void
 }
 
@@ -19,22 +19,23 @@ export function FilterChips({ groups, values, more = [], onChange }: FilterChips
     ...groups
       .filter(({ name }) => values[name])
       .map((group) => ({
-        name: group.name,
+        clears: [group.name],
         label: labelOf(group, values[group.name] ?? '') ?? group.label,
       })),
     ...more,
   ]
   if (chips.length === 0) return null
+  const remove = (names: string[]) => onChange(Object.fromEntries(names.map((name) => [name, ''])))
 
   return (
     <div className={styles.chips}>
-      {chips.map(({ name, label }) => (
-        <span key={name}>
+      {chips.map(({ label, clears }) => (
+        <span key={clears.join()}>
           {label}
           <button
             type="button"
             aria-label={t('admin.filter.remove', { name: label })}
-            onClick={() => onChange({ [name]: '' })}
+            onClick={() => remove(clears)}
           >
             <CloseOutlined aria-hidden />
           </button>
@@ -44,7 +45,7 @@ export function FilterChips({ groups, values, more = [], onChange }: FilterChips
         <Button
           type="text"
           size="small"
-          onClick={() => onChange(Object.fromEntries(chips.map(({ name }) => [name, ''])))}
+          onClick={() => remove(chips.flatMap(({ clears }) => clears))}
         >
           {t('admin.filter.clear')}
         </Button>

@@ -1,0 +1,23 @@
+.stack {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Side by side, because letters under the next face cannot be read. */
+.stack > span {
+  display: flex;
+  gap: 3px;
+}
+
+.stack > span > * {
+  border-radius: 10px;
+}
+
+.stack small,
+.nobody {
+  font-size: 12px;
+  color: var(--pw-ink-muted);
+  white-space: nowrap;
+}

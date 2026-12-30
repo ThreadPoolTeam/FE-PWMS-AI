@@ -1,0 +1,284 @@
+.activity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 36%);
+}
+
+.activity h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.chart {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 18px;
+}
+
+.chart header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.plot {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-height: 150px;
+}
+
+.scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* The row of dates below the columns. */
+  padding-bottom: 22px;
+  margin-block: -8px 0;
+  text-align: right;
+}
+
+.scale small,
+.columns small,
+.chart footer {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--pw-ink-muted);
+}
+
+.columns {
+  display: flex;
+  flex: 1;
+  gap: clamp(2px, 0.8cqw, 10px);
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  background:
+    linear-gradient(var(--pw-border), var(--pw-border)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--pw-border), var(--pw-border)) 0 calc((100% - 22px) / 2) / 100% 1px
+      no-repeat,
+    linear-gradient(var(--pw-border-control), var(--pw-border-control)) 0 calc(100% - 22px) / 100%
+      1px no-repeat;
+}
+
+.columns li {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+
+.columns small {
+  white-space: nowrap;
+}
+
+.columns button {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+.columns button:hover {
+  background: var(--pw-soft);
+}
+
+.columns button:focus-visible {
+  outline: 2px solid var(--pw-ink);
+}
+
+.columns button > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: min(100%, 30px);
+  min-height: 2px;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.5s var(--pw-ease);
+}
+
+.columns i {
+  flex-basis: 0;
+  background: var(--pw-ink);
+  transition: background-color 0.2s;
+}
+
+.columns i[data-failed],
+.chart footer i[data-failed] {
+  background: var(--pw-red);
+}
+
+.columns[data-chosen='true'] button[aria-pressed='false'] i {
+  background: var(--pw-border-control);
+}
+
+.columns[data-chosen='true'] button[aria-pressed='false'] i[data-failed] {
+  background: var(--pw-red-soft-edge);
+}
+
+.columns[data-chosen='true'] button[aria-pressed='true'] + small {
+  font-weight: 600;
+  color: var(--pw-ink);
+}
+
+.chart footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.chart footer span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.chart footer i {
+  width: 10px;
+  height: 10px;
+  background: var(--pw-ink);
+  border-radius: 3.5px;
+}
+
+.chart footer small {
+  margin-left: auto;
+  font-size: 12px;
+}
+
+.figures {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--pw-border);
+}
+
+.figures h2 {
+  padding: 14px 18px 8px;
+}
+
+.figures > div {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--pw-border);
+  border-top: 1px solid var(--pw-border);
+}
+
+.figures > div > * {
+  display: grid;
+  gap: 1px;
+  align-content: center;
+  min-width: 0;
+  padding: 12px 18px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: var(--pw-card);
+  border: 0;
+}
+
+.figures button {
+  cursor: pointer;
+  transition: background-color 0.16s;
+}
+
+.figures button:hover {
+  background: var(--pw-page);
+}
+
+.figures button:active {
+  background: var(--pw-soft);
+}
+
+.figures button:focus-visible {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: -3px;
+}
+
+.figures span {
+  color: var(--pw-ink-secondary);
+}
+
+.figures b {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.figures b[data-alert='true'] {
+  color: var(--pw-red-text);
+}
+
+.figures small {
+  font-size: 12px;
+  color: var(--pw-ink-muted);
+}
+
+@container (width <= 860px) {
+  .activity {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .figures {
+    border-top: 1px solid var(--pw-border);
+    border-left: 0;
+  }
+}
+
+@container (width <= 480px) {
+  /* Every third date is enough here. */
+  .columns[data-every='1'] li:not(:nth-last-child(3n + 1)) small {
+    visibility: hidden;
+  }
+
+  .chart header > :global(.ant-segmented) {
+    width: 100%;
+  }
+
+  .chart header :global(.ant-segmented-item) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .chart header :global(.ant-segmented .ant-segmented-item .ant-segmented-item-label) {
+    padding-inline: 4px;
+  }
+
+  .chart,
+  .figures h2,
+  .figures > div > * {
+    padding-inline: 14px;
+  }
+}
+
+@container (width <= 300px) {
+  .columns[data-every='1'] li:not(:nth-last-child(6n + 1)) small,
+  .columns[data-every='5'] li:not(:nth-last-child(10n + 1)) small {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .columns button > span,
+  .columns i {
+    transition: none;
+  }
+}

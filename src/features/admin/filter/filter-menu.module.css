@@ -4,24 +4,25 @@
   pointer-events: none;
 }
 
-.open.open {
-  flex: none;
-  height: 38px;
-  padding: 0 14px;
-  border-radius: 11px;
+.chosen {
+  position: relative;
+  display: grid;
 }
 
 .count {
   display: grid;
   place-items: center;
-  min-width: 20px;
-  height: 20px;
-  margin-right: -4px;
+  position: absolute;
+  top: -10px;
+  right: -11px;
+  min-width: 18px;
+  height: 18px;
   font-size: 12px;
   font-weight: 600;
   color: var(--pw-card);
   background: var(--pw-ink);
-  border-radius: 7px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--pw-field);
   animation: pop 0.3s var(--pw-spring);
 }
 
@@ -39,16 +40,6 @@
   padding: 0;
   overflow: hidden;
   border-radius: 20px;
-}
-
-@media (width <= 400px) {
-  .word {
-    display: none;
-  }
-
-  .open.open {
-    padding: 0 12px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

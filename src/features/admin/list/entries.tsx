@@ -1,21 +1,21 @@
 import { Fragment, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatLongDay, formatTime, isToday } from '@/shared/date'
-import styles from './timeline.module.css'
+import styles from './entries.module.css'
 
-type TimelineProps<T> = {
+type DaysProps<T> = {
   records: T[]
   timeOf: (record: T) => string
-  /** Draws a `TimelineItem`. */
+  /** Draws an `Entry`. */
   children: (record: T) => ReactNode
 }
 
-/** Newest first, with a heading for each day. */
-export function Timeline<T>({ records, timeOf, children }: TimelineProps<T>) {
+/** Things that happened, with a heading for each day. */
+export function Days<T>({ records, timeOf, children }: DaysProps<T>) {
   const { t } = useTranslation()
   const days = records.map((record) => formatLongDay(timeOf(record)))
   return (
-    <ol className={styles.timeline}>
+    <ol className={styles.days}>
       {records.map((record, index) => {
         const time = timeOf(record)
         const day = days[index]
@@ -23,7 +23,8 @@ export function Timeline<T>({ records, timeOf, children }: TimelineProps<T>) {
           <Fragment key={time + index}>
             {day !== days[index - 1] && (
               <li className={styles.day}>
-                <h2>{isToday(time) ? t('admin.timeline.today', { day }) : day}</h2>
+                <h3>{isToday(time) ? t('admin.timeline.today', { day }) : day}</h3>
+                <small>{days.filter((other) => other === day).length}</small>
               </li>
             )}
             {children(record)}
@@ -34,33 +35,36 @@ export function Timeline<T>({ records, timeOf, children }: TimelineProps<T>) {
   )
 }
 
-type TimelineItemProps = {
+type EntryProps = {
   /** When it happened, in UTC. */
   time: string
-  icon: ReactNode
-  tone?: 'plain' | 'current' | 'failed'
+  /** Who did it, as a picture. */
+  face: ReactNode
   title: ReactNode
-  note: string
+  note: ReactNode
   /** At the right, for what stands out. */
   aside?: ReactNode
+  /** Last column, left out when the list is narrow. */
+  about?: ReactNode
   children?: ReactNode
+  isOpen: boolean
   onOpen: () => void
 }
 
-/** One thing that happened. The line joins it to what happened before. */
-export function TimelineItem(props: TimelineItemProps) {
-  const { time, icon, tone = 'plain', title, note, aside, children, onOpen } = props
+export function Entry(props: EntryProps) {
+  const { time, face, title, note, aside, about, children, isOpen, onOpen } = props
   return (
-    <li className={styles.item} data-tone={tone}>
-      <button type="button" onClick={onOpen}>
+    <li className={styles.entry}>
+      <button type="button" aria-current={isOpen || undefined} onClick={onOpen}>
         <time dateTime={time}>{formatTime(time)}</time>
-        <i aria-hidden>{icon}</i>
+        {face}
         <span className={styles.text}>
           <b>{title}</b>
           <small>{note}</small>
           {children}
         </span>
         {aside}
+        {about && <span className={styles.about}>{about}</span>}
       </button>
     </li>
   )

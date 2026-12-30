@@ -1,34 +1,49 @@
 import { useQuery } from '@tanstack/react-query'
 import { Typography } from 'antd'
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChangeList } from '@/features/admin/details/change-list'
+import { Face } from '@/features/admin/details/face'
 import { Facts } from '@/features/admin/details/facts'
-import { DrawerSection, SideDrawer } from '@/features/admin/details/side-drawer'
+import { DrawerSection } from '@/features/admin/details/side-drawer'
 import { Scene } from '@/features/admin/list/scene'
 import { Skeleton } from '@/features/admin/list/skeleton'
 import { allRolesQuery } from '@/features/admin/roles/roles-api'
 import { usePersonName } from '@/features/admin/users/use-person-name'
-import { formatDateTime } from '@/shared/date'
+import { formatDateTime, formatTime } from '@/shared/date'
 import { can, profileQuery } from '@/shared/profile'
-import { auditEventQuery, type AuditDetails } from './audit-api'
+import { auditEventQuery, type AuditDetails, type AuditEvent } from './audit-api'
 import { auditChanges } from './audit-changes'
-import { actionName, EventResult, reasonText } from './event-words'
+import styles from './event-details.module.css'
+import { EventResult, reasonText } from './event-words'
 
-export function AuditDrawer({ eventId, onClose }: { eventId?: string; onClose: () => void }) {
+type EventDetailsProps = {
+  id: string
+  /** The same thing done several times in a row. */
+  group: AuditEvent[]
+  onOpen: (id: string) => void
+}
+
+export function EventDetails({ id, group, onOpen }: EventDetailsProps) {
   const { t } = useTranslation()
-  // Stays while the drawer slides away, so it does not empty on its way out.
-  const [shownId, setShownId] = useState(eventId)
-  if (eventId && eventId !== shownId) setShownId(eventId)
-  const query = useQuery({ ...auditEventQuery(shownId ?? ''), enabled: eventId !== undefined })
+  const query = useQuery(auditEventQuery(id))
   const { data: details } = query
 
   return (
-    <SideDrawer
-      open={eventId !== undefined}
-      title={details ? actionName(details.event.action, t) : t('admin.audit.one')}
-      onClose={onClose}
-    >
+    <>
+      {group.length > 1 && (
+        <fieldset className={styles.times} aria-label={t('admin.audit.when')}>
+          {group.map((event) => (
+            <button
+              key={event.id}
+              type="button"
+              aria-pressed={event.id === id}
+              onClick={() => onOpen(event.id)}
+            >
+              {formatTime(event.occurredAt)}
+            </button>
+          ))}
+        </fieldset>
+      )}
       {query.isPending && <Skeleton rows={5} />}
       {query.isError && !details && (
         <Scene
@@ -38,12 +53,12 @@ export function AuditDrawer({ eventId, onClose }: { eventId?: string; onClose: (
           action={{ label: t('admin.failed.retry'), run: () => void query.refetch() }}
         />
       )}
-      {details && <Details {...details} />}
-    </SideDrawer>
+      {details && <Content {...details} />}
+    </>
   )
 }
 
-function Details({ event, before, after }: AuditDetails) {
+function Content({ event, before, after }: AuditDetails) {
   const { t } = useTranslation()
   const { data: profile } = useQuery(profileQuery)
   const { data: roles } = useQuery({
@@ -60,12 +75,16 @@ function Details({ event, before, after }: AuditDetails) {
 
   return (
     <>
-      <div>
+      <div className={styles.who}>
+        <Face name={event.actorName} failed={!event.succeeded} />
+        <span>
+          <b>{event.actorName || t('admin.system')}</b>
+          <small>{formatDateTime(event.occurredAt)}</small>
+        </span>
         <EventResult succeeded={event.succeeded} />
       </div>
       <Facts
         items={[
-          { label: t('admin.audit.actor'), value: event.actorName || t('admin.system') },
           {
             label: t('admin.audit.target'),
             value:
@@ -74,7 +93,6 @@ function Details({ event, before, after }: AuditDetails) {
                 defaultValue: t('admin.audit.other'),
               }),
           },
-          { label: t('admin.audit.when'), value: formatDateTime(event.occurredAt) },
           ...(reason ? [{ label: t('admin.audit.reason'), value: reason }] : []),
           { label: t('admin.audit.ip'), value: event.ip },
           {

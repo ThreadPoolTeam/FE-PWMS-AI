@@ -1,9 +1,9 @@
 import {
   ApartmentOutlined,
-  CheckSquareOutlined,
   PlusOutlined,
   TeamOutlined,
   UploadOutlined,
+  UserOutlined,
 } from '@ant-design/icons'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from 'antd'
@@ -13,22 +13,24 @@ import { FilterChips } from '@/features/admin/filter/filter-chips'
 import type { FilterGroup, FilterValues } from '@/features/admin/filter/filter-group'
 import { FilterMenu } from '@/features/admin/filter/filter-menu'
 import { SearchBar, SearchField } from '@/features/admin/filter/search-bar'
-import { CardGrid } from '@/features/admin/list/cards'
+import { SortMenu } from '@/features/admin/filter/sort-menu'
+import { Card } from '@/features/admin/list/card'
 import { PageHeader } from '@/features/admin/list/page-header'
+import { QuickTabs } from '@/features/admin/list/quick-tabs'
 import { RecordList } from '@/features/admin/list/record-list'
 import { Toolbar } from '@/features/admin/list/toolbar'
 import { useListParams } from '@/features/admin/list/use-list-params'
 import { allRolesQuery } from '@/features/admin/roles/roles-api'
 import { UserFormDrawer } from './form/user-form-drawer'
 import { ImportDrawer } from './import/import-drawer'
-import { UserCard } from './user-card'
 import { UserDrawer } from './user-drawer'
 import { isUserState, stateFilters } from './user-state'
-import { usersQuery } from './users-api'
+import { UserTable, USER_SORT } from './user-table'
+import { usersQuery, usersSummaryQuery } from './users-api'
 
 const STATES = ['active', 'invited', 'locked', 'inactive'] as const
 
-const toFilter = (search: string, { role, state = '', department }: FilterValues) => ({
+const toFilter = (search: string, state: string, { role, department }: FilterValues) => ({
   search,
   roleId: role,
   department,
@@ -39,22 +41,27 @@ export function UsersPage() {
   const { t } = useTranslation()
   const client = useQueryClient()
   const list = useListParams()
-  const [opened, setOpened] = useState<string>()
   const [creating, setCreating] = useState(false)
   const [importing, setImporting] = useState(false)
 
   const search = list.get('search')
-  const state = list.get('state')
-  const values = {
-    role: list.get('role'),
-    state: isUserState(state) ? state : '',
-    department: list.get('department'),
-  }
+  const chosen = list.get('state')
+  const state = isUserState(chosen) ? chosen : ''
+  const sort = list.get('sort')
+  const values = { role: list.get('role'), department: list.get('department') }
   const query = useQuery(
-    usersQuery({ ...toFilter(search, values), page: list.page, pageSize: list.pageSize }),
+    usersQuery({
+      ...toFilter(search, state, values),
+      sort,
+      page: list.page,
+      pageSize: list.pageSize,
+    }),
+  )
+  const { data: summary } = useQuery(
+    usersSummaryQuery({ search, roleId: values.role, department: values.department }),
   )
   const { data: roles } = useQuery(allRolesQuery)
-  const filtered = Boolean(search) || Object.values(values).some(Boolean)
+  const filtered = Boolean(search || state) || Object.values(values).some(Boolean)
 
   const groups: FilterGroup[] = [
     {
@@ -63,14 +70,6 @@ export function UsersPage() {
       icon: <TeamOutlined aria-hidden />,
       sections: [
         { options: roles?.items.map(({ id, name }) => ({ value: id, label: name })) ?? [] },
-      ],
-    },
-    {
-      name: 'state',
-      label: t('admin.users.state'),
-      icon: <CheckSquareOutlined aria-hidden />,
-      sections: [
-        { options: STATES.map((value) => ({ value, label: t(`admin.users.states.${value}`) })) },
       ],
     },
     {
@@ -85,6 +84,7 @@ export function UsersPage() {
     <>
       <PageHeader
         title={t('menu.users')}
+        icon={<UserOutlined />}
         note={
           query.data &&
           t(filtered ? 'admin.users.matching' : 'admin.users.count', {
@@ -106,44 +106,63 @@ export function UsersPage() {
           </>
         }
       />
-      <Toolbar>
-        <SearchBar>
-          <SearchField
-            hint={t('admin.users.search')}
-            value={search}
-            maxLength={254}
-            onChange={(value) => list.set({ search: value })}
+      <Card label={t('menu.users')}>
+        <Toolbar>
+          <QuickTabs
+            label={t('admin.users.state')}
+            value={state}
+            onChange={(value) => list.set({ state: value })}
+            tabs={[
+              { value: '', label: t('admin.users.anyState'), count: summary?.total },
+              ...STATES.map((value) => ({
+                value,
+                label: t(`admin.users.states.${value}`),
+                count: summary?.[value],
+                urgent: value === 'locked',
+              })),
+            ]}
           />
-          <FilterMenu
-            groups={groups}
-            values={values}
-            onApply={list.set}
-            total={{
-              key: ['users', search],
-              load: (next) =>
-                client.fetchQuery(usersQuery({ ...toFilter(search, next), page: 1, pageSize: 1 })),
-            }}
-            show="admin.users.show"
-          />
-        </SearchBar>
-      </Toolbar>
-      <FilterChips groups={groups} values={values} onChange={list.set} />
-      <RecordList
-        query={query}
-        list={list}
-        loading="cards"
-        search={search}
-        onClearFilters={() => list.set({ search: '', role: '', state: '', department: '' })}
-      >
-        {(users) => (
-          <CardGrid>
-            {users.map((user) => (
-              <UserCard key={user.id} user={user} onOpen={() => setOpened(user.id)} />
-            ))}
-          </CardGrid>
-        )}
-      </RecordList>
-      <UserDrawer userId={opened} onClose={() => setOpened(undefined)} />
+          <SearchBar>
+            <SearchField
+              hint={t('admin.users.search')}
+              value={search}
+              maxLength={254}
+              onChange={(value) => list.set({ search: value })}
+            />
+            <SortMenu
+              options={USER_SORT.map((value) => ({
+                value,
+                label: t(`admin.users.sort.${value}`),
+              }))}
+              value={sort}
+              onChange={(value) => list.set({ sort: value })}
+            />
+            <FilterMenu
+              groups={groups}
+              values={values}
+              onApply={list.set}
+              total={{
+                key: ['users', search, state],
+                load: (next) =>
+                  client.fetchQuery(
+                    usersQuery({ ...toFilter(search, state, next), page: 1, pageSize: 1 }),
+                  ),
+              }}
+              show="admin.users.show"
+            />
+          </SearchBar>
+        </Toolbar>
+        <FilterChips groups={groups} values={values} onChange={list.set} />
+        <RecordList
+          query={query}
+          list={list}
+          search={search}
+          onClearFilters={() => list.set({ search: '', role: '', state: '', department: '' })}
+        >
+          {(users) => <UserTable users={users} list={list} />}
+        </RecordList>
+      </Card>
+      <UserDrawer userId={list.opened || undefined} onClose={() => list.open('')} />
       <UserFormDrawer open={creating} onClose={() => setCreating(false)} />
       <ImportDrawer open={importing} onClose={() => setImporting(false)} />
     </>

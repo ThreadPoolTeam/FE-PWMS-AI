@@ -1,0 +1,12 @@
+.card {
+  min-width: 0;
+  overflow: clip;
+  background: var(--pw-card);
+  border: 1px solid var(--pw-border);
+  border-radius: 20px;
+  container-type: inline-size;
+}
+
+.card + .card {
+  margin-top: 16px;
+}

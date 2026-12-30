@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import styles from './toolbar.module.css'
 
-/** The row above a list: search and filter at the left, ways of viewing at the right. */
+/** The top row of a list: quick choices at the left, search and filter at the right. */
 export const Toolbar = ({ children }: { children: ReactNode }) => (
   <div className={styles.toolbar}>{children}</div>
 )
