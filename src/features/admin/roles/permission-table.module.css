@@ -110,6 +110,7 @@
 }
 
 .table tbody th {
+  padding-block: 8px;
   font-weight: 600;
 }
 
