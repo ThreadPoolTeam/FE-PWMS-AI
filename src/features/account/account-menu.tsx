@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Dropdown } from 'antd'
 import { useTranslation } from 'react-i18next'
 import { profileQuery } from '@/shared/profile'
+import { letters } from '@/shared/letters'
 import styles from './account-menu.module.css'
 import { useLogOut } from './use-log-out'
 
@@ -10,7 +11,7 @@ import { useLogOut } from './use-log-out'
 function initials(fullName: string): string {
   const words = fullName.trim().split(/\s+/)
   const ends = words.length > 1 ? [words[0], words.at(-1)] : words
-  return ends.map((word) => word?.charAt(0).toUpperCase()).join('')
+  return ends.map((word) => letters(word ?? '')[0]?.toUpperCase()).join('')
 }
 
 /** The signed-in user at the bottom of the sidebar. Shows nothing when nobody is signed in. */

@@ -1,6 +1,7 @@
 import { Button } from 'antd'
 import { useId, type CSSProperties } from 'react'
 import { play, type Frame } from '@/shared/status-number/motion'
+import { letters } from '@/shared/letters'
 import styles from './scene.module.css'
 
 const WIDTH = 270
@@ -83,7 +84,8 @@ const lens = (transform: (x: number, y: number) => string) =>
 /** A magnifier drifts over the faded words. */
 function Searching({ word }: { word: string }) {
   const id = useId()
-  const text = word.length > 7 ? `${word.slice(0, 6)}…` : word
+  const shown = letters(word)
+  const text = shown.length > 7 ? `${shown.slice(0, 6).join('')}…` : word
   const size = { fontSize: Math.min(110, 420 / Math.max(3, text.length)) } as CSSProperties
   const slow = { easing: 'linear' }
   return (

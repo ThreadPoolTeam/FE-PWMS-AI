@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { letters } from '@/shared/letters'
 import styles from './person.module.css'
 
 const COLORS = ['peach', 'green', 'blue', 'purple', 'yellow']
@@ -14,7 +15,7 @@ function initials(name: string): string {
   const words = name.trim().split(/\s+/)
   return words
     .slice(-2)
-    .map((word) => word.charAt(0).toUpperCase())
+    .map((word) => letters(word)[0]?.toUpperCase())
     .join('')
 }
 
