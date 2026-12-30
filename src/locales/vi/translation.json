@@ -196,6 +196,16 @@
       "description": "Có thể bộ lọc trong đường dẫn đã bị sửa hoặc chép thiếu",
       "reset": "Xem tất cả"
     },
+    "gone": {
+      "title": "Không tìm thấy mục này",
+      "description": "Có thể đường dẫn bị chép thiếu hoặc mục này không còn nữa"
+    },
+    "leave": {
+      "title": "Rời đi khi chưa lưu?",
+      "description": "Những thay đổi chưa lưu trên trang này sẽ mất",
+      "confirm": "Bỏ thay đổi và rời đi",
+      "stay": "Ở lại"
+    },
     "filtered": {
       "title": "Không có kết quả khớp",
       "description": "Bỏ bớt điều kiện lọc để xem nhiều hơn",
@@ -390,6 +400,7 @@
         "checking": "Đang kiểm tra từng dòng",
         "remove": "Bỏ tệp {{name}}",
         "wrongType": "Chỉ nhận tệp .xlsx",
+        "empty": "Tệp này không có gì bên trong. Tải tệp mẫu rồi điền lại",
         "tooLarge": "Quá 2 MB. Chia thành nhiều tệp nhỏ hơn",
         "wrongCells": "{{count}} ô cần sửa. Sửa trong Excel rồi chọn lại tệp",
         "toFix": "Cần sửa",

@@ -41,10 +41,11 @@ export function ImportDrawer({ open, onClose }: ImportDrawerProps) {
     create.reset()
   }
   const choose = (chosen: File | undefined) => {
-    if (!chosen) return
+    if (!chosen || create.isPending) return
     clear()
     setFile(chosen)
     if (!/\.xlsx$/i.test(chosen.name)) setRefused(t('admin.users.import.wrongType'))
+    else if (chosen.size === 0) setRefused(t('admin.users.import.empty'))
     else if (chosen.size > MAX_BYTES) setRefused(t('admin.users.import.tooLarge'))
     else check.mutate(chosen)
   }

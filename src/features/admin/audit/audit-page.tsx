@@ -233,7 +233,14 @@ export function AuditPage() {
         title={openedAction ? actionName(openedAction, t) : t('admin.audit.one')}
         onClose={() => list.open('')}
       >
-        {shown && <EventDetails id={shown} group={openedGroup?.events ?? []} onOpen={list.open} />}
+        {shown && (
+          <EventDetails
+            id={shown}
+            group={openedGroup?.events ?? []}
+            onOpen={list.open}
+            onClose={() => list.open('')}
+          />
+        )}
       </SideDrawer>
     </>
   )

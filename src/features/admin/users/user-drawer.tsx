@@ -16,11 +16,11 @@ import { useTranslation } from 'react-i18next'
 import { RecentEvents } from '@/features/admin/audit/events/recent-events'
 import { Blocked, Facts } from '@/features/admin/details/facts'
 import { Avatar } from '@/features/admin/details/people/person'
+import { LoadFailed } from '@/features/admin/details/load-failed'
 import { DrawerSection, SideDrawer } from '@/features/admin/details/side-drawer'
 import { StatusTag } from '@/features/admin/details/status-tag'
 import { ReasonDialog } from '@/features/admin/forms/reason-dialog'
 import { useChange } from '@/features/admin/forms/use-change'
-import { Scene } from '@/features/admin/list/states/scene'
 import { Skeleton } from '@/features/admin/list/states/skeleton'
 import { useLast } from '@/features/admin/list/use-last'
 import { formatDateTime } from '@/shared/date'
@@ -111,14 +111,7 @@ export function UserDrawer({ userId, onClose }: UserDrawerProps) {
         }
       >
         {query.isPending && <Skeleton rows={5} />}
-        {query.isError && !user && (
-          <Scene
-            kind="failed"
-            title={t('admin.failed.one')}
-            description={t('admin.failed.server')}
-            action={{ label: t('admin.failed.retry'), run: () => void query.refetch() }}
-          />
-        )}
+        {query.isError && !user && <LoadFailed query={query} onClose={onClose} />}
         {user && <Details user={user} showEvents={can(profile, 'AUDIT_VIEW')} />}
       </SideDrawer>
       {user && (

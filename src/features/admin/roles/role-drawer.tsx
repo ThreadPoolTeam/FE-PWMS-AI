@@ -11,10 +11,10 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Facts } from '@/features/admin/details/facts'
+import { LoadFailed } from '@/features/admin/details/load-failed'
 import { DrawerSection, SideDrawer } from '@/features/admin/details/side-drawer'
 import { ReasonDialog } from '@/features/admin/forms/reason-dialog'
 import { useChange } from '@/features/admin/forms/use-change'
-import { Scene } from '@/features/admin/list/states/scene'
 import { Skeleton } from '@/features/admin/list/states/skeleton'
 import { useLast } from '@/features/admin/list/use-last'
 import { usersQuery } from '@/features/admin/users/users-api'
@@ -73,14 +73,7 @@ export function RoleDrawer({ roleId, onClose }: { roleId?: string; onClose: () =
         }
       >
         {query.isPending && <Skeleton rows={4} />}
-        {query.isError && !role && (
-          <Scene
-            kind="failed"
-            title={t('admin.failed.one')}
-            description={t('admin.failed.server')}
-            action={{ label: t('admin.failed.retry'), run: () => void query.refetch() }}
-          />
-        )}
+        {query.isError && !role && <LoadFailed query={query} onClose={onClose} />}
         {role && <Details role={role} />}
       </SideDrawer>
       {role && (
