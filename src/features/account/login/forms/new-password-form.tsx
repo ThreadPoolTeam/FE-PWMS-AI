@@ -1,6 +1,5 @@
 import { LockOutlined } from '@ant-design/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
 import { Button } from 'antd'
 import { useEffect } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
@@ -13,6 +12,7 @@ import { AuthCard } from '@/features/account/login/frame/auth-card'
 import { ApiError } from '@/shared/http'
 import { hasCode, useFailureToast } from './auth-error'
 import styles from './form.module.css'
+import { useSingleMutation } from '@/shared/use-single-mutation'
 import { passwordRules, passwordSchema } from './password-rules'
 
 type NewPasswordFormProps = {
@@ -38,7 +38,7 @@ export function NewPasswordForm(props: NewPasswordFormProps) {
   useEffect(() => form.setFocus('newPassword'), [form])
   const typed = useWatch({ control: form.control, name: 'newPassword' })
 
-  const save = useMutation({
+  const save = useSingleMutation({
     mutationFn: setPassword,
     onSuccess: onSaved,
     onError: (error, values) => {

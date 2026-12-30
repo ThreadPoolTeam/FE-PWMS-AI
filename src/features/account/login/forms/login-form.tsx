@@ -1,6 +1,5 @@
 import { LockOutlined, MailOutlined } from '@ant-design/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -11,6 +10,7 @@ import { SubmitButton } from '@/features/account/login/controls/submit-button'
 import { TextButton } from '@/features/account/login/controls/text-button'
 import { AuthCard } from '@/features/account/login/frame/auth-card'
 import { hasCode, useFailureToast, waitSeconds } from './auth-error'
+import { useSingleMutation } from '@/shared/use-single-mutation'
 import styles from './form.module.css'
 
 const schema = z.object({
@@ -39,7 +39,7 @@ export function LoginForm({ email, onForgot, onLoggedIn }: LoginFormProps) {
   useEffect(() => form.setFocus(email ? 'password' : 'email'), [form, email])
   const { errors } = form.formState
 
-  const login = useMutation({
+  const login = useSingleMutation({
     mutationFn: logIn,
     onSuccess: ({ emailConfirmed }, values) => onLoggedIn(emailConfirmed, values.email),
     onError: (error, values) => {

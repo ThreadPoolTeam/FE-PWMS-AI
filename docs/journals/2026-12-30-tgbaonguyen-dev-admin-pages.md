@@ -14,6 +14,7 @@
 - Ô tìm, sắp xếp, chọn ngày và bộ lọc nằm chung một khung, dùng biểu tượng. Bộ lọc chọn được nhiều giá trị. Lịch chọn ngày làm theo thư viện mẫu.
 - Thanh lưu nằm ở đầu trang, chỉ hiện khi có thay đổi. Ctrl+K tìm nhanh trang và người.
 - Khung quản trị dùng thanh cuộn riêng của dự án và có nút về đầu trang.
+- Thử lại với dữ liệu lạ và sửa: ngày sai trên đường dẫn làm sập trang Nhật ký, bấm đúp gửi hai lần, chữ đang gõ bị mất khi người khác lưu trước, emoji bị cắt đôi ở ô tên. Đường dẫn có bộ lọc sai thì báo rõ và có nút "Xem tất cả".
 - Chạy thử trên Chrome với backend và hộp thư thử ở máy cá nhân, từ 320px đến 1650px.
 
 ## Đã chốt

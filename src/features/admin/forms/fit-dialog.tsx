@@ -10,6 +10,8 @@ type FitDialogProps = {
   description?: string
   confirm: string
   pending: boolean
+  /** Something was typed, so Esc must not throw it away. */
+  edited?: boolean
   onSubmit: () => void
   onClose: () => void
   afterClose?: () => void
@@ -18,7 +20,17 @@ type FitDialogProps = {
 
 /** For two to five fields. Hugs its content instead of leaving half a drawer empty. */
 export function FitDialog(props: FitDialogProps) {
-  const { open, title, description, confirm, pending, onSubmit, onClose, afterClose } = props
+  const {
+    open,
+    title,
+    description,
+    confirm,
+    pending,
+    edited = false,
+    onSubmit,
+    onClose,
+    afterClose,
+  } = props
   const { t } = useTranslation()
   const submit = (event: FormEvent) => {
     event.preventDefault()
@@ -34,7 +46,7 @@ export function FitDialog(props: FitDialogProps) {
       // A stray press outside must not throw away what was typed.
       mask={{ closable: false }}
       closable={!pending}
-      keyboard={!pending}
+      keyboard={!pending && !edited}
       destroyOnHidden
       centered
       width={480}

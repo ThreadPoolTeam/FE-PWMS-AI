@@ -36,7 +36,9 @@ Bốn trang trong `src/features/admin/` là mẫu cho các trang sau. Trang mớ
 
 - Dùng `react-hook-form` với `zod`. Kiểm ở frontend để báo sớm, backend vẫn là nơi quyết định.
 - Lỗi hiện ngay dưới ô nhập. Lỗi 422 từ backend gắn về đúng ô.
-- Khóa nút gửi khi đang gửi.
+- Khóa nút gửi khi đang gửi. Lệnh ghi dùng `useChange` hoặc `useSingleMutation`, vì `isPending` đổi chậm hơn cú bấm đúp.
+- Người khác lưu trước thì giữ chữ đang gõ, chỉ cập nhật ô chưa sửa (`keepDirtyValues`). Đang gõ dở thì Esc không đóng biểu mẫu.
+- Lấy chữ cái đầu hoặc cắt ngắn chữ thì dùng `letters()`, không dùng `slice` hay `charAt`, vì chúng cắt đôi emoji.
 
 ## 2D và 3D
 

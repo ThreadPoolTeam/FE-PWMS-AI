@@ -6,7 +6,7 @@ type SideDrawerProps = {
   open: boolean
   title: string
   onClose: () => void
-  /** False while something typed would be lost by a stray press outside. */
+  /** False while something typed would be lost by a stray press outside or on Esc. */
   closeOnOutside?: boolean
   footer?: ReactNode
   children: ReactNode
@@ -21,6 +21,7 @@ export function SideDrawer(props: SideDrawerProps) {
       title={title}
       onClose={onClose}
       mask={{ closable: closeOnOutside }}
+      keyboard={closeOnOutside}
       closable={{ placement: 'end' }}
       destroyOnHidden
       footer={footer && <FooterActions>{footer}</FooterActions>}

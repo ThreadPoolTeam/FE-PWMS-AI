@@ -159,6 +159,44 @@ it('filters by several choices only when they are applied, and by state at once'
   expect(chosen()).toEqual([['r1'], ['Kế toán, thuế'], 'locked'])
 }, 15_000)
 
+it('opens the audit log when the days in the address are not days', async () => {
+  renderAt('/system/audit?from=abc&to=2026-02-30')
+  await waitFor(() => expect(asked).toContain('/audit-events?page=1&pageSize=25'), WAIT)
+  expect(screen.getByRole('heading', { name: 'Nhật ký', level: 1 })).toBeVisible()
+})
+
+it('keeps what was typed when somebody else saved first', async () => {
+  refusal = { status: 409, body: { code: 'VERSION_CONFLICT' } }
+  renderAt('/system/users?open=u1')
+  await userEvent.click(await screen.findByRole('button', { name: 'Sửa' }, WAIT))
+  const name = await screen.findByLabelText('Họ tên')
+  await userEvent.clear(name)
+  await userEvent.type(name, 'Tên đang gõ')
+  answers['/users/u1'] = { ...user, version: 8, fullName: 'Người khác sửa', department: 'Kho mới' }
+  try {
+    await userEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+    await waitFor(() => expect(screen.getByLabelText('Bộ phận')).toHaveValue('Kho mới'), WAIT)
+    expect(name).toHaveValue('Tên đang gõ')
+  } finally {
+    answers['/users/u1'] = user
+  }
+}, 15_000)
+
+it('creates one account however often the button is pressed', async () => {
+  renderAt('/system/users')
+  await userEvent.click(await screen.findByRole('button', { name: 'Tạo tài khoản' }, WAIT))
+  const drawer = within(await screen.findByRole('dialog'))
+  await userEvent.type(drawer.getByLabelText('Họ tên'), 'Trần Hà')
+  await userEvent.type(drawer.getByLabelText('Mã nhân viên'), 'NV1')
+  await userEvent.type(drawer.getByLabelText('Bộ phận'), 'Kho')
+  await userEvent.type(drawer.getByLabelText('Email'), 'ha@congty.vn')
+  await userEvent.click(await drawer.findByRole('checkbox', { name: 'Nhân viên kho' }))
+  await userEvent.dblClick(drawer.getByRole('button', { name: 'Tạo tài khoản' }))
+  await waitFor(() => expect(sent.length).toBeGreaterThan(0))
+  await new Promise((resolve) => setTimeout(resolve, 100))
+  expect(sent.filter(({ path }) => path === '/users')).toHaveLength(1)
+}, 15_000)
+
 it('asks for whole kinds and single actions together', async () => {
   renderAt('/system/audit?what=kind:ROLE&what=LOGIN&result=success&result=failure')
   await waitFor(

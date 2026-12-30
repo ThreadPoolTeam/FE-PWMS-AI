@@ -46,14 +46,19 @@ export function RoleDialog({ role, source, open, onClose }: RoleDialogProps) {
     mode: 'onTouched',
   })
   const { control, reset } = form
+  // Reading `dirtyFields` also makes the form keep track of them for `keepDirtyValues`.
+  const edited = Object.keys(form.formState.dirtyFields).length > 0
+  // When somebody else saves meanwhile, what was typed here stays.
   useEffect(() => {
-    if (!open) return
-    reset({
-      sourceRoleId: source?.id ?? '',
-      name: role?.name ?? '',
-      code: '',
-      description: role?.description ?? '',
-    })
+    reset(
+      {
+        sourceRoleId: source?.id ?? '',
+        name: role?.name ?? '',
+        code: '',
+        description: role?.description ?? '',
+      },
+      { keepDirtyValues: open },
+    )
   }, [open, role, source, reset])
 
   const save = useChange({
@@ -83,6 +88,7 @@ export function RoleDialog({ role, source, open, onClose }: RoleDialogProps) {
       description={role ? undefined : t('admin.roles.createHint')}
       confirm={t(role ? 'admin.save' : 'admin.roles.create')}
       pending={save.isPending}
+      edited={edited}
       onSubmit={() => void form.handleSubmit((values) => save.mutate(values))()}
       onClose={onClose}
     >

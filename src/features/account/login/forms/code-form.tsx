@@ -1,4 +1,3 @@
-import { useMutation } from '@tanstack/react-query'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CodeInput } from '@/features/account/login/controls/code-input'
@@ -7,6 +6,7 @@ import { AuthCard } from '@/features/account/login/frame/auth-card'
 import { Loader } from '@/shared/loader/loader'
 import { playSound } from '@/shared/sound/sound'
 import { hasCode, useFailureToast, waitSeconds } from './auth-error'
+import { useSingleMutation } from '@/shared/use-single-mutation'
 import styles from './code-form.module.css'
 
 /** The backend sends at most one code a minute. */
@@ -46,7 +46,7 @@ export function CodeForm<T>({ description, check, resend, onChecked, back }: Cod
     return () => clearTimeout(timer)
   }, [wrong])
 
-  const checking = useMutation({
+  const checking = useSingleMutation({
     mutationFn: check,
     onSuccess: (result) => {
       playSound('success')
@@ -65,7 +65,7 @@ export function CodeForm<T>({ description, check, resend, onChecked, back }: Cod
       }
     },
   })
-  const sending = useMutation({
+  const sending = useSingleMutation({
     mutationFn: resend,
     onSuccess: () => {
       setProblem(undefined)
