@@ -15,8 +15,9 @@ export type Role = {
   isActive: boolean
   version: number
   permissions: PermissionView[]
-  /** Only in lists: how many hold it, and the first few of them. */
+  /** Only in lists: how many hold it. */
   memberCount?: number
+  /** The first few of them, only for people who may manage accounts. */
   members?: { id: string; fullName: string; hasAvatar: boolean }[]
 }
 
