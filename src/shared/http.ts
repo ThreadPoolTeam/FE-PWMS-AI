@@ -1,3 +1,5 @@
+import { announceRenewal } from './session-renewal'
+
 const API_BASE = '/api/v1'
 
 /** Error body returned by the backend (RFC 9457, `application/problem+json`). */
@@ -66,6 +68,13 @@ async function readProblem(response: Response): Promise<ProblemDetails> {
   }
 }
 
+let clockOffset = 0
+
+/** Use this to compare with times from the backend: the computer's clock may be wrong. */
+export function serverNow(): number {
+  return Date.now() + clockOffset
+}
+
 async function send<T>(path: string, options: HttpOptions = {}): Promise<T> {
   const { method = 'GET', body, headers: extraHeaders, signal, file } = options
   const headers = new Headers(extraHeaders)
@@ -88,6 +97,8 @@ async function send<T>(path: string, options: HttpOptions = {}): Promise<T> {
     credentials: 'same-origin',
     signal,
   })
+  const answeredAt = Date.parse(response.headers.get('Date') ?? '')
+  if (!Number.isNaN(answeredAt)) clockOffset = answeredAt - Date.now()
 
   if (!response.ok) {
     throw new ApiError(
@@ -110,6 +121,7 @@ async function renewSession(): Promise<boolean> {
   resetCsrfToken()
   try {
     await send<void>('/auth/refresh', { method: 'POST' })
+    announceRenewal()
     return true
   } catch (error) {
     if (!(error instanceof ApiError)) throw error

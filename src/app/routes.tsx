@@ -1,5 +1,6 @@
 import { Outlet, type RouteObject } from 'react-router'
 import { ForbiddenPage, NotFoundPage, RouteErrorPage } from '@/app/status-pages/status-pages'
+import { SessionWarning } from '@/features/account/session-warning'
 import { AppArea } from './app-area'
 import { HomePage } from './home-page'
 import { RequireLogin } from './require-login'
@@ -27,6 +28,7 @@ export const routes: RouteObject[] = [
     element: (
       <RequireLogin>
         <Outlet />
+        <SessionWarning />
       </RequireLogin>
     ),
     errorElement: <RouteErrorPage />,

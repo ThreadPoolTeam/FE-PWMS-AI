@@ -137,6 +137,17 @@
     "unmute": "Bật âm thanh"
   },
   "account": {
+    "endsIn": "Tự đăng xuất sau",
+    "idle": {
+      "title": "Bạn còn ở đó không?",
+      "note": "Phần đang nhập dở sẽ bị mất",
+      "stay": "Ở lại"
+    },
+    "limit": {
+      "title": "Sắp phải đăng nhập lại",
+      "note": "Đã hết thời gian cho một lần đăng nhập, hãy lưu việc đang làm",
+      "stay": "Làm tiếp"
+    },
     "menu": "Tài khoản {{name}}",
     "logout": "Đăng xuất"
   },
