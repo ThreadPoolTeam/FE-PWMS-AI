@@ -1,0 +1,10 @@
+.version {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.version b {
+  font-weight: 600;
+}

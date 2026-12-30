@@ -1,0 +1,14 @@
+.name b,
+.name small {
+  display: block;
+}
+
+.name b {
+  font-weight: 600;
+}
+
+.name small {
+  max-width: 52ch;
+  font-size: 12px;
+  color: var(--pw-ink-muted);
+}

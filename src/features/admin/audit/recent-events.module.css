@@ -1,0 +1,62 @@
+.events {
+  padding: 0;
+  margin: 8px 0 0;
+  list-style: none;
+}
+
+.events li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 0 12px;
+  padding-bottom: 16px;
+}
+
+.events i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+  background: var(--pw-soft-strong);
+  border-radius: 10px;
+}
+
+.events i[data-failed='true'] {
+  color: var(--pw-card);
+  background: var(--pw-red);
+}
+
+/* The line between two squares. */
+.events li:not(:last-child)::after {
+  position: absolute;
+  top: 33px;
+  bottom: 5px;
+  left: 13px;
+  width: 2px;
+  content: '';
+  background: var(--pw-soft-strong);
+  border-radius: 2px;
+}
+
+.events b {
+  display: block;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.events small {
+  display: block;
+  font-size: 12px;
+  color: var(--pw-ink-muted);
+}
+
+.events p {
+  margin: 6px 0 0;
+  color: var(--pw-ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.all {
+  composes: link from '../roles/role-drawer.module.css';
+}

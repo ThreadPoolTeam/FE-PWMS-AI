@@ -6,7 +6,12 @@
     "label": "Điều hướng chính",
     "collapse": "Thu gọn",
     "expand": "Mở rộng",
-    "home": "Trang chủ"
+    "people": "Con người",
+    "system": "Hệ thống",
+    "users": "Tài khoản",
+    "roles": "Vai trò",
+    "security": "Cấu hình bảo mật",
+    "audit": "Nhật ký"
   },
   "status": {
     "backHome": "Về trang chủ",
@@ -126,6 +131,560 @@
   "account": {
     "menu": "Tài khoản {{name}}",
     "logout": "Đăng xuất"
+  },
+  "admin": {
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "save": "Lưu",
+    "edit": "Sửa",
+    "discard": "Bỏ thay đổi",
+    "more": "Thao tác khác",
+    "missing": "Chưa cập nhật",
+    "system": "Hệ thống",
+    "loading": "Đang tải",
+    "unchanged": "Chưa có thay đổi",
+    "filled": "{{filled}} trên {{total}} ô",
+    "filter": {
+      "all": "Tất cả",
+      "from": "Từ ngày",
+      "to": "Đến ngày",
+      "today": "Hôm nay",
+      "days": "{{count}} ngày qua"
+    },
+    "pager": {
+      "label": "Phân trang",
+      "perPage": "Mỗi trang",
+      "range": "{{from}} đến {{to}} trong {{total}}",
+      "page": "Trang",
+      "of": "trong {{pages}}",
+      "first": "Trang đầu",
+      "previous": "Trang trước",
+      "next": "Trang sau",
+      "last": "Trang cuối"
+    },
+    "filtered": {
+      "title": "Không có kết quả khớp",
+      "description": "Bỏ bớt điều kiện lọc để xem nhiều hơn",
+      "clear": "Bỏ bộ lọc"
+    },
+    "notFound": {
+      "title": "Không thấy “{{word}}”",
+      "description": "Thử gõ ngắn hơn hoặc kiểm tra lại chính tả",
+      "clear": "Bỏ bộ lọc"
+    },
+    "failed": {
+      "title": "Chưa tải được danh sách",
+      "one": "Chưa tải được thông tin",
+      "server": "Máy chủ chưa trả lời, thử lại sau ít phút",
+      "retry": "Thử lại"
+    },
+    "changes": {
+      "none": "Chưa có",
+      "empty": "Bỏ trống",
+      "to": "đổi thành"
+    },
+    "reason": {
+      "label": "Lý do",
+      "details": "Mô tả",
+      "placeholder": "Nói rõ để người xem lại hiểu ngay",
+      "least": "Ít nhất {{count}} ký tự",
+      "more": "Thêm {{count}} ký tự",
+      "enough": "Đủ rồi",
+      "choose": "Chọn một lý do",
+      "short": "Viết ít nhất 10 ký tự"
+    },
+    "errors": {
+      "VERSION_CONFLICT": "Có người vừa sửa chỗ này. Dữ liệu mới đã được tải lại, xem rồi làm lần nữa",
+      "DUPLICATE_VALUE": "Thông tin này đã có người dùng",
+      "LAST_ADMIN": "Hệ thống phải còn ít nhất một người quản lý được tài khoản và vai trò",
+      "SELF_DEACTIVATION": "Bạn không thể tự ngưng tài khoản của mình",
+      "SYSTEM_ROLE": "Vai trò này đi kèm hệ thống nên không bỏ được",
+      "INVALID_ROLE": "Có vai trò đã ngưng hoặc không còn",
+      "INVITATION_UNAVAILABLE": "Tài khoản đã ngưng hoặc đã đặt mật khẩu nên không cần thư mời",
+      "INVALID_SPREADSHEET": "Tệp không đúng mẫu. Tải tệp mẫu rồi điền lại",
+      "AUDIT_EXPORT_LIMIT": "Có hơn 10.000 dòng. Thu hẹp bộ lọc rồi xuất lại",
+      "wait": "Chờ {{count}} giây rồi thử lại",
+      "403": "Tài khoản hoặc vai trò này có quyền mà bạn không có",
+      "404": "Mục này không còn nữa",
+      "413": "Tệp quá 2 MB",
+      "415": "Chỉ nhận tệp Excel .xlsx",
+      "422": "Còn chỗ chưa hợp lệ, xem lại rồi thử lần nữa"
+    },
+    "users": {
+      "one": "Tài khoản",
+      "count": "{{count}} tài khoản",
+      "matching": "{{count}} tài khoản khớp",
+      "create": "Tạo tài khoản",
+      "search": "Tìm tên, email, mã",
+      "person": "Người dùng",
+      "fullName": "Họ tên",
+      "employeeCode": "Mã nhân viên",
+      "department": "Bộ phận",
+      "role": "Vai trò",
+      "roles": "Vai trò",
+      "state": "Trạng thái",
+      "email": "Email",
+      "emailState": "Xác thực email",
+      "phoneNumber": "Số điện thoại",
+      "phoneOptional": "Số điện thoại (không bắt buộc)",
+      "invitation": "Thư mời",
+      "createdAt": "Tạo lúc",
+      "updatedAt": "Sửa lúc",
+      "about": "Thông tin",
+      "contact": "Liên hệ",
+      "noRole": "Chưa có vai trò",
+      "confirmed": "Đã xác thực",
+      "unconfirmed": "Chưa xác thực",
+      "states": {
+        "active": "Đang hoạt động",
+        "invited": "Chờ kích hoạt",
+        "locked": "Đang bị khóa",
+        "inactive": "Đã ngưng"
+      },
+      "invitations": {
+        "PENDING": "Đang gửi",
+        "SENT": "Đã gửi",
+        "FAILED": "Gửi không được"
+      },
+      "blocked": {
+        "inactive": "Tài khoản đã ngưng",
+        "locked": "Đang bị khóa vì nhập sai mật khẩu",
+        "until": "Tự mở lúc {{time}}",
+        "mail": "Thư mời chưa tới",
+        "mailHint": "Kiểm tra lại email rồi gửi lại thư mời"
+      },
+      "createTitle": "Tạo tài khoản",
+      "editTitle": "Sửa tài khoản",
+      "createTask": "Tạo tài khoản {{name}}",
+      "updateTask": "Lưu tài khoản {{name}}",
+      "inviteNow": "Gửi thư mời ngay",
+      "inviteHint": "Người dùng tự đặt mật khẩu qua liên kết trong thư, hạn 72 giờ",
+      "noInviteHint": "Tài khoản được tạo ở trạng thái đã ngưng, khi nào cần thì cho hoạt động",
+      "emailEffect": "Đổi email sẽ đăng xuất người này khỏi mọi thiết bị, lần sau họ phải xác thực email mới",
+      "emailReason": "Lý do đổi email",
+      "emailSuggestion": "Email cũ không còn dùng nữa",
+      "changeRoles": "Đổi vai trò",
+      "changeRolesTitle": "Đổi vai trò của {{name}}",
+      "changeRolesTask": "Đổi vai trò của {{name}}",
+      "rolesReasons": {
+        "Đổi vị trí công việc": "Chuyển sang vị trí mới từ hôm nay",
+        "Giao thêm việc": "Phụ trách thêm phần việc mới",
+        "Phân sai vai trò": "Lúc tạo tài khoản chọn nhầm vai trò",
+        "Lý do khác": ""
+      },
+      "errors": {
+        "fullName": "Nhập họ tên, tối đa 150 ký tự",
+        "employeeCode": "Chỉ dùng chữ không dấu, số, dấu chấm và gạch, tối đa 32 ký tự",
+        "department": "Nhập bộ phận, tối đa 100 ký tự",
+        "email": "Nhập email đầy đủ, như ten@congty.vn",
+        "phoneNumber": "Nhập 10 hoặc 11 số bắt đầu bằng 0, hoặc + kèm mã nước",
+        "roleIds": "Chọn ít nhất một vai trò"
+      },
+      "actions": {
+        "deactivate": {
+          "label": "Ngưng tài khoản",
+          "title": "Ngưng tài khoản của {{name}}",
+          "effect": "Người này bị đăng xuất ngay và không đăng nhập lại được cho tới khi bạn mở lại",
+          "confirm": "Ngưng tài khoản",
+          "task": "Ngưng tài khoản {{name}}",
+          "reasons": {
+            "Nghỉ việc": "Đã nghỉ việc, không còn dùng hệ thống",
+            "Tạm nghỉ dài ngày": "Tạm nghỉ, sẽ mở lại khi đi làm",
+            "Nghi bị lộ mật khẩu": "Có đăng nhập lạ, ngưng để kiểm tra",
+            "Lý do khác": ""
+          }
+        },
+        "activate": {
+          "label": "Cho hoạt động lại",
+          "title": "Cho {{name}} hoạt động lại",
+          "effect": "Người này đăng nhập được với vai trò đang có",
+          "confirm": "Cho hoạt động",
+          "task": "Cho {{name}} hoạt động lại",
+          "reasons": {
+            "Đi làm trở lại": "Đã đi làm lại sau thời gian nghỉ",
+            "Ngưng nhầm": "Lần trước ngưng nhầm tài khoản",
+            "Đã kiểm tra xong": "Đã kiểm tra, tài khoản an toàn",
+            "Lý do khác": ""
+          }
+        },
+        "unlock": {
+          "label": "Mở khóa đăng nhập",
+          "title": "Mở khóa cho {{name}}",
+          "effect": "Người này đăng nhập lại được ngay, không phải chờ hết giờ khóa",
+          "confirm": "Mở khóa",
+          "task": "Mở khóa cho {{name}}",
+          "reasons": {
+            "Quên mật khẩu": "Người dùng quên mật khẩu và đã báo lại",
+            "Gõ nhầm nhiều lần": "Gõ nhầm do bật Caps Lock",
+            "Lý do khác": ""
+          }
+        },
+        "revoke-sessions": {
+          "label": "Đăng xuất mọi thiết bị",
+          "title": "Đăng xuất {{name}} khỏi mọi thiết bị",
+          "effect": "Người này phải đăng nhập lại ở mọi nơi. Việc đang làm dở có thể mất",
+          "confirm": "Đăng xuất hết",
+          "task": "Đăng xuất {{name}} khỏi mọi thiết bị",
+          "reasons": {
+            "Mất thiết bị": "Mất máy đang đăng nhập sẵn",
+            "Quên đăng xuất": "Quên đăng xuất ở máy dùng chung",
+            "Nghi bị lộ mật khẩu": "Có đăng nhập từ nơi lạ",
+            "Lý do khác": ""
+          }
+        },
+        "resend-invitation": {
+          "label": "Gửi lại thư mời",
+          "title": "Gửi lại thư mời cho {{name}}",
+          "effect": "Liên kết trong thư cũ sẽ không dùng được nữa",
+          "confirm": "Gửi thư mời",
+          "task": "Gửi lại thư mời cho {{name}}",
+          "reasons": {
+            "Chưa nhận được thư": "Người dùng báo chưa thấy thư mời",
+            "Liên kết hết hạn": "Liên kết cũ đã quá 72 giờ",
+            "Lý do khác": ""
+          }
+        }
+      },
+      "import": {
+        "open": "Nhập từ Excel",
+        "title": "Nhập từ Excel",
+        "task": "Tạo {{count}} tài khoản",
+        "template": "Tải tệp mẫu",
+        "confirm": "Tạo {{count}} tài khoản",
+        "drop": "Thả tệp vào đây hoặc bấm để chọn",
+        "limits": "Tệp .xlsx, tối đa 2 MB và 500 người",
+        "size": "{{size}} KB",
+        "checking": "Đang kiểm tra từng dòng",
+        "remove": "Bỏ tệp {{name}}",
+        "wrongType": "Chỉ nhận tệp .xlsx",
+        "tooLarge": "Quá 2 MB. Chia thành nhiều tệp nhỏ hơn",
+        "wrongCells": "{{count}} ô cần sửa. Sửa trong Excel rồi chọn lại tệp",
+        "toFix": "Cần sửa",
+        "cell": "Dòng {{row}}, {{column}}",
+        "columns": {
+          "employeeCode": "mã nhân viên",
+          "fullName": "họ tên",
+          "email": "email",
+          "phoneNumber": "số điện thoại",
+          "department": "bộ phận",
+          "roles": "vai trò"
+        },
+        "willAdd": "{{count}} người sẽ được thêm",
+        "andMore": "Và {{count}} người nữa",
+        "created": "Đã tạo {{count}} tài khoản",
+        "sent": "Đã gửi {{sent}} trên {{total}} thư mời",
+        "sending": "Thư vẫn đang gửi, bạn đóng ngăn này cũng không sao",
+        "finished": "Đã gửi xong",
+        "notSent": "Chưa gửi được thư"
+      }
+    },
+    "roles": {
+      "one": "Vai trò",
+      "count": "{{count}} vai trò",
+      "create": "Tạo vai trò",
+      "copy": "Nhân bản",
+      "view": "Cách xem",
+      "views": {
+        "list": "Danh sách",
+        "permissions": "Bảng quyền"
+      },
+      "search": "Tìm vai trò",
+      "kind": "Loại",
+      "system": "Có sẵn",
+      "custom": "Tự tạo",
+      "state": "Trạng thái",
+      "active": "Đang dùng",
+      "inactive": "Đã ngưng",
+      "name": "Tên vai trò",
+      "code": "Mã vai trò",
+      "codeHint": "Dùng ở cột vai trò khi nhập từ Excel, như TRUONG_CA",
+      "description": "Mô tả (không bắt buộc)",
+      "holders": "Người đang giữ",
+      "permission": "Quyền",
+      "permissions": "Quyền",
+      "permissionCount": "{{count}} quyền",
+      "noPermission": "Chưa có quyền",
+      "noPermissionHint": "Vai trò này chưa được giao quyền nào",
+      "changePermissions": "Đổi trong bảng quyền",
+      "createTitle": "Tạo vai trò",
+      "createHint": "Vai trò mới nhận sẵn quyền của vai trò được chọn, sau đó đổi trong bảng quyền",
+      "editTitle": "Sửa vai trò",
+      "source": "Lấy quyền từ",
+      "chooseSource": "Chọn vai trò",
+      "createTask": "Tạo vai trò {{name}}",
+      "updateTask": "Lưu vai trò {{name}}",
+      "errors": {
+        "source": "Chọn một vai trò để lấy quyền",
+        "name": "Nhập tên, tối đa 100 ký tự",
+        "code": "Chỉ dùng chữ không dấu, số, dấu chấm và gạch, tối đa 64 ký tự",
+        "description": "Tối đa 500 ký tự",
+        "duplicate": "Mã này đã có vai trò khác dùng"
+      },
+      "granted": "Có quyền",
+      "denied": "Không có",
+      "unsaved": "Chưa lưu",
+      "locked": "Bạn không đổi được ô này",
+      "unsavedNote": "{{count}} thay đổi ở {{roles}} vai trò",
+      "permissionsTask": "Lưu bảng quyền",
+      "actions": {
+        "deactivate": {
+          "title": "Ngưng vai trò {{name}}",
+          "effect": "Người đang giữ vai trò này mất các quyền đi kèm ngay",
+          "confirm": "Ngưng vai trò",
+          "task": "Ngưng vai trò {{name}}",
+          "reasons": {
+            "Không còn dùng": "Công việc này không còn ai phụ trách",
+            "Đã có vai trò thay": "Đã chuyển mọi người sang vai trò mới",
+            "Lý do khác": ""
+          }
+        },
+        "activate": {
+          "title": "Dùng lại vai trò {{name}}",
+          "effect": "Người đang giữ vai trò này có lại các quyền đi kèm",
+          "confirm": "Dùng lại",
+          "task": "Dùng lại vai trò {{name}}",
+          "reasons": {
+            "Cần dùng lại": "Công việc này đã có người phụ trách",
+            "Ngưng nhầm": "Lần trước ngưng nhầm vai trò",
+            "Lý do khác": ""
+          }
+        }
+      },
+      "fixed": "Không đổi được"
+    },
+    "security": {
+      "changedBy": "Bản {{version}}, {{name}} đổi lúc {{time}}",
+      "changedAt": "Bản {{version}}, áp dụng từ {{time}}",
+      "tabs": {
+        "current": "Đang dùng",
+        "history": "Lịch sử"
+      },
+      "groups": {
+        "password": {
+          "title": "Mật khẩu",
+          "description": "Áp dụng từ lần đổi mật khẩu tiếp theo"
+        },
+        "lockout": {
+          "title": "Khóa đăng nhập",
+          "description": "Chặn người dò mật khẩu, áp dụng từ lần đăng nhập tiếp theo"
+        },
+        "session": {
+          "title": "Phiên đăng nhập",
+          "description": "Tự đăng xuất khi không dùng hoặc khi quá lâu"
+        }
+      },
+      "fields": {
+        "passwordMinLength": {
+          "label": "Độ dài tối thiểu",
+          "hint": "Từ {{min}} đến {{max}} ký tự",
+          "unit": "ký tự"
+        },
+        "passwordHistoryCount": {
+          "label": "Không trùng mật khẩu cũ",
+          "hint": "So với {{min}} đến {{max}} mật khẩu gần nhất",
+          "unit": "mật khẩu"
+        },
+        "failedLoginLimit": {
+          "label": "Số lần nhập sai",
+          "hint": "Sai đủ từ {{min}} đến {{max}} lần thì khóa",
+          "unit": "lần"
+        },
+        "failedLoginWindowMinutes": {
+          "label": "Đếm lần sai trong",
+          "hint": "Từ {{min}} đến {{max}} phút",
+          "unit": "phút"
+        },
+        "lockoutMinutes": {
+          "label": "Khóa trong",
+          "hint": "Từ {{min}} đến {{max}} phút, hết giờ tự mở",
+          "unit": "phút"
+        },
+        "sessionIdleMinutes": {
+          "label": "Đăng xuất khi không dùng",
+          "hint": "Từ {{min}} đến {{max}} phút",
+          "unit": "phút"
+        },
+        "sessionMaxHours": {
+          "label": "Phải đăng nhập lại sau",
+          "hint": "Từ {{min}} đến {{max}} giờ, dù đang dùng",
+          "unit": "giờ"
+        }
+      },
+      "values": {
+        "passwordMinLength": "{{count}} ký tự",
+        "passwordHistoryCount": "{{count}} mật khẩu",
+        "failedLoginLimit": "{{count}} lần",
+        "failedLoginWindowMinutes": "{{count}} phút",
+        "lockoutMinutes": "{{count}} phút",
+        "sessionIdleMinutes": "{{count}} phút",
+        "sessionMaxHours": "{{count}} giờ"
+      },
+      "outOfRange": "Nhập số từ {{min}} đến {{max}}",
+      "unsaved": "{{count}} thay đổi chưa lưu",
+      "fixFirst": "Sửa ô đang đỏ rồi lưu",
+      "saveTask": "Lưu cấu hình bảo mật",
+      "saveTitle": "Lưu cấu hình bảo mật",
+      "reasons": {
+        "Theo quy định mới": "Áp dụng theo quy định an toàn mới",
+        "Tăng bảo vệ": "Vừa có dấu hiệu dò mật khẩu",
+        "Thuận tiện khi làm việc": "Nhân viên kho bị đăng xuất quá thường xuyên",
+        "Lý do khác": ""
+      },
+      "search": "Tìm theo lý do",
+      "version": "Bản",
+      "versionName": "Bản {{version}}",
+      "inUse": "Đang dùng",
+      "reason": "Lý do",
+      "by": "Người đổi",
+      "at": "Thời gian",
+      "ifRestored": "Nếu dùng lại bản này",
+      "allValues": "Toàn bộ giá trị",
+      "restore": "Dùng lại bản này",
+      "restoreTitle": "Dùng lại bản {{version}}",
+      "restoreEffect": "Các giá trị của bản này được lưu thành một bản mới, lịch sử vẫn giữ nguyên",
+      "restoreTask": "Dùng lại bản {{version}}",
+      "restoreReasons": {
+        "Bản mới không phù hợp": "Cấu hình mới gây khó cho người dùng",
+        "Đổi nhầm": "Lần đổi vừa rồi nhập nhầm số",
+        "Lý do khác": ""
+      }
+    },
+    "audit": {
+      "one": "Sự kiện",
+      "count": "{{count}} sự kiện",
+      "recentCount": "{{count}} sự kiện trong 30 ngày qua",
+      "export": "Xuất CSV",
+      "what": "Việc",
+      "actor": "Người làm",
+      "target": "Đối tượng",
+      "when": "Thời gian",
+      "result": "Kết quả",
+      "reason": "Lý do",
+      "ip": "Địa chỉ IP",
+      "requestId": "Mã yêu cầu",
+      "succeeded": "Thành công",
+      "failed": "Không thành công",
+      "other": "Việc khác",
+      "changes": "Thay đổi",
+      "recorded": "Nội dung",
+      "yes": "Có",
+      "no": "Không",
+      "recent": "Gần đây",
+      "seeAll": "Xem cả {{count}} sự kiện",
+      "byAt": "{{name}}, {{time}}",
+      "about": "Chỉ việc liên quan đến {{name}}",
+      "aboutOne": "Chỉ việc của một tài khoản",
+      "clearTarget": "Bỏ lọc theo tài khoản",
+      "summary": {
+        "label": "Số liệu trong ngày",
+        "today": "Hôm nay",
+        "day": "Ngày {{day}}",
+        "previous": "Ngày trước",
+        "next": "Ngày sau",
+        "all": "Sự kiện",
+        "logins": "Lượt đăng nhập",
+        "people": "Người đăng nhập",
+        "failures": "Đăng nhập sai",
+        "same": "Bằng hôm trước",
+        "more": "Hơn {{count}} so với hôm trước",
+        "fewer": "Kém {{count}} so với hôm trước"
+      },
+      "targets": {
+        "USER": "Tài khoản",
+        "SESSION": "Phiên đăng nhập",
+        "ROLE": "Vai trò",
+        "SECURITY_SETTINGS": "Cấu hình bảo mật",
+        "USER_IMPORT": "Nhập từ Excel",
+        "AUDIT": "Nhật ký"
+      },
+      "anyOf": {
+        "USER": "Mọi việc về tài khoản",
+        "SESSION": "Mọi việc về phiên",
+        "ROLE": "Mọi việc về vai trò",
+        "SECURITY_SETTINGS": "Mọi việc về cấu hình"
+      },
+      "actions": {
+        "LOGIN": "Đăng nhập",
+        "LOGOUT": "Đăng xuất",
+        "REFRESH": "Gia hạn phiên",
+        "REFRESH_REUSED": "Chặn phiên bị dùng lại",
+        "SESSION_REVOKED": "Kết thúc phiên",
+        "ACCOUNT_LOCKED": "Khóa đăng nhập",
+        "USER_CREATED": "Tạo tài khoản",
+        "USER_IMPORTED": "Thêm người từ Excel",
+        "USER_UPDATED": "Sửa tài khoản",
+        "USER_ROLES_CHANGED": "Đổi vai trò",
+        "USER_ACTIVATED": "Cho hoạt động lại",
+        "USER_DEACTIVATED": "Ngưng tài khoản",
+        "USER_UNLOCKED": "Mở khóa đăng nhập",
+        "USER_SESSIONS_REVOKED": "Đăng xuất mọi thiết bị",
+        "INVITATION_RESENT": "Gửi lại thư mời",
+        "INVITATION_LINK_ISSUED": "Tạo liên kết mời",
+        "INVITATION_DELIVERY": "Gửi thư mời",
+        "EMAIL_VERIFICATION_REQUESTED": "Xin mã xác thực email",
+        "EMAIL_VERIFIED": "Xác thực email",
+        "PASSWORD_RESET_REQUESTED": "Xin mã đặt lại mật khẩu",
+        "RESET_OTP_VERIFIED": "Nhập đúng mã đặt lại",
+        "PASSWORD_RESET": "Đặt lại mật khẩu",
+        "PASSWORD_CHANGED": "Đổi mật khẩu",
+        "PROFILE_UPDATED": "Sửa hồ sơ",
+        "AVATAR_CHANGED": "Đổi ảnh đại diện",
+        "AVATAR_DELETED": "Gỡ ảnh đại diện",
+        "ADMIN_BOOTSTRAPPED": "Tạo quản trị viên đầu tiên",
+        "ROLE_CLONED": "Tạo vai trò",
+        "ROLE_UPDATED": "Sửa vai trò",
+        "ROLE_PERMISSIONS_CHANGED": "Đổi quyền của vai trò",
+        "ROLE_ACTIVATED": "Dùng lại vai trò",
+        "ROLE_DEACTIVATED": "Ngưng vai trò",
+        "SECURITY_SETTINGS_UPDATED": "Đổi cấu hình bảo mật",
+        "SECURITY_SETTINGS_RESTORED": "Dùng lại cấu hình cũ",
+        "USERS_IMPORTED": "Nhập tài khoản từ Excel",
+        "AUDIT_EXPORTED": "Xuất nhật ký"
+      },
+      "fields": {
+        "fullName": "Họ tên",
+        "employeeCode": "Mã nhân viên",
+        "department": "Bộ phận",
+        "email": "Email",
+        "phoneNumber": "Số điện thoại",
+        "roleIds": "Vai trò",
+        "isActive": "Đang hoạt động",
+        "isActivated": "Đã đặt mật khẩu",
+        "emailConfirmed": "Đã xác thực email",
+        "hasAvatar": "Có ảnh đại diện",
+        "lockoutEnd": "Khóa tới",
+        "status": "Thư mời",
+        "expiresAt": "Hết hạn lúc",
+        "revokedAt": "Kết thúc lúc",
+        "total": "Số tài khoản",
+        "count": "Số dòng",
+        "sessions": "Số phiên đã đăng xuất",
+        "name": "Tên",
+        "description": "Mô tả",
+        "permissions": "Quyền",
+        "restoredVersion": "Lấy lại từ bản",
+        "passwordMinLength": "Độ dài mật khẩu tối thiểu",
+        "passwordHistoryCount": "Số mật khẩu cũ phải khác",
+        "failedLoginLimit": "Số lần nhập sai",
+        "failedLoginWindowMinutes": "Số phút đếm lần sai",
+        "lockoutMinutes": "Số phút khóa",
+        "sessionIdleMinutes": "Số phút không dùng thì đăng xuất",
+        "sessionMaxHours": "Số giờ tối đa của phiên"
+      },
+      "codes": {
+        "INVALID_CREDENTIALS": "Sai email hoặc mật khẩu",
+        "ACCOUNT_LOCKED": "Nhập sai mật khẩu quá nhiều lần",
+        "PASSWORD_CHANGE_FAILURE_LIMIT": "Nhập sai mật khẩu hiện tại quá nhiều lần",
+        "REFRESH_REUSED": "Phiên cũ bị dùng lại, có thể đã lộ",
+        "PROFILE_SESSION_REVOCATION": "Người dùng tự đăng xuất thiết bị này",
+        "ADMIN_SESSION_REVOCATION": "Quản trị viên đăng xuất giúp",
+        "EMAIL_VERIFIED_IN_OTHER_SESSION": "Đã xác thực email ở thiết bị khác",
+        "EMAIL_CHANGED": "Email đã đổi",
+        "PASSWORD_CHANGED": "Mật khẩu đã đổi",
+        "PASSWORD_RESET": "Mật khẩu đã đặt lại",
+        "USER_DEACTIVATED": "Tài khoản đã ngưng"
+      }
+    }
   },
   "map": {
     "label": "Sơ đồ kho",

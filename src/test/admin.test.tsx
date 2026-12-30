@@ -1,0 +1,204 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { createMemoryRouter } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
+import { beforeEach, expect, it, vi } from 'vitest'
+import { AppProviders } from '@/app/app-providers'
+import { routes } from '@/app/routes'
+import { resetCsrfToken } from '@/shared/http'
+
+const WAIT = { timeout: 5000 }
+
+const permissions = [
+  { id: 'p1', code: 'USER_MANAGE', group: 'Quản trị', name: 'Quản lý tài khoản' },
+  { id: 'p2', code: 'AUDIT_VIEW', group: 'Quản trị', name: 'Tra cứu nhật ký' },
+]
+const role = (id: string, code: string, name: string, held: typeof permissions) => ({
+  id,
+  code,
+  name,
+  description: null,
+  isSystem: true,
+  isActive: true,
+  version: 1,
+  permissions: held,
+})
+const roles = [
+  role('r1', 'SYSTEM_ADMIN', 'Quản trị viên', permissions),
+  role('r2', 'STAFF', 'Nhân viên kho', []),
+]
+const user = {
+  id: 'u1',
+  email: 'ha.le@congty.vn',
+  employeeCode: 'NV014',
+  fullName: 'Lê Thu Hà',
+  department: 'Kho',
+  phoneNumber: null,
+  hasAvatar: false,
+  isActive: true,
+  isActivated: true,
+  lockoutEnd: null,
+  deactivationReason: null,
+  version: 7,
+  createdAt: '2026-12-01T00:00:00Z',
+  updatedAt: '2026-12-01T00:00:00Z',
+  roles: [{ id: 'r2', code: 'STAFF', name: 'Nhân viên kho', isActive: true }],
+  emailConfirmed: true,
+  invitationStatus: null,
+}
+const settings = {
+  version: 3,
+  value: {
+    passwordMinLength: 10,
+    passwordHistoryCount: 3,
+    failedLoginLimit: 5,
+    failedLoginWindowMinutes: 15,
+    lockoutMinutes: 15,
+    sessionIdleMinutes: 30,
+    sessionMaxHours: 12,
+  },
+  reason: 'Cấu hình mặc định',
+  changedBy: null,
+  changedAt: '2026-12-01T00:00:00Z',
+}
+
+const page = (items: unknown[]) => ({ items, totalCount: items.length, page: 1, pageSize: 25 })
+const answers: Record<string, unknown> = {
+  '/auth/antiforgery': { requestToken: 'token' },
+  '/profile': {
+    id: 'me',
+    fullName: 'Trần Nam',
+    emailConfirmed: true,
+    roles: [],
+    permissions: ['USER_MANAGE', 'ROLE_MANAGE', 'CONFIG_MANAGE', 'AUDIT_VIEW'],
+  },
+  '/users': page([user]),
+  '/users/u1': user,
+  '/roles': page(roles),
+  '/permissions': permissions,
+  '/security-settings': settings,
+  '/audit-events': page([]),
+}
+
+let sent: { method: string; path: string; body: unknown }[]
+let asked: string[]
+/** What the next write gets back instead of success. */
+let refusal: { status: number; body: object } | undefined
+
+beforeEach(() => {
+  sent = []
+  asked = []
+  refusal = undefined
+  resetCsrfToken()
+  vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+    const address = url.replace('/api/v1', '')
+    const path = address.split('?')[0] ?? ''
+    if (init.method === 'GET') {
+      asked.push(address)
+      return path in answers ? Response.json(answers[path]) : Response.json({}, { status: 404 })
+    }
+    sent.push({ method: init.method ?? '', path, body: JSON.parse(init.body as string) })
+    return refusal
+      ? Response.json(refusal.body, { status: refusal.status })
+      : Response.json(answers[path] ?? {})
+  })
+})
+
+function renderAt(path: string) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] })
+  render(
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>,
+  )
+  return router
+}
+
+it('asks the backend for exactly the chosen state', async () => {
+  renderAt('/admin/users?state=locked')
+
+  expect(await screen.findByText('Lê Thu Hà', {}, WAIT)).toBeVisible()
+  expect(asked).toContain('/users?isActive=true&isLocked=true&page=1&pageSize=25')
+})
+
+it('suspends an account only with a reason', async () => {
+  renderAt('/admin/users')
+  await userEvent.click(await screen.findByText('Lê Thu Hà', {}, WAIT))
+  await userEvent.click(await screen.findByRole('button', { name: 'Thao tác khác' }))
+  await userEvent.click(await screen.findByRole('menuitem', { name: /Ngưng tài khoản/ }))
+
+  const confirm = await screen.findByRole('button', { name: 'Ngưng tài khoản' })
+  await userEvent.click(confirm)
+  expect(await screen.findByText('Chọn một lý do')).toBeInTheDocument()
+  expect(sent).toEqual([])
+
+  await userEvent.click(screen.getByRole('radio', { name: 'Nghỉ việc' }))
+  await userEvent.type(screen.getByRole('textbox', { name: 'Mô tả' }), 'Đã nghỉ từ hôm qua')
+  await userEvent.click(confirm)
+
+  await waitFor(() =>
+    expect(sent).toEqual([
+      {
+        method: 'POST',
+        path: '/users/u1/deactivate',
+        body: { version: 7, reason: 'Nghỉ việc: Đã nghỉ từ hôm qua' },
+      },
+    ]),
+  )
+}, 15_000)
+
+it('shows what the backend refused next to its field', async () => {
+  refusal = {
+    status: 409,
+    body: { code: 'DUPLICATE_VALUE', errors: { employeeCode: ['Mã nhân viên đã tồn tại'] } },
+  }
+  renderAt('/admin/users')
+  await userEvent.click(await screen.findByRole('button', { name: 'Tạo tài khoản' }, WAIT))
+  const form = within(await screen.findByRole('dialog'))
+  await userEvent.type(form.getByLabelText('Họ tên'), 'Mai Trang')
+  await userEvent.type(form.getByLabelText('Mã nhân viên'), 'NV014')
+  await userEvent.type(form.getByLabelText('Bộ phận'), 'Kho')
+  await userEvent.type(form.getByLabelText('Email'), 'trang@congty.vn')
+  await userEvent.click(form.getByRole('checkbox', { name: 'Nhân viên kho' }))
+  await userEvent.click(form.getByRole('button', { name: 'Tạo tài khoản' }))
+
+  expect(await form.findByText('Mã nhân viên đã tồn tại')).toBeInTheDocument()
+  expect(form.getByLabelText('Mã nhân viên')).toHaveValue('NV014')
+}, 15_000)
+
+it('saves permissions per changed role and keeps the administrator locked', async () => {
+  renderAt('/admin/roles?view=permissions')
+  const cell = await screen.findByRole('checkbox', { name: 'Nhân viên kho: Tra cứu nhật ký' }, WAIT)
+  expect(screen.getByRole('checkbox', { name: 'Quản trị viên: Quản lý tài khoản' })).toBeDisabled()
+
+  await userEvent.click(cell)
+  expect(screen.getByText('1 thay đổi ở 1 vai trò')).toBeVisible()
+  await userEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+
+  await waitFor(() =>
+    expect(sent).toEqual([
+      {
+        method: 'PUT',
+        path: '/roles/r2/permissions',
+        body: { version: 1, permissionIds: ['p2'] },
+      },
+    ]),
+  )
+})
+
+it('refuses settings out of range and shows before and after when saving', async () => {
+  renderAt('/admin/security')
+  const lockout = await screen.findByLabelText('Khóa trong', {}, WAIT)
+  await userEvent.clear(lockout)
+  await userEvent.type(lockout, '90')
+  expect(screen.getByRole('alert')).toHaveTextContent('Nhập số từ 15 đến 60')
+  expect(screen.getByRole('button', { name: 'Lưu' })).toBeDisabled()
+
+  await userEvent.clear(lockout)
+  await userEvent.type(lockout, '30')
+  await userEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+
+  const dialog = within(await screen.findByRole('dialog'))
+  expect(dialog.getByText('15 phút')).toBeInTheDocument()
+  expect(dialog.getByText('30 phút')).toBeInTheDocument()
+})
