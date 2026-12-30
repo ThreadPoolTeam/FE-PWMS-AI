@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router'
-import { profileQuery } from '@/features/account/account-api'
+import { profileQuery } from '@/shared/profile'
 import { ApiError } from '@/shared/http'
 
 /**

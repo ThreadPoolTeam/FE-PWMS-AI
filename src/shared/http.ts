@@ -31,6 +31,8 @@ export type HttpOptions = {
   /** Extra headers, such as `If-Match` or `Idempotency-Key`. */
   headers?: Record<string, string>
   signal?: AbortSignal
+  /** Resolve with the raw file instead of JSON. Use `httpFile`. */
+  file?: boolean
 }
 
 let csrfToken: Promise<string> | null = null
@@ -65,9 +67,9 @@ async function readProblem(response: Response): Promise<ProblemDetails> {
 }
 
 async function send<T>(path: string, options: HttpOptions = {}): Promise<T> {
-  const { method = 'GET', body, headers: extraHeaders, signal } = options
+  const { method = 'GET', body, headers: extraHeaders, signal, file } = options
   const headers = new Headers(extraHeaders)
-  headers.set('Accept', 'application/json')
+  headers.set('Accept', file ? '*/*' : 'application/json')
 
   let requestBody: BodyInit | undefined
   if (body instanceof FormData) {
@@ -95,7 +97,7 @@ async function send<T>(path: string, options: HttpOptions = {}): Promise<T> {
     )
   }
   if (response.status === 204) return undefined as T
-  return (await response.json()) as T
+  return (await (file ? response.blob() : response.json())) as T
 }
 
 /** How long another tab needs to store the cookies it has just renewed. */
@@ -148,4 +150,19 @@ export async function http<T>(path: string, options: HttpOptions = {}): Promise<
     if (expired && !renewed) throw error
     return send<T>(path, options)
   }
+}
+
+/** Downloads a file, with the same session and error handling as `http`. */
+export function httpFile(path: string): Promise<Blob> {
+  return http<Blob>(path, { file: true })
+}
+
+/** `?a=1&b=2`, leaving out what is empty. */
+export function toQuery(values: Record<string, string | number | boolean | undefined>): string {
+  const query = new URLSearchParams()
+  for (const [name, value] of Object.entries(values)) {
+    if (value !== undefined && value !== '') query.set(name, String(value))
+  }
+  const text = query.toString()
+  return text && `?${text}`
 }

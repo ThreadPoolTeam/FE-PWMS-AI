@@ -1,0 +1,63 @@
+.scene {
+  display: grid;
+  justify-items: center;
+  padding: 28px 20px 44px;
+  text-align: center;
+}
+
+.picture {
+  width: min(100%, 290px);
+  height: 160px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  font-size: 133.3px;
+  font-weight: 700;
+  user-select: none;
+  fill: var(--pw-ink);
+}
+
+.outline {
+  fill: none;
+  stroke: var(--pw-ink);
+  stroke-width: 1.5;
+}
+
+.faded {
+  fill: var(--pw-number-muted);
+}
+
+.paper {
+  fill: var(--pw-card);
+}
+
+.line,
+.handle {
+  fill: none;
+  stroke: var(--pw-red);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.handle {
+  stroke-width: 6;
+}
+
+.scene h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.scene p {
+  max-width: 44ch;
+  margin: 6px 0 0;
+  color: var(--pw-ink-secondary);
+  text-wrap: balance;
+}
+
+.scene button {
+  margin-top: 18px;
+}

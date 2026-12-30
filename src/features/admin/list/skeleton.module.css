@@ -1,0 +1,64 @@
+.rows {
+  display: block;
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 65px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--pw-border);
+}
+
+.row:last-child {
+  border: 0;
+}
+
+.row > span {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+}
+
+/* One light passes over the whole page, because every bar shares the same fixed background. */
+.row i {
+  height: 10px;
+  background: linear-gradient(
+      100deg,
+      var(--pw-soft-strong) 30%,
+      var(--pw-number-muted) 48%,
+      var(--pw-soft-strong) 66%
+    )
+    0 0 / 200vw 100% fixed;
+  border-radius: 5px;
+  animation: shine 1.9s linear infinite;
+}
+
+.row .square {
+  width: 36px;
+  height: 36px;
+  border-radius: 13px;
+}
+
+.row .tag {
+  width: 92px;
+  height: 26px;
+  border-radius: 9px;
+}
+
+@keyframes shine {
+  from {
+    background-position: 100vw 0;
+  }
+
+  to {
+    background-position: -100vw 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row i {
+    animation: none;
+  }
+}

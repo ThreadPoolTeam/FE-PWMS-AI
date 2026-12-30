@@ -1,0 +1,74 @@
+.card {
+  overflow: hidden;
+  background: var(--pw-card);
+  border: 1px solid var(--pw-border);
+  border-radius: 20px;
+}
+
+.table {
+  overflow-x: auto;
+  transition: opacity 0.2s;
+}
+
+.card[data-stale='true'] .table {
+  opacity: 0.55;
+}
+
+.table table {
+  min-width: 100%;
+}
+
+.table th:global(.ant-table-cell) {
+  height: 44px;
+  padding-block: 0;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.table td:global(.ant-table-cell) {
+  height: 65px;
+  padding-block: 8px;
+}
+
+.table :global(.ant-table-cell:first-child) {
+  padding-left: 20px;
+}
+
+.table :global(.ant-table-cell:last-child) {
+  padding-right: 20px;
+}
+
+.table tbody tr {
+  cursor: pointer;
+}
+
+.table tbody tr:focus-visible {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: -2px;
+}
+
+.table tbody tr:active td {
+  background: var(--pw-soft);
+}
+
+/* Columns that give way when the page gets narrow. The drawer still shows them. */
+@media (width <= 1100px) {
+  .table :global(.wide) {
+    display: none;
+  }
+}
+
+@media (width <= 760px) {
+  .table :global(.medium) {
+    display: none;
+  }
+
+  .table :global(.ant-table-cell:first-child) {
+    padding-left: 14px;
+  }
+
+  .table :global(.ant-table-cell:last-child) {
+    padding-right: 14px;
+  }
+}

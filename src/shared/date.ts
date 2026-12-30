@@ -29,3 +29,17 @@ export function daysBetween(from: string, to: string): number {
   const day = (value: string) => dayjs(value).tz(WAREHOUSE_TIMEZONE).format('YYYY-MM-DD')
   return dayjs.utc(day(to)).diff(dayjs.utc(day(from)), 'day')
 }
+
+/** The calendar day in the warehouse, as `YYYY-MM-DD`. */
+export function warehouseDay(offsetDays = 0): string {
+  return dayjs().tz(WAREHOUSE_TIMEZONE).add(offsetDays, 'day').format('YYYY-MM-DD')
+}
+
+/** First and last instant of a `YYYY-MM-DD` day in the warehouse, for API filters. */
+export function startOfDay(day: string): string {
+  return dayjs.tz(day, WAREHOUSE_TIMEZONE).startOf('day').toISOString()
+}
+
+export function endOfDay(day: string): string {
+  return dayjs.tz(day, WAREHOUSE_TIMEZONE).endOf('day').toISOString()
+}

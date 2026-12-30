@@ -2,7 +2,7 @@ import { EllipsisOutlined, LogoutOutlined } from '@ant-design/icons'
 import { useQuery } from '@tanstack/react-query'
 import { Dropdown } from 'antd'
 import { useTranslation } from 'react-i18next'
-import { profileQuery } from './account-api'
+import { profileQuery } from '@/shared/profile'
 import styles from './account-menu.module.css'
 import { useLogOut } from './use-log-out'
 

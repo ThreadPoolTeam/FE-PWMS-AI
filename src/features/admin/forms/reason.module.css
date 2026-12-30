@@ -1,0 +1,233 @@
+.form {
+  display: grid;
+  gap: 18px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.reasons {
+  display: grid;
+  gap: 2px;
+  margin: 0 -10px;
+}
+
+.reasons label {
+  position: relative;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
+  color: var(--pw-ink-secondary);
+  cursor: pointer;
+  border-radius: 12px;
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    transform 0.2s var(--pw-ease);
+}
+
+.reasons label:hover,
+.reasons label:has(:checked) {
+  background: var(--pw-soft);
+}
+
+.reasons label:has(:checked) {
+  font-weight: 600;
+  color: var(--pw-ink);
+}
+
+.reasons label:active {
+  transform: scale(0.985);
+}
+
+.reasons label:has(:focus-visible) {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: -2px;
+}
+
+.reasons input {
+  position: absolute;
+  opacity: 0;
+}
+
+.reasons i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  background: var(--pw-card);
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1.5px var(--pw-border-control-hover);
+  transition:
+    background-color 0.22s,
+    box-shadow 0.22s,
+    transform 0.35s var(--pw-spring);
+}
+
+.reasons label:active i {
+  transform: scale(0.8);
+}
+
+.reasons :checked + i {
+  background: var(--pw-ink);
+  box-shadow: none;
+}
+
+.reasons path {
+  fill: none;
+  stroke: var(--pw-card);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.reasons :checked + i path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.28s var(--pw-ease) 0.08s;
+}
+
+.box {
+  padding: 12px 14px 10px;
+  background: var(--pw-field);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 0 rgb(23 23 26 / 4.5%),
+    inset 0 0 0 1px var(--pw-border-control);
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.box:hover {
+  box-shadow:
+    inset 0 2px 0 rgb(23 23 26 / 4.5%),
+    inset 0 0 0 1px var(--pw-border-control-hover);
+}
+
+.box[data-error='true'] {
+  background: var(--pw-field-error);
+  box-shadow: inset 0 0 0 1.5px var(--pw-red);
+}
+
+.box:focus-within {
+  background: var(--pw-card);
+  box-shadow:
+    inset 0 0 0 1.5px var(--pw-ink),
+    0 0 0 4px rgb(23 23 26 / 7%);
+}
+
+.box textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  max-height: 160px;
+  padding: 0;
+  font: inherit;
+  line-height: 1.55;
+  color: inherit;
+  resize: none;
+  outline: 0;
+  background: none;
+  border: 0;
+  caret-color: var(--pw-red);
+  field-sizing: content;
+}
+
+.box textarea::placeholder {
+  color: var(--pw-placeholder);
+}
+
+.suggestion {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 10px 4px 8px;
+  margin-top: 8px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--pw-ink-secondary);
+  text-align: left;
+  cursor: pointer;
+  background: var(--pw-card);
+  border: 0;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px var(--pw-border-control),
+    0 1px 0 1px var(--pw-border-control);
+  transition:
+    color 0.15s,
+    transform 0.2s var(--pw-ease);
+}
+
+.suggestion:hover {
+  color: var(--pw-ink);
+  transform: translateY(-1px);
+}
+
+.suggestion:active {
+  transform: translateY(1px);
+}
+
+.suggestion:focus-visible {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: 2px;
+}
+
+.box footer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-top: 9px;
+  margin-top: 10px;
+  border-top: 1px solid var(--pw-border);
+}
+
+.squares {
+  display: flex;
+  gap: 3px;
+}
+
+.squares i {
+  width: 7px;
+  height: 7px;
+  background: var(--pw-soft-strong);
+  border-radius: 2.5px;
+  transition:
+    background-color 0.3s,
+    transform 0.35s var(--pw-spring);
+}
+
+.squares i[data-on='true'] {
+  background: var(--pw-ink);
+}
+
+.squares i[data-on='true'][data-enough='true'] {
+  background: var(--pw-success);
+}
+
+.box small {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--pw-ink-muted);
+}
+
+.box small[data-enough='true'] {
+  color: var(--pw-success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reasons *,
+  .squares i,
+  .suggestion {
+    transition: none !important;
+  }
+}

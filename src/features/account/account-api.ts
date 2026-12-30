@@ -1,22 +1,4 @@
-import { queryOptions } from '@tanstack/react-query'
 import { http, resetCsrfToken } from '@/shared/http'
-
-export type Profile = {
-  fullName: string
-  /** False after an administrator changed the email. Most of the API stays closed until then. */
-  emailConfirmed: boolean
-  roles: { id: string; name: string; isActive: boolean }[]
-}
-
-function getProfile(signal: AbortSignal): Promise<Profile> {
-  return http<Profile>('/profile', { signal })
-}
-
-export const profileQuery = queryOptions({
-  queryKey: ['profile'],
-  queryFn: ({ signal }) => getProfile(signal),
-  staleTime: Infinity,
-})
 
 export type Credentials = { email: string; password: string }
 

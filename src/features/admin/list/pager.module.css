@@ -1,0 +1,99 @@
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  padding: 14px 20px;
+  color: var(--pw-ink-secondary);
+}
+
+.size,
+.steps,
+.page {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.size .select {
+  width: 80px;
+  height: 36px;
+}
+
+.range {
+  margin-right: auto;
+}
+
+.steps .step {
+  width: 36px;
+  height: 36px;
+}
+
+.page {
+  margin-left: 8px;
+  color: var(--pw-ink);
+}
+
+.page .number {
+  width: 52px;
+  height: 36px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.of {
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+@media (width <= 640px) {
+  .pager {
+    justify-content: center;
+    padding: 14px 12px;
+  }
+
+  .size {
+    display: none;
+  }
+
+  .range {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+
+  .steps .step {
+    width: 44px;
+    height: 44px;
+  }
+
+  .page {
+    margin-left: 0;
+  }
+
+  .page .number {
+    height: 44px;
+  }
+
+  .of {
+    margin-right: 0;
+  }
+}
+
+@media (width <= 480px) {
+  .steps .end {
+    display: none;
+  }
+}
+
+@media (width <= 360px) {
+  .steps,
+  .page {
+    gap: 4px;
+  }
+
+  .steps .step,
+  .page .number {
+    width: 36px;
+  }
+}
