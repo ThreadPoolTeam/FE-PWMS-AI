@@ -1,0 +1,77 @@
+.brand {
+  display: flex;
+  flex: none;
+  gap: 11px;
+  align-items: center;
+  height: 48px;
+  padding: 0 4px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  color: var(--pw-ink);
+  white-space: nowrap;
+  border-radius: 12px;
+}
+
+.brand:hover {
+  color: var(--pw-ink);
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--pw-ink);
+  outline-offset: -2px;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--pw-card);
+  background: var(--pw-red);
+  border-radius: 10px;
+  box-shadow: 0 2px 0 var(--pw-red-edge);
+  transition: transform 0.35s var(--pw-spring);
+}
+
+.brand:hover .mark {
+  transform: translateY(-1px) rotate(-4deg);
+}
+
+.mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.words {
+  transition: opacity 0.2s;
+}
+
+.words b,
+.words small {
+  display: block;
+}
+
+.words b {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.words small {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--pw-ink-muted);
+}
+
+[data-collapsed='true'] .words {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark,
+  .words {
+    transition: none;
+  }
+}

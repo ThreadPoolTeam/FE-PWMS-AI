@@ -14,6 +14,10 @@ export function formatDateTime(isoDateTime: string): string {
   return dayjs(isoDateTime).tz(WAREHOUSE_TIMEZONE).format('DD/MM/YYYY HH:mm')
 }
 
+export function formatDate(isoDateTime: string): string {
+  return dayjs(isoDateTime).tz(WAREHOUSE_TIMEZONE).format('DD/MM/YYYY')
+}
+
 export function formatTime(isoDateTime: string): string {
   return dayjs(isoDateTime).tz(WAREHOUSE_TIMEZONE).format('HH:mm')
 }

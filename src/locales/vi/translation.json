@@ -12,7 +12,14 @@
     "users": "Tài khoản",
     "roles": "Vai trò",
     "security": "Cấu hình bảo mật",
-    "audit": "Nhật ký"
+    "audit": "Nhật ký",
+    "home": "Về trang đầu",
+    "product": "Quản lý kho cảng",
+    "accounts": {
+      "title": "Hoạt động",
+      "count": "{{active}} trên {{total}}",
+      "locked": "{{count}} tài khoản đang bị khóa"
+    }
   },
   "status": {
     "backHome": "Về trang chủ",
@@ -143,11 +150,8 @@
     "missing": "Chưa cập nhật",
     "system": "Hệ thống",
     "loading": "Đang tải",
-    "unchanged": "Chưa có thay đổi",
     "filled": "{{filled}} trên {{total}} ô",
     "filter": {
-      "from": "Từ ngày",
-      "to": "Đến ngày",
       "today": "Hôm nay",
       "days": "{{count}} ngày qua",
       "open": "Bộ lọc",
@@ -160,7 +164,10 @@
       "remove": "Bỏ {{name}}",
       "reset": "Xóa hết",
       "clear": "Xóa lọc",
-      "apply": "Áp dụng"
+      "apply": "Áp dụng",
+      "dates": "Chọn ngày",
+      "range": "{{from}} đến {{to}}",
+      "done": "Xong"
     },
     "pager": {
       "label": "Phân trang",
@@ -387,20 +394,22 @@
         "finished": "Đã gửi xong",
         "notSent": "Chưa gửi được thư"
       },
-      "workplace": "{{employeeCode}}, {{department}}",
       "departmentHint": "Gõ tên bộ phận",
-      "show": "Xem {{count}} tài khoản"
+      "show": "Xem {{count}} tài khoản",
+      "anyState": "Tất cả",
+      "sort": {
+        "employeeCode": "Theo mã nhân viên",
+        "fullName": "Tên A đến Z",
+        "-fullName": "Tên Z đến A",
+        "department": "Theo bộ phận",
+        "-createdAt": "Mới tạo trước",
+        "createdAt": "Tạo lâu nhất trước"
+      }
     },
     "roles": {
       "one": "Vai trò",
-      "count": "{{count}} vai trò",
       "create": "Tạo vai trò",
       "copy": "Nhân bản",
-      "view": "Cách xem",
-      "views": {
-        "list": "Danh sách",
-        "permissions": "Bảng quyền"
-      },
       "search": "Tìm vai trò",
       "kind": "Loại",
       "system": "Có sẵn",
@@ -416,9 +425,7 @@
       "permission": "Quyền",
       "permissions": "Quyền",
       "permissionCount": "{{count}} quyền",
-      "noPermission": "Chưa có quyền",
       "noPermissionHint": "Vai trò này chưa được giao quyền nào",
-      "changePermissions": "Đổi trong bảng quyền",
       "createTitle": "Tạo vai trò",
       "createHint": "Vai trò mới nhận sẵn quyền của vai trò được chọn, sau đó đổi trong bảng quyền",
       "editTitle": "Sửa vai trò",
@@ -464,7 +471,27 @@
         }
       },
       "fixed": "Không đổi được",
-      "show": "Xem {{count}} vai trò"
+      "show": "Xem {{count}} vai trò",
+      "overview": "{{count}} vai trò, {{permissions}} quyền trong hệ thống",
+      "list": "Danh sách vai trò",
+      "table": "Bảng quyền",
+      "tableHint": "Bấm ô để đổi, lưu một lần cho mọi vai trò",
+      "heldOf": "{{count}} trên {{total}}",
+      "nobody": "Chưa ai giữ",
+      "people": "{{count}} người",
+      "noDescription": "Chưa có mô tả",
+      "about": {
+        "USER_MANAGE": "Tạo, sửa, khóa tài khoản và gửi thư mời",
+        "ROLE_MANAGE": "Tạo vai trò và đổi quyền trong bảng này",
+        "CONFIG_MANAGE": "Đổi quy định mật khẩu, khóa và phiên",
+        "AUDIT_VIEW": "Xem và xuất nhật ký thao tác"
+      },
+      "sort": {
+        "code": "Theo mã vai trò",
+        "name": "Tên A đến Z",
+        "-name": "Tên Z đến A",
+        "-memberCount": "Nhiều người giữ trước"
+      }
     },
     "security": {
       "changedBy": "Bản {{version}}, {{name}} đổi lúc {{time}}",
@@ -476,15 +503,18 @@
       "groups": {
         "password": {
           "title": "Mật khẩu",
-          "description": "Áp dụng từ lần đổi mật khẩu tiếp theo"
+          "description": "Yêu cầu khi người dùng đặt mật khẩu",
+          "since": "Áp dụng từ lần đổi mật khẩu tiếp theo"
         },
         "lockout": {
           "title": "Khóa đăng nhập",
-          "description": "Chặn người dò mật khẩu, áp dụng từ lần đăng nhập tiếp theo"
+          "description": "Chặn người dò mật khẩu",
+          "since": "Áp dụng từ lần đăng nhập tiếp theo"
         },
         "session": {
           "title": "Phiên đăng nhập",
-          "description": "Tự đăng xuất khi không dùng hoặc khi quá lâu"
+          "description": "Tự đăng xuất khi để máy trống hoặc dùng quá lâu",
+          "since": "Số giờ tối đa chỉ áp dụng cho phiên mới"
         }
       },
       "fields": {
@@ -562,7 +592,18 @@
         "Đổi nhầm": "Lần đổi vừa rồi nhập nhầm số",
         "Lý do khác": ""
       },
-      "versionBy": "Bản {{version}}, {{name}} đổi"
+      "versionBy": "Bản {{version}}, {{name}} đổi",
+      "drag": "Kéo để đổi {{name}}",
+      "saveNow": "Lưu cấu hình",
+      "versions": "Các bản đã lưu",
+      "nothingChosen": "Chọn một bản để xem chi tiết",
+      "preview": {
+        "title": "Người dùng sẽ gặp",
+        "changed": "Vừa đổi, chưa lưu",
+        "password": "Mật khẩu có ít nhất {{passwordMinLength}} ký tự và khác {{passwordHistoryCount}} mật khẩu gần nhất",
+        "lockout": "Nhập sai {{failedLoginLimit}} lần trong {{failedLoginWindowMinutes}} phút thì bị khóa {{lockoutMinutes}} phút",
+        "session": "Để máy trống {{sessionIdleMinutes}} phút thì tự đăng xuất, dùng liên tục thì sau {{sessionMaxHours}} giờ phải đăng nhập lại"
+      }
     },
     "audit": {
       "one": "Sự kiện",
@@ -593,8 +634,6 @@
         "label": "Số liệu trong ngày",
         "today": "Hôm nay",
         "day": "Ngày {{day}}",
-        "previous": "Ngày trước",
-        "next": "Ngày sau",
         "all": "Sự kiện",
         "logins": "Lượt đăng nhập",
         "people": "Người đăng nhập",
@@ -699,10 +738,60 @@
         "USER_DEACTIVATED": "Tài khoản đã ngưng"
       },
       "show": "Xem {{count}} sự kiện",
-      "byWhy": "{{name}}. {{reason}}"
+      "byWhy": "{{name}}. {{reason}}",
+      "times": "{{count}} lần",
+      "anything": "Tất cả",
+      "nothingChosen": "Chọn một sự kiện để xem chi tiết",
+      "short": {
+        "USER": "Tài khoản",
+        "SESSION": "Phiên",
+        "ROLE": "Vai trò",
+        "SECURITY_SETTINGS": "Cấu hình"
+      },
+      "activity": {
+        "title": "Hoạt động theo ngày",
+        "period": "Khoảng thời gian",
+        "days": "{{count}} ngày",
+        "day": "{{day}}, {{total}} sự kiện, {{failed}} không thành công",
+        "updated": "Cập nhật lúc {{time}}"
+      }
     },
     "timeline": {
       "today": "Hôm nay, {{day}}"
+    },
+    "tabWithCount": "{{name}}, {{count}}",
+    "sort": {
+      "open": "Sắp xếp, {{name}}",
+      "by": "Sắp theo {{name}}",
+      "-occurredAt": "Mới nhất trước",
+      "occurredAt": "Cũ nhất trước"
+    },
+    "calendar": {
+      "month": "Tháng {{month}}, {{year}}",
+      "monthShort": "Thg {{month}}",
+      "chooseYear": "Chọn năm",
+      "chooseStart": "Chọn ngày đầu",
+      "chooseEnd": "Từ {{from}}, chọn ngày cuối",
+      "length": "{{count}} ngày",
+      "week": {
+        "0": "CN",
+        "1": "T2",
+        "2": "T3",
+        "3": "T4",
+        "4": "T5",
+        "5": "T6",
+        "6": "T7"
+      },
+      "back": {
+        "days": "Tháng trước",
+        "months": "Năm trước",
+        "years": "12 năm trước"
+      },
+      "next": {
+        "days": "Tháng sau",
+        "months": "Năm sau",
+        "years": "12 năm sau"
+      }
     }
   },
   "map": {
@@ -941,5 +1030,12 @@
       "invitation": "Liên kết trong thư không dùng được nữa. Nhờ quản trị viên gửi lại thư mới",
       "again": "Nhận mã mới"
     }
+  },
+  "quickSearch": {
+    "open": "Tìm nhanh",
+    "title": "Tìm nhanh",
+    "hint": "Tìm trang, tên người hoặc mã nhân viên",
+    "pages": "Trang",
+    "people": "Tài khoản"
   }
 }

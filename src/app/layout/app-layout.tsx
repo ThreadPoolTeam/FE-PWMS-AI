@@ -3,12 +3,16 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation } from 'react-router'
 import { AccountMenu } from '@/features/account/account-menu'
-import { profileQuery } from '@/shared/profile'
+import { usersSummaryQuery } from '@/features/admin/users/users-api'
+import { HeaderSlot } from '@/shared/header-slot'
+import { can, profileQuery } from '@/shared/profile'
 import { PageScrollbar } from '@/shared/page-scrollbar/page-scrollbar'
 import { SoundButton } from '@/shared/sound/sound-button'
 import { sectionsFor } from '@/app/sections'
+import { AccountsCard } from './accounts-card'
 import styles from './app-layout.module.css'
 import { BackToTop } from './back-to-top'
+import { QuickSearch } from './quick-search'
 import { Sidebar } from './sidebar'
 
 /** Below this width the sidebar starts collapsed. */
@@ -27,13 +31,35 @@ export function AppLayout() {
     if (content.current) content.current.scrollTop = 0
   }, [pathname, page])
 
+  const [searching, setSearching] = useState(false)
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== 'k' || !(event.ctrlKey || event.metaKey)) return
+      event.preventDefault()
+      setSearching(true)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
+
   const { data: profile } = useQuery(profileQuery)
+  const { data: accounts } = useQuery({
+    ...usersSummaryQuery(),
+    enabled: can(profile, 'USER_MANAGE'),
+  })
+  const locked = accounts?.locked ?? 0
   const items = sectionsFor(profile).map(({ path, icon, label, group }) => ({
     path,
     icon,
     label: t(label),
     group: t(group),
+    alert:
+      path === '/admin/users' && locked > 0
+        ? { count: locked, label: t('menu.accounts.locked', { count: locked }) }
+        : undefined,
   }))
+  const current = items.find(({ path }) => path === pathname)
+  const [slot, setSlot] = useState<HTMLElement | null>(null)
   const collapseOnPhone = () => {
     if (window.innerWidth <= PHONE_WIDTH) setCollapsed(true)
   }
@@ -45,23 +71,42 @@ export function AppLayout() {
         collapsed={collapsed}
         onToggle={() => setCollapsed(!collapsed)}
         onNavigate={collapseOnPhone}
+        onSearch={() => {
+          collapseOnPhone()
+          setSearching(true)
+        }}
+        extra={accounts && accounts.total > 0 && <AccountsCard summary={accounts} />}
         footer={<AccountMenu collapsed={collapsed} />}
       />
       <div className={styles.page} onPointerDown={collapseOnPhone}>
         <header className={styles.header}>
-          <span className={styles.name}>{t('app.name')}</span>
+          <span className={styles.crumbs}>
+            {current ? (
+              <>
+                <span className={styles.parent}>{current.group}</span>
+                <i aria-hidden>/</i>
+                <b>{current.label}</b>
+              </>
+            ) : (
+              <b>{t('app.name')}</b>
+            )}
+          </span>
+          <div ref={setSlot} className={styles.slot} />
           <SoundButton />
         </header>
         <div className={styles.body}>
           <main ref={content} className={styles.content} tabIndex={-1}>
             <div>
-              <Outlet />
+              <HeaderSlot value={slot}>
+                <Outlet />
+              </HeaderSlot>
             </div>
           </main>
           <PageScrollbar area={content} />
           <BackToTop area={content} />
         </div>
       </div>
+      <QuickSearch open={searching} onClose={() => setSearching(false)} pages={items} />
     </div>
   )
 }
