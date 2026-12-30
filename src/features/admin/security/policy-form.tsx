@@ -11,6 +11,7 @@ import { ChangeList } from '@/features/admin/details/change-list'
 import { ReasonDialog } from '@/features/admin/forms/reason-dialog'
 import { SaveBar } from '@/features/admin/forms/save-bar'
 import { useChange } from '@/features/admin/forms/use-change'
+import { CardTitle } from '@/features/admin/list/card'
 import { policyChanges } from './policy-changes'
 import styles from './policy-form.module.css'
 import { PolicyPreview } from './policy-preview'
@@ -49,12 +50,20 @@ export function PolicyForm({ current }: { current: Revision }) {
   return (
     <div className={styles.page}>
       <div className={styles.groups}>
-        {GROUPS.map(({ name: group, icon }) => (
-          <fieldset key={group} className={styles.group} aria-labelledby={`policy-${group}`}>
+        {GROUPS.map(({ name: group, icon }, index) => (
+          <fieldset
+            key={group}
+            className={styles.group}
+            data-motion="rise"
+            style={{ '--order': index * 2 + 2 }}
+            aria-labelledby={`policy-${group}`}
+          >
             <div className={styles.about}>
               <span aria-hidden>{icon}</span>
               <div>
-                <h2 id={`policy-${group}`}>{t(`admin.security.groups.${group}.title`)}</h2>
+                <CardTitle id={`policy-${group}`}>
+                  {t(`admin.security.groups.${group}.title`)}
+                </CardTitle>
                 <p>{t(`admin.security.groups.${group}.description`)}</p>
               </div>
             </div>

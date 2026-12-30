@@ -1,4 +1,6 @@
 .header {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   gap: 14px 18px;
@@ -21,9 +23,37 @@
   color: var(--pw-card);
   background: var(--pw-red);
   border-radius: 18px;
+  --order: 5;
   box-shadow:
     0 4px 0 var(--pw-red-edge),
     0 0 0 6px var(--pw-page);
+}
+
+/* The same dots in red, seen only around the pointer. */
+.header::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: radial-gradient(circle, var(--pw-red) 1.3px, transparent 1.7px) 8px 8px / 16px 16px;
+  border-radius: inherit;
+  opacity: 0;
+  mask: radial-gradient(130px circle at var(--x, 0) var(--y, 0), #000, transparent);
+  transition: opacity 0.35s;
+}
+
+@media (hover: hover) {
+  .header:hover::before {
+    opacity: 1;
+  }
+
+  .header:hover .tile :global(.anticon) {
+    transform: rotate(-8deg) scale(1.12);
+  }
+}
+
+.tile :global(.anticon) {
+  transition: transform 0.35s var(--pw-spring);
 }
 
 /* The dots stop around the words, so they never run through the letters. */
@@ -42,6 +72,7 @@
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.03em;
+  text-transform: capitalize;
 }
 
 .text p {

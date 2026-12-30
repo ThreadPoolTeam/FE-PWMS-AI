@@ -3,7 +3,8 @@ import { Segmented, Tooltip } from 'antd'
 import dayjs from 'dayjs'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Card } from '@/features/admin/list/card'
+import { Card, CardTitle } from '@/features/admin/list/card'
+import { Rolling } from '@/shared/rolling/rolling'
 import { formatTime, warehouseDay } from '@/shared/date'
 import styles from './activity.module.css'
 import { daysQuery, summaryQuery, type AuditDay, type AuditSummary } from './audit-api'
@@ -29,7 +30,7 @@ export function Activity({ day, onChoose }: ActivityProps) {
       <div className={styles.activity}>
         <div className={styles.chart}>
           <header>
-            <h2>{t('admin.audit.activity.title')}</h2>
+            <CardTitle>{t('admin.audit.activity.title')}</CardTitle>
             <Segmented
               size="small"
               aria-label={t('admin.audit.activity.period')}
@@ -94,7 +95,10 @@ function Columns({ days, chosen, onChoose }: ColumnsProps) {
                   aria-pressed={day === chosen}
                   onClick={() => onChoose(day === chosen ? '' : day)}
                 >
-                  <span style={{ height: `${(total / most) * 100}%` }}>
+                  <span
+                    data-motion="grow"
+                    style={{ height: `${(total / most) * 100}%`, '--order': index + 4 }}
+                  >
                     <i data-failed style={{ flexGrow: failed }} />
                     <i style={{ flexGrow: total - failed }} />
                   </span>
@@ -143,11 +147,11 @@ function Figures({ day, onChoose }: ActivityProps) {
 
   return (
     <section className={styles.figures} aria-label={t('admin.audit.summary.label')}>
-      <h2>
+      <CardTitle>
         {day === warehouseDay()
           ? t('admin.audit.summary.today')
           : t('admin.audit.summary.day', { day: dayjs(day).format('DD/MM/YYYY') })}
-      </h2>
+      </CardTitle>
       <div>
         {figures.map(({ key, read, filter }) => {
           const value = data && read(data)
@@ -155,7 +159,7 @@ function Figures({ day, onChoose }: ActivityProps) {
             <>
               <span>{t(`admin.audit.summary.${key}`)}</span>
               <b data-alert={key === 'failures' && Boolean(value)}>
-                {value?.toLocaleString('vi-VN') ?? '\u00A0'}
+                <Rolling text={value?.toLocaleString('vi-VN') ?? '\u00A0'} />
               </b>
               <small>
                 {value !== undefined && before ? compare(value, read(before)) : '\u00A0'}

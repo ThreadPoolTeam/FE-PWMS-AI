@@ -1,74 +1,77 @@
-import {
-  AppstoreOutlined,
-  CheckSquareOutlined,
-  PlusOutlined,
-  TeamOutlined,
-} from '@ant-design/icons'
+import { AppstoreOutlined, KeyOutlined, PlusOutlined, TeamOutlined } from '@ant-design/icons'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from 'antd'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FilterChips } from '@/features/admin/filter/filter-chips'
-import type { FilterGroup, FilterValues } from '@/features/admin/filter/filter-group'
+import { toFlag, type FilterGroup, type FilterValues } from '@/features/admin/filter/filter-group'
 import { FilterMenu } from '@/features/admin/filter/filter-menu'
 import { SearchBar, SearchField } from '@/features/admin/filter/search-bar'
 import { SortMenu } from '@/features/admin/filter/sort-menu'
+import { SaveBar } from '@/features/admin/forms/save-bar'
 import { Card } from '@/features/admin/list/card'
 import { PageHeader } from '@/features/admin/list/page-header'
+import { QuickTabs } from '@/features/admin/list/quick-tabs'
 import { RecordList } from '@/features/admin/list/record-list'
+import { Scene } from '@/features/admin/list/scene'
+import { Skeleton } from '@/features/admin/list/skeleton'
 import { Toolbar } from '@/features/admin/list/toolbar'
 import { useListParams } from '@/features/admin/list/use-list-params'
-import { PermissionTable } from './permission-table'
-import { RoleCard } from './role-card'
+import { PermissionMatrix } from './permission-matrix'
 import { RoleDialog } from './role-dialog'
 import { RoleDrawer } from './role-drawer'
-import styles from './roles-page.module.css'
 import { allRolesQuery, permissionsQuery, rolesQuery } from './roles-api'
+import { usePermissionDraft } from './use-permission-draft'
 
 const SORT = ['code', 'name', '-name', '-memberCount'] as const
-/** The largest page the backend gives. The table below needs every role at once. */
+/** The largest page the backend gives. The table needs every role at once. */
 const EVERY = { page: 1, pageSize: 200 }
 
-/** `yes`, `no` or nothing chosen. */
-const toFlag = (value: string | undefined) => (value ? value === 'yes' : undefined)
-
-const toFilter = (search: string, { active, system }: FilterValues) => ({
+const toFilter = (search: string, state: string, { kind, permission }: FilterValues) => ({
   search,
-  isActive: toFlag(active),
-  isSystem: toFlag(system),
+  isActive: toFlag(state ? [state] : [], 'active'),
+  isSystem: toFlag(kind, 'system'),
+  permissionId: permission,
 })
 
-/** Who holds each role above, what each role may do below. */
 export function RolesPage() {
   const { t } = useTranslation()
   const client = useQueryClient()
   const list = useListParams()
   const [creating, setCreating] = useState(false)
-  const [pointed, setPointed] = useState('')
   const search = list.get('search')
   const sort = list.get('sort')
-  const values = { active: list.get('active'), system: list.get('system') }
+  const state = list.get('state')
+  const values = { kind: list.all('kind'), permission: list.all('permission') }
   const { data: all } = useQuery(allRolesQuery)
-  const query = useQuery(rolesQuery({ ...toFilter(search, values), sort, ...EVERY }))
-  const { data: permissions = [] } = useQuery(permissionsQuery)
+  const query = useQuery(rolesQuery({ ...toFilter(search, state, values), sort, ...EVERY }))
+  const permissions = useQuery(permissionsQuery)
+  const permissionDraft = usePermissionDraft(all?.items ?? [])
+  const { changes, pending } = permissionDraft
+  const active = all?.items.filter(({ isActive }) => isActive).length
 
-  const yesOrNo = (name: string, label: string, icon: FilterGroup['icon'], words: string[]) => ({
-    name,
-    label,
-    icon,
-    sections: [
-      { options: words.map((word, index) => ({ value: index === 0 ? 'yes' : 'no', label: word })) },
-    ],
-  })
   const groups: FilterGroup[] = [
-    yesOrNo('active', t('admin.roles.state'), <CheckSquareOutlined aria-hidden />, [
-      t('admin.roles.active'),
-      t('admin.roles.inactive'),
-    ]),
-    yesOrNo('system', t('admin.roles.kind'), <AppstoreOutlined aria-hidden />, [
-      t('admin.roles.system'),
-      t('admin.roles.custom'),
-    ]),
+    {
+      name: 'permission',
+      label: t('admin.roles.permission'),
+      icon: <KeyOutlined aria-hidden />,
+      sections: [
+        { options: permissions.data?.map(({ id, name }) => ({ value: id, label: name })) ?? [] },
+      ],
+    },
+    {
+      name: 'kind',
+      label: t('admin.roles.kind'),
+      icon: <AppstoreOutlined aria-hidden />,
+      sections: [
+        {
+          options: (['system', 'custom'] as const).map((value) => ({
+            value,
+            label: t(`admin.roles.${value}`),
+          })),
+        },
+      ],
+    },
   ]
 
   return (
@@ -78,7 +81,10 @@ export function RolesPage() {
         icon={<TeamOutlined />}
         note={
           all &&
-          t('admin.roles.overview', { count: all.totalCount, permissions: permissions.length })
+          t('admin.roles.overview', {
+            count: all.totalCount,
+            permissions: permissions.data?.length ?? 0,
+          })
         }
         actions={
           <Button
@@ -92,7 +98,20 @@ export function RolesPage() {
       />
       <Card label={t('menu.roles')}>
         <Toolbar>
-          <h2 className={styles.title}>{t('admin.roles.list')}</h2>
+          <QuickTabs
+            label={t('admin.roles.state')}
+            value={state}
+            onChange={(value) => list.set({ state: value })}
+            tabs={[
+              { value: '', label: t('admin.roles.anyState'), count: all?.totalCount },
+              { value: 'active', label: t('admin.roles.active'), count: active },
+              {
+                value: 'inactive',
+                label: t('admin.roles.inactive'),
+                count: all && all.totalCount - (active ?? 0),
+              },
+            ]}
+          />
           <SearchBar>
             <SearchField
               hint={t('admin.roles.search')}
@@ -110,10 +129,10 @@ export function RolesPage() {
               values={values}
               onApply={list.set}
               total={{
-                key: ['roles', search],
+                key: ['roles', search, state],
                 load: (next) =>
                   client.fetchQuery(
-                    rolesQuery({ ...toFilter(search, next), page: 1, pageSize: 1 }),
+                    rolesQuery({ ...toFilter(search, state, next), page: 1, pageSize: 1 }),
                   ),
               }}
               show="admin.roles.show"
@@ -124,26 +143,43 @@ export function RolesPage() {
         <RecordList
           query={query}
           search={search}
-          onClearFilters={() => list.set({ search: '', active: '', system: '' })}
+          onClearFilters={() => list.set({ search: '', state: '', kind: [], permission: [] })}
         >
-          {(roles) => (
-            <ul className={styles.roles}>
-              {roles.map((role) => (
-                <RoleCard
-                  key={role.id}
-                  role={role}
-                  permissions={permissions}
-                  onOpen={() => list.open(role.id)}
-                  onPoint={setPointed}
+          {(roles) => {
+            if (permissions.data) {
+              return (
+                <PermissionMatrix
+                  roles={roles}
+                  permissions={permissions.data}
+                  draft={permissionDraft.draft}
+                  pending={pending}
+                  onToggle={permissionDraft.toggle}
+                  openedId={list.opened}
+                  onOpen={(role) => list.open(role.id)}
                 />
-              ))}
-            </ul>
-          )}
+              )
+            }
+            if (permissions.isPending) return <Skeleton rows={4} />
+            return (
+              <Scene
+                kind="failed"
+                title={t('admin.failed.title')}
+                description={t('admin.failed.server')}
+                action={{
+                  label: t('admin.failed.retry'),
+                  run: () => void permissions.refetch(),
+                }}
+              />
+            )
+          }}
         </RecordList>
       </Card>
-      <PermissionTable
-        shown={query.data?.items.map(({ id }) => id)}
-        pointed={pointed || list.opened}
+      <SaveBar
+        changes={changes.count}
+        note={t('admin.roles.unsavedNote', { count: changes.count, roles: changes.roles.length })}
+        pending={pending}
+        onDiscard={permissionDraft.clear}
+        onSave={permissionDraft.save}
       />
       <RoleDialog open={creating} onClose={() => setCreating(false)} />
       <RoleDrawer roleId={list.opened || undefined} onClose={() => list.open('')} />

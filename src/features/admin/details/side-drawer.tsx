@@ -46,7 +46,7 @@ const FooterActions = ({ children }: { children: ReactNode }) => (
 
 export function DrawerSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className={styles.group}>
+    <section className={styles.group} data-motion="rise" style={{ '--order': 4 }}>
       <h3>{title}</h3>
       {children}
     </section>

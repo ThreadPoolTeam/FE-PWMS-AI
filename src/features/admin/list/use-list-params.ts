@@ -6,10 +6,14 @@ const DEFAULT_SIZE = 25
 
 export type Page<T> = { items: T[]; totalCount: number; page: number; pageSize: number }
 
+export type ListChanges = Record<string, string | string[]>
+
 export type ListParams = {
   get: (name: string) => string
-  /** Changing a filter goes back to the first page. An empty value removes the filter. */
-  set: (changes: Record<string, string>) => void
+  /** For filters that hold several values, such as `?role=a&role=b`. */
+  all: (name: string) => string[]
+  /** Changing a filter goes back to the first page. Nothing chosen removes the filter. */
+  set: (changes: ListChanges) => void
   /** The record whose details are open. Links can point to it. */
   opened: string
   open: (id: string) => void
@@ -22,14 +26,14 @@ export function useListParams(): ListParams {
   const [params, setParams] = useSearchParams()
 
   const set = useCallback(
-    (changes: Record<string, string>) =>
+    (changes: ListChanges) =>
       setParams(
         (previous) => {
           const next = new URLSearchParams(previous)
           if (!('page' in changes) && !('open' in changes)) next.delete('page')
           for (const [name, value] of Object.entries(changes)) {
-            if (value) next.set(name, value)
-            else next.delete(name)
+            next.delete(name)
+            for (const one of [value].flat()) if (one) next.append(name, one)
           }
           return next
         },
@@ -44,6 +48,7 @@ export function useListParams(): ListParams {
   const size = Number(params.get('size'))
   return {
     get: (name) => params.get(name) ?? '',
+    all: (name) => params.getAll(name),
     set,
     opened: params.get('open') ?? '',
     open,

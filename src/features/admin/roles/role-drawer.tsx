@@ -16,6 +16,7 @@ import { ReasonDialog } from '@/features/admin/forms/reason-dialog'
 import { useChange } from '@/features/admin/forms/use-change'
 import { Scene } from '@/features/admin/list/scene'
 import { Skeleton } from '@/features/admin/list/skeleton'
+import { useLast } from '@/features/admin/list/use-last'
 import { usersQuery } from '@/features/admin/users/users-api'
 import { can, profileQuery } from '@/shared/profile'
 import { RoleDialog } from './role-dialog'
@@ -25,9 +26,7 @@ import { roleQuery, switchRole, type Role } from './roles-api'
 
 export function RoleDrawer({ roleId, onClose }: { roleId?: string; onClose: () => void }) {
   const { t } = useTranslation()
-  // Stays while the drawer slides away, so it does not empty on its way out.
-  const [shownId, setShownId] = useState(roleId)
-  if (roleId && roleId !== shownId) setShownId(roleId)
+  const shownId = useLast(roleId)
   const query = useQuery({ ...roleQuery(shownId ?? ''), enabled: roleId !== undefined })
   const { data: role } = query
 
@@ -108,7 +107,7 @@ function Details({ role }: { role: Role }) {
   const { t } = useTranslation()
   const { data: profile } = useQuery(profileQuery)
   const { data: holders } = useQuery({
-    ...usersQuery({ roleId: role.id, page: 1, pageSize: 1 }),
+    ...usersQuery({ roleId: [role.id], page: 1, pageSize: 1 }),
     enabled: can(profile, 'USER_MANAGE'),
   })
 

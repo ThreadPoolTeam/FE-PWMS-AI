@@ -24,6 +24,8 @@ export type RoleFilter = {
   search?: string
   isActive?: boolean
   isSystem?: boolean
+  /** Roles that hold any of these. */
+  permissionId?: string[]
   sort?: string
   page: number
   pageSize: number

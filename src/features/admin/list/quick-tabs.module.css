@@ -1,4 +1,6 @@
 .tabs {
+  position: relative;
+  isolation: isolate;
   display: flex;
   gap: 2px;
   min-width: 0;
@@ -8,6 +10,26 @@
   overflow: auto hidden;
   border: 0;
   scrollbar-width: none;
+}
+
+.tabs::before {
+  position: absolute;
+  inset-block: 0;
+  left: var(--left);
+  z-index: -1;
+  width: var(--width);
+  content: '';
+  background: var(--pw-soft);
+  border-radius: 11px;
+  opacity: 0;
+  transition:
+    left 0.38s var(--pw-ease),
+    width 0.38s var(--pw-ease),
+    opacity 0.2s;
+}
+
+.tabs[data-placed]::before {
+  opacity: 1;
 }
 
 .tabs button {
@@ -25,9 +47,7 @@
   background: none;
   border: 0;
   border-radius: 11px;
-  transition:
-    color 0.16s,
-    background-color 0.16s;
+  transition: color 0.2s;
 }
 
 .tabs button:hover {
@@ -36,7 +56,6 @@
 
 .tabs button[aria-pressed='true'] {
   color: var(--pw-ink);
-  background: var(--pw-soft);
 }
 
 .tabs button:focus-visible {
@@ -52,6 +71,13 @@
   text-align: center;
   background: var(--pw-soft);
   border-radius: 7px;
+  transition:
+    color var(--pw-fade),
+    background-color var(--pw-fade);
+}
+
+.tabs button:active small {
+  transform: scale(0.9);
 }
 
 .tabs button[aria-pressed='true'] small {

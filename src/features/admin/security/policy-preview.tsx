@@ -1,6 +1,7 @@
 import { LockOutlined, LogoutOutlined } from '@ant-design/icons'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { CardTitle } from '@/features/admin/list/card'
 import styles from './policy-preview.module.css'
 import type { Policy } from './security-api'
 
@@ -17,15 +18,22 @@ export function PolicyPreview({ policy, current }: { policy: Policy; current: Po
   const hours = clamp(policy.sessionMaxHours, 12)
 
   return (
-    <aside className={styles.preview} aria-label={t('admin.security.preview.title')}>
-      <h2>{t('admin.security.preview.title')}</h2>
+    <aside
+      className={styles.preview}
+      data-motion="rise"
+      style={{ '--order': 6 }}
+      aria-label={t('admin.security.preview.title')}
+    >
+      <header>
+        <CardTitle>{t('admin.security.preview.title')}</CardTitle>
+      </header>
       <Rule
         changed={isNew('passwordMinLength', 'passwordHistoryCount')}
         words={t('admin.security.preview.password', policy)}
       >
         <span className={styles.letters}>
           {Array.from({ length: letters }, (_, index) => (
-            <i key={index} />
+            <i key={index} data-motion="pop" />
           ))}
           {policy.passwordMinLength > MOST_SQUARES && (
             <b>+{policy.passwordMinLength - MOST_SQUARES}</b>
@@ -38,7 +46,9 @@ export function PolicyPreview({ policy, current }: { policy: Policy; current: Po
       >
         <span className={styles.tries}>
           {Array.from({ length: tries }, (_, index) => (
-            <i key={index}>{index + 1}</i>
+            <i key={index} data-motion="pop">
+              {index + 1}
+            </i>
           ))}
           <b>
             <LockOutlined />{' '}

@@ -27,6 +27,7 @@ export function Avatar({ name, userId, size = 'normal' }: AvatarProps) {
     <span
       className={styles.avatar}
       data-size={size}
+      data-face
       style={{ background: colorOf(name) }}
       aria-hidden
     >

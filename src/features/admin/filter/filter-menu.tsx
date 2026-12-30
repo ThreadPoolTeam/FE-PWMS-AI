@@ -2,7 +2,7 @@ import { FilterOutlined } from '@ant-design/icons'
 import { Popover } from 'antd'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { FilterGroup, FilterValues } from './filter-group'
+import { countOf, type FilterGroup, type FilterValues } from './filter-group'
 import styles from './filter-menu.module.css'
 import { FilterPanel } from './filter-panel'
 import { BarButton } from './search-bar'
@@ -24,7 +24,7 @@ export function FilterMenu({ groups, values, onApply, total, show }: FilterMenuP
   const button = useRef<HTMLButtonElement>(null)
   /** Pressing the button also counts as pressing outside, which has closed the panel by then. */
   const wasOpen = useRef(false)
-  const count = groups.filter(({ name }) => values[name]).length
+  const count = countOf(values)
 
   const close = () => {
     setOpen(false)
@@ -70,11 +70,12 @@ export function FilterMenu({ groups, values, onApply, total, show }: FilterMenuP
       </Popover>
       <BarButton
         ref={button}
+        className={count > 0 ? styles.with : undefined}
         icon={
           count > 0 ? (
             <span className={styles.chosen}>
               <FilterOutlined aria-hidden />
-              <b key={count} className={styles.count}>
+              <b key={count} className={styles.count} data-motion="pop">
                 {count}
               </b>
             </span>

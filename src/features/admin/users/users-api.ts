@@ -27,11 +27,11 @@ export type User = {
 
 export type UserFilter = {
   search?: string
-  roleId?: string
+  roleId?: string[]
   isActive?: boolean
   isActivated?: boolean
   isLocked?: boolean
-  department?: string
+  departments?: string[]
   sort?: string
   page: number
   pageSize: number
@@ -54,13 +54,20 @@ export type UserSummary = {
 }
 
 export const usersSummaryQuery = (
-  filter: Pick<UserFilter, 'search' | 'roleId' | 'department'> = {},
+  filter: Pick<UserFilter, 'search' | 'roleId' | 'departments'> = {},
 ) =>
   queryOptions({
     queryKey: [ADMIN_KEY, 'users', 'summary', filter],
     queryFn: ({ signal }) => http<UserSummary>(`/users/summary${toQuery(filter)}`, { signal }),
     placeholderData: keepPreviousData,
   })
+
+/** Every department that has accounts, for choosing from. */
+export const departmentsQuery = queryOptions({
+  queryKey: [ADMIN_KEY, 'users', 'departments'],
+  queryFn: ({ signal }) =>
+    http<{ name: string; userCount: number }[]>('/users/departments', { signal }),
+})
 
 export const userQuery = (id: string) =>
   queryOptions({

@@ -24,10 +24,11 @@ export type AuditDetails = { event: AuditEvent; before: unknown; after: unknown 
 export type AuditFilter = {
   from?: string
   to?: string
-  actorId?: string
-  targetType?: string
+  actorId?: string[]
+  /** An event matches when its kind or its action is one of these. */
+  targetType?: string[]
   targetId?: string
-  action?: string
+  action?: string[]
   succeeded?: boolean
 }
 

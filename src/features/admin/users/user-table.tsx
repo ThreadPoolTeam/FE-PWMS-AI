@@ -78,6 +78,7 @@ export function UserTable({ users, list }: { users: User[]; list: ListParams }) 
       columns={columns}
       records={users}
       isOff={(user) => !user.isActive}
+      openedId={list.opened}
       onOpen={(user) => list.open(user.id)}
       list={list}
       defaultSort={USER_SORT[0]}

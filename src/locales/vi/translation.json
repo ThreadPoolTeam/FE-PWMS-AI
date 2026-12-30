@@ -394,7 +394,6 @@
         "finished": "Đã gửi xong",
         "notSent": "Chưa gửi được thư"
       },
-      "departmentHint": "Gõ tên bộ phận",
       "show": "Xem {{count}} tài khoản",
       "anyState": "Tất cả",
       "sort": {
@@ -404,7 +403,8 @@
         "department": "Theo bộ phận",
         "-createdAt": "Mới tạo trước",
         "createdAt": "Tạo lâu nhất trước"
-      }
+      },
+      "people": "{{count}} người"
     },
     "roles": {
       "one": "Vai trò",
@@ -424,7 +424,6 @@
       "holders": "Người đang giữ",
       "permission": "Quyền",
       "permissions": "Quyền",
-      "permissionCount": "{{count}} quyền",
       "noPermissionHint": "Vai trò này chưa được giao quyền nào",
       "createTitle": "Tạo vai trò",
       "createHint": "Vai trò mới nhận sẵn quyền của vai trò được chọn, sau đó đổi trong bảng quyền",
@@ -473,13 +472,10 @@
       "fixed": "Không đổi được",
       "show": "Xem {{count}} vai trò",
       "overview": "{{count}} vai trò, {{permissions}} quyền trong hệ thống",
-      "list": "Danh sách vai trò",
-      "table": "Bảng quyền",
-      "tableHint": "Bấm ô để đổi, lưu một lần cho mọi vai trò",
+      "tableHint": "Bấm ô để đổi, lưu một lần",
       "heldOf": "{{count}} trên {{total}}",
       "nobody": "Chưa ai giữ",
       "people": "{{count}} người",
-      "noDescription": "Chưa có mô tả",
       "about": {
         "USER_MANAGE": "Tạo, sửa, khóa tài khoản và gửi thư mời",
         "ROLE_MANAGE": "Tạo vai trò và đổi quyền trong bảng này",
@@ -491,7 +487,10 @@
         "name": "Tên A đến Z",
         "-name": "Tên Z đến A",
         "-memberCount": "Nhiều người giữ trước"
-      }
+      },
+      "anyState": "Tất cả",
+      "open": "Xem vai trò {{name}}",
+      "total": "Số quyền đang có"
     },
     "security": {
       "changedBy": "Bản {{version}}, {{name}} đổi lúc {{time}}",
@@ -592,18 +591,22 @@
         "Đổi nhầm": "Lần đổi vừa rồi nhập nhầm số",
         "Lý do khác": ""
       },
-      "versionBy": "Bản {{version}}, {{name}} đổi",
       "drag": "Kéo để đổi {{name}}",
       "saveNow": "Lưu cấu hình",
       "versions": "Các bản đã lưu",
-      "nothingChosen": "Chọn một bản để xem chi tiết",
       "preview": {
         "title": "Người dùng sẽ gặp",
         "changed": "Vừa đổi, chưa lưu",
         "password": "Mật khẩu có ít nhất {{passwordMinLength}} ký tự và khác {{passwordHistoryCount}} mật khẩu gần nhất",
         "lockout": "Nhập sai {{failedLoginLimit}} lần trong {{failedLoginWindowMinutes}} phút thì bị khóa {{lockoutMinutes}} phút",
         "session": "Để máy trống {{sessionIdleMinutes}} phút thì tự đăng xuất, dùng liên tục thì sau {{sessionMaxHours}} giờ phải đăng nhập lại"
-      }
+      },
+      "changes": "Thay đổi",
+      "firstVersion": "Bản đầu tiên",
+      "moreChanges": "và {{count}} mục khác",
+      "state": "Trạng thái",
+      "replaced": "Đã thay",
+      "compare": "Bấm để so với bản đang dùng"
     },
     "audit": {
       "one": "Sự kiện",
@@ -738,10 +741,8 @@
         "USER_DEACTIVATED": "Tài khoản đã ngưng"
       },
       "show": "Xem {{count}} sự kiện",
-      "byWhy": "{{name}}. {{reason}}",
       "times": "{{count}} lần",
       "anything": "Tất cả",
-      "nothingChosen": "Chọn một sự kiện để xem chi tiết",
       "short": {
         "USER": "Tài khoản",
         "SESSION": "Phiên",
@@ -755,9 +756,6 @@
         "day": "{{day}}, {{total}} sự kiện, {{failed}} không thành công",
         "updated": "Cập nhật lúc {{time}}"
       }
-    },
-    "timeline": {
-      "today": "Hôm nay, {{day}}"
     },
     "tabWithCount": "{{name}}, {{count}}",
     "sort": {
@@ -792,7 +790,8 @@
         "months": "Năm sau",
         "years": "12 năm sau"
       }
-    }
+    },
+    "details": "Chi tiết"
   },
   "map": {
     "label": "Sơ đồ kho",

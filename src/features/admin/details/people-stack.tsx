@@ -6,17 +6,16 @@ type PeopleStackProps = {
   people: { id: string; fullName: string; hasAvatar: boolean }[]
   /** Everybody, also those who are not in `people`. */
   total: number
+  shown?: number
 }
 
-const SHOWN = 3
-
-export function PeopleStack({ people, total }: PeopleStackProps) {
+export function PeopleStack({ people, total, shown = 3 }: PeopleStackProps) {
   const { t } = useTranslation()
   if (total === 0) return <small className={styles.nobody}>{t('admin.roles.nobody')}</small>
   return (
     <span className={styles.stack}>
       <span aria-hidden>
-        {people.slice(0, SHOWN).map(({ id, fullName, hasAvatar }) => (
+        {people.slice(0, shown).map(({ id, fullName, hasAvatar }) => (
           <span key={id} title={fullName}>
             <Avatar name={fullName} userId={hasAvatar ? id : undefined} size="small" />
           </span>

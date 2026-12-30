@@ -10,7 +10,7 @@ import { Button } from 'antd'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FilterChips } from '@/features/admin/filter/filter-chips'
-import type { FilterGroup, FilterValues } from '@/features/admin/filter/filter-group'
+import { countOf, type FilterGroup, type FilterValues } from '@/features/admin/filter/filter-group'
 import { FilterMenu } from '@/features/admin/filter/filter-menu'
 import { SearchBar, SearchField } from '@/features/admin/filter/search-bar'
 import { SortMenu } from '@/features/admin/filter/sort-menu'
@@ -26,14 +26,14 @@ import { ImportDrawer } from './import/import-drawer'
 import { UserDrawer } from './user-drawer'
 import { isUserState, stateFilters } from './user-state'
 import { UserTable, USER_SORT } from './user-table'
-import { usersQuery, usersSummaryQuery } from './users-api'
+import { departmentsQuery, usersQuery, usersSummaryQuery } from './users-api'
 
 const STATES = ['active', 'invited', 'locked', 'inactive'] as const
 
 const toFilter = (search: string, state: string, { role, department }: FilterValues) => ({
   search,
   roleId: role,
-  department,
+  departments: department,
   ...(isUserState(state) ? stateFilters[state] : {}),
 })
 
@@ -48,7 +48,7 @@ export function UsersPage() {
   const chosen = list.get('state')
   const state = isUserState(chosen) ? chosen : ''
   const sort = list.get('sort')
-  const values = { role: list.get('role'), department: list.get('department') }
+  const values = { role: list.all('role'), department: list.all('department') }
   const query = useQuery(
     usersQuery({
       ...toFilter(search, state, values),
@@ -58,10 +58,11 @@ export function UsersPage() {
     }),
   )
   const { data: summary } = useQuery(
-    usersSummaryQuery({ search, roleId: values.role, department: values.department }),
+    usersSummaryQuery({ search, roleId: values.role, departments: values.department }),
   )
   const { data: roles } = useQuery(allRolesQuery)
-  const filtered = Boolean(search || state) || Object.values(values).some(Boolean)
+  const { data: departments } = useQuery(departmentsQuery)
+  const filtered = Boolean(search || state) || countOf(values) > 0
 
   const groups: FilterGroup[] = [
     {
@@ -76,7 +77,16 @@ export function UsersPage() {
       name: 'department',
       label: t('admin.users.department'),
       icon: <ApartmentOutlined aria-hidden />,
-      text: { hint: t('admin.users.departmentHint'), maxLength: 100 },
+      sections: [
+        {
+          options:
+            departments?.map(({ name, userCount }) => ({
+              value: name,
+              label: name,
+              note: t('admin.users.people', { count: userCount }),
+            })) ?? [],
+        },
+      ],
     },
   ]
 

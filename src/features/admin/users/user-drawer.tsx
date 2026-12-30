@@ -22,6 +22,7 @@ import { ReasonDialog } from '@/features/admin/forms/reason-dialog'
 import { useChange } from '@/features/admin/forms/use-change'
 import { Scene } from '@/features/admin/list/scene'
 import { Skeleton } from '@/features/admin/list/skeleton'
+import { useLast } from '@/features/admin/list/use-last'
 import { formatDateTime } from '@/shared/date'
 import { can, profileQuery } from '@/shared/profile'
 import { RolesDialog } from './form/roles-dialog'
@@ -51,9 +52,7 @@ function actionsFor(user: User, isSelf: boolean): UserAction[] {
 export function UserDrawer({ userId, onClose }: UserDrawerProps) {
   const { t } = useTranslation()
   const { data: profile } = useQuery(profileQuery)
-  // Stays while the drawer slides away, so it does not empty on its way out.
-  const [shownId, setShownId] = useState(userId)
-  if (userId && userId !== shownId) setShownId(userId)
+  const shownId = useLast(userId)
   const query = useQuery({ ...userQuery(shownId ?? ''), enabled: userId !== undefined })
   const { data: user } = query
 

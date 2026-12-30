@@ -4,10 +4,13 @@ import { Button, Input } from 'antd'
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ADMIN_KEY } from '@/features/admin/forms/use-change'
+import { Tick } from '@/shared/tick/tick'
 import {
+  countOf,
   includesText,
   labelOf,
   optionsOf,
+  toggled,
   type FilterGroup,
   type FilterOption,
   type FilterValues,
@@ -21,9 +24,6 @@ type FilterPanelProps = FilterMenuProps & { onCancel: () => void }
 /** Fewer choices than this are all in sight, so searching them would only add a field. */
 const SEARCH_FROM = 9
 
-const trimmed = (values: FilterValues): FilterValues =>
-  Object.fromEntries(Object.entries(values).map(([name, value]) => [name, value.trim()]))
-
 /** Conditions at the left, their choices in the middle, everything chosen at the right. */
 export function FilterPanel(props: FilterPanelProps) {
   const { groups, values, total, show, onApply, onCancel } = props
@@ -31,7 +31,7 @@ export function FilterPanel(props: FilterPanelProps) {
   const id = useId()
   const [draft, setDraft] = useState(values)
   const [active, setActive] = useState(
-    () => (groups.find(({ name }) => values[name]) ?? groups[0])?.name,
+    () => (groups.find(({ name }) => values[name]?.length) ?? groups[0])?.name,
   )
   const [typed, setTyped] = useState('')
   /** Names of what was chosen here. A later search may no longer bring them. */
@@ -44,16 +44,16 @@ export function FilterPanel(props: FilterPanelProps) {
   const asked = useSettled(draft)
   const { data } = useQuery({
     queryKey: [ADMIN_KEY, 'filter-total', ...total.key, asked],
-    queryFn: () => total.load(trimmed(asked)),
+    queryFn: () => total.load(asked),
     placeholderData: keepPreviousData,
   })
 
   const group = groups.find(({ name }) => name === active)
-  const chosen = groups.filter(({ name }) => draft[name])
+  const count = countOf(draft)
   const searchable =
     groups.some(({ onSearch }) => onSearch) || groups.flatMap(optionsOf).length >= SEARCH_FROM
-  const choose = (name: string, value: string, label = value) => {
-    setDraft({ ...draft, [name]: value })
+  const choose = (name: string, { value, label }: FilterOption) => {
+    setDraft(toggled(draft, name, value))
     setNames({ ...names, [value]: label })
   }
   const search = (text: string) => {
@@ -82,7 +82,7 @@ export function FilterPanel(props: FilterPanelProps) {
         className={styles.panel}
         onSubmit={(event) => {
           event.preventDefault()
-          onApply(trimmed(draft))
+          onApply(draft)
         }}
       >
         <div className={styles.groups}>
@@ -108,7 +108,11 @@ export function FilterPanel(props: FilterPanelProps) {
               >
                 {icon}
                 {label}
-                {draft[name] && <i aria-hidden />}
+                {Boolean(draft[name]?.length) && (
+                  <b key={draft[name]?.length} data-motion="pop" aria-hidden>
+                    {draft[name]?.length}
+                  </b>
+                )}
               </button>
             ))}
           </div>
@@ -140,39 +144,38 @@ export function FilterPanel(props: FilterPanelProps) {
         </div>
 
         <div className={styles.chosen}>
-          <h3>
-            {chosen.length
-              ? t('admin.filter.chosen', { count: chosen.length })
-              : t('admin.filter.nothing')}
-          </h3>
+          <h3>{count ? t('admin.filter.chosen', { count }) : t('admin.filter.nothing')}</h3>
           <dl>
-            {chosen.map((item) => {
-              const value = draft[item.name] ?? ''
-              const label = labelOf(item, value) ?? names[value] ?? t('admin.missing')
-              return (
+            {groups
+              .filter(({ name }) => draft[name]?.length)
+              .map((item) => (
                 <div key={item.name}>
                   <dt>{item.label}</dt>
-                  <dd>
-                    <span>{label}</span>
-                    <Button
-                      type="text"
-                      size="small"
-                      icon={<CloseOutlined aria-hidden />}
-                      aria-label={t('admin.filter.remove', { name: label })}
-                      onClick={() => choose(item.name, '')}
-                    />
-                  </dd>
+                  {draft[item.name]?.map((value) => {
+                    const label = labelOf(item, value) ?? names[value] ?? t('admin.missing')
+                    return (
+                      <dd key={value} data-motion="rise">
+                        <span title={label}>{label}</span>
+                        <Button
+                          type="text"
+                          size="small"
+                          icon={<CloseOutlined aria-hidden />}
+                          aria-label={t('admin.filter.remove', { name: label })}
+                          onClick={() => choose(item.name, { value, label })}
+                        />
+                      </dd>
+                    )
+                  })}
                 </div>
-              )
-            })}
+              ))}
           </dl>
         </div>
 
         <footer>
           <Button
             type="text"
-            disabled={chosen.length === 0}
-            onClick={() => setDraft(Object.fromEntries(groups.map(({ name }) => [name, ''])))}
+            disabled={count === 0}
+            onClick={() => setDraft(Object.fromEntries(groups.map(({ name }) => [name, []])))}
           >
             {t('admin.filter.reset')}
           </Button>
@@ -190,26 +193,13 @@ export function FilterPanel(props: FilterPanelProps) {
 type ChoicesProps = {
   group: FilterGroup
   draft: FilterValues
-  onChoose: (name: string, value: string, label?: string) => void
+  onChoose: (name: string, option: FilterOption) => void
 }
 
 function Choices({ group, draft, onChoose }: ChoicesProps) {
   const { t } = useTranslation()
-  const { name, label, text, sections = [] } = group
-  if (text) {
-    return (
-      <Input
-        className={styles.text}
-        aria-label={label}
-        placeholder={text.hint}
-        maxLength={text.maxLength}
-        value={draft[name]}
-        onChange={(event) => onChoose(name, event.target.value)}
-      />
-    )
-  }
   if (optionsOf(group).length === 0) return <p>{t('admin.filter.noMatch')}</p>
-  return sections.map((section) => (
+  return group.sections.map((section) => (
     <fieldset key={section.label ?? ''}>
       {section.label && <legend>{section.label}</legend>}
       {section.options.map((option) => (
@@ -225,16 +215,10 @@ function Choices({ group, draft, onChoose }: ChoicesProps) {
   ))
 }
 
+type FoundProps = Omit<ChoicesProps, 'group'> & { groups: FilterGroup[]; typed: string }
+
 /** Matches from every condition at once, so nobody has to know where a choice belongs. */
-function Found({
-  groups,
-  typed,
-  draft,
-  onChoose,
-}: Omit<ChoicesProps, 'group'> & {
-  groups: FilterGroup[]
-  typed: string
-}) {
+function Found({ groups, typed, draft, onChoose }: FoundProps) {
   const { t } = useTranslation()
   const found = groups
     .map((group) => ({
@@ -263,21 +247,12 @@ function Found({
   ))
 }
 
-/** One value per condition. Pressing the chosen one again turns the condition off. */
 function Choice({ group, option, draft, onChoose }: ChoicesProps & { option: FilterOption }) {
-  const on = draft[group.name] === option.value
+  const on = draft[group.name]?.includes(option.value) ?? false
   return (
     <label className={styles.choice}>
-      <input
-        type="checkbox"
-        checked={on}
-        onChange={() => onChoose(group.name, on ? '' : option.value, option.label)}
-      />
-      <i aria-hidden>
-        <svg viewBox="0 0 16 16" width="16" height="16">
-          <path d="M4 8.5l3 3L12.5 5.5" pathLength={1} />
-        </svg>
-      </i>
+      <input type="checkbox" checked={on} onChange={() => onChoose(group.name, option)} />
+      <Tick on={on} />
       {option.label}
       {option.note && <small>{option.note}</small>}
     </label>

@@ -74,6 +74,10 @@ const answers: Record<string, unknown> = {
   },
   '/users': page([user]),
   '/users/summary': { total: 5, active: 2, invited: 1, locked: 2, inactive: 0 },
+  '/users/departments': [
+    { name: 'Kho', userCount: 3 },
+    { name: 'Kế toán, thuế', userCount: 1 },
+  ],
   '/users/u1': user,
   '/roles': page(roles),
   '/permissions': permissions,
@@ -123,25 +127,46 @@ it('asks the backend for exactly the chosen state', async () => {
   expect(asked).toContain('/users?isActive=true&isLocked=true&page=1&pageSize=25')
 })
 
-it('filters by role only when the choice is applied, and by state at once', async () => {
+it('filters by several choices only when they are applied, and by state at once', async () => {
   const router = renderAt('/admin/users')
   await userEvent.click(await screen.findByRole('button', { name: 'Bộ lọc' }, WAIT))
   const panel = within(await screen.findByRole('dialog', { name: 'Bộ lọc' }))
   await userEvent.click(panel.getByRole('checkbox', { name: 'Nhân viên kho' }))
+  await userEvent.click(panel.getByRole('checkbox', { name: 'Quản trị viên' }))
+  await userEvent.click(panel.getByRole('tab', { name: 'Bộ phận' }))
+  await userEvent.click(panel.getByRole('checkbox', { name: /Kế toán, thuế/ }))
+  expect(panel.getByText('Đã chọn 3')).toBeInTheDocument()
   expect(router.state.location.search).toBe('')
   await userEvent.click(await panel.findByRole('button', { name: 'Xem 1 tài khoản' }))
-  expect(router.state.location.search).toBe('?role=r2')
+
+  const chosen = () => {
+    const params = new URLSearchParams(router.state.location.search)
+    return [params.getAll('role'), params.getAll('department'), params.get('state')]
+  }
+  expect(chosen()).toEqual([['r2', 'r1'], ['Kế toán, thuế'], null])
+  expect(screen.getByRole('button', { name: 'Bộ lọc, đang chọn 3' })).toBeVisible()
 
   const main = within(screen.getByRole('main'))
   await userEvent.click(main.getByRole('button', { name: 'Đang bị khóa, 2' }))
-  expect(router.state.location.search).toBe('?role=r2&state=locked')
   await waitFor(() =>
-    expect(asked).toContain('/users?roleId=r2&isActive=true&isLocked=true&page=1&pageSize=25'),
+    expect(asked).toContain(
+      `/users?roleId=r2&roleId=r1&${new URLSearchParams({ departments: 'Kế toán, thuế' }).toString()}` +
+        '&isActive=true&isLocked=true&page=1&pageSize=25',
+    ),
   )
 
   await userEvent.click(main.getByRole('button', { name: 'Bỏ Nhân viên kho' }))
-  expect(router.state.location.search).toBe('?state=locked')
+  expect(chosen()).toEqual([['r1'], ['Kế toán, thuế'], 'locked'])
 }, 15_000)
+
+it('asks for whole kinds and single actions together', async () => {
+  renderAt('/admin/audit?what=kind:ROLE&what=LOGIN&result=success&result=failure')
+  await waitFor(
+    () => expect(asked).toContain('/audit-events?targetType=ROLE&action=LOGIN&page=1&pageSize=25'),
+    WAIT,
+  )
+  expect(screen.getByRole('button', { name: 'Tất cả' })).toHaveAttribute('aria-pressed', 'false')
+})
 
 it('sorts by a heading, and the other way round on the second press', async () => {
   const router = renderAt('/admin/users')

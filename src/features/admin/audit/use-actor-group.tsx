@@ -4,14 +4,14 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { FilterGroup } from '@/features/admin/filter/filter-group'
 import { useSettled } from '@/features/admin/filter/use-settled'
-import { usePersonName } from '@/features/admin/users/use-person-name'
+import { usePeopleNames } from '@/features/admin/users/use-person-name'
 import { usersQuery } from '@/features/admin/users/users-api'
 import { can, profileQuery } from '@/shared/profile'
 
 const LISTED = 50
 
 /** Searches on the backend, because there can be more people than one page holds. */
-export function useActorGroup(value: string): FilterGroup {
+export function useActorGroup(chosen: string[]): FilterGroup {
   const { t } = useTranslation()
   const [typed, setTyped] = useState('')
   const search = useSettled(typed)
@@ -20,7 +20,7 @@ export function useActorGroup(value: string): FilterGroup {
     ...usersQuery({ search, page: 1, pageSize: LISTED }),
     enabled: can(profile, 'USER_MANAGE'),
   })
-  const name = usePersonName(value)
+  const names = usePeopleNames(chosen)
 
   const people =
     found?.items.map(({ id, fullName, employeeCode }) => ({
@@ -35,6 +35,6 @@ export function useActorGroup(value: string): FilterGroup {
     icon: <UserOutlined aria-hidden />,
     sections: [{ options: people }],
     onSearch: setTyped,
-    current: name ? { value, label: name } : undefined,
+    known: [...names].map(([value, label]) => ({ value, label })),
   }
 }

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { PointerEvent, ReactNode } from 'react'
 import styles from './page-header.module.css'
 
 type PageHeaderProps = {
@@ -10,11 +10,18 @@ type PageHeaderProps = {
   actions?: ReactNode
 }
 
+/** The dots around the pointer turn red. Kept out of React, because it changes all the time. */
+function followPointer({ currentTarget, clientX, clientY }: PointerEvent<HTMLElement>) {
+  const box = currentTarget.getBoundingClientRect()
+  currentTarget.style.setProperty('--x', `${clientX - box.left}px`)
+  currentTarget.style.setProperty('--y', `${clientY - box.top}px`)
+}
+
 /** Says where the reader is before anything else, on the dotted floor of the warehouse map. */
 export function PageHeader({ title, icon, note, actions }: PageHeaderProps) {
   return (
-    <header className={styles.header}>
-      <span className={styles.tile} aria-hidden>
+    <header className={styles.header} data-motion="rise" onPointerMove={followPointer}>
+      <span className={styles.tile} data-motion="pop" aria-hidden>
         {icon}
       </span>
       <div className={styles.text}>

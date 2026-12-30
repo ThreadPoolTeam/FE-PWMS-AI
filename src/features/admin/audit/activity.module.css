@@ -3,13 +3,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(320px, 36%);
 }
 
-.activity h2 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 32px;
-}
-
 .chart {
   display: flex;
   flex-direction: column;
@@ -97,6 +90,10 @@
   background: var(--pw-soft);
 }
 
+.columns button:active > span {
+  width: min(100%, 24px);
+}
+
 .columns button:focus-visible {
   outline: 2px solid var(--pw-ink);
 }
@@ -109,7 +106,9 @@
   min-height: 2px;
   overflow: hidden;
   border-radius: 6px 6px 0 0;
-  transition: height 0.5s var(--pw-ease);
+  transition:
+    height 0.5s var(--pw-ease),
+    width 0.35s var(--pw-spring);
 }
 
 .columns i {
@@ -212,7 +211,7 @@
   outline-offset: -3px;
 }
 
-.figures span {
+.figures > div > * > span {
   color: var(--pw-ink-secondary);
 }
 

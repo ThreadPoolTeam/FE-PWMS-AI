@@ -22,12 +22,6 @@ export function formatTime(isoDateTime: string): string {
   return dayjs(isoDateTime).tz(WAREHOUSE_TIMEZONE).format('HH:mm')
 }
 
-/** Weekday with the full date, such as "Thứ Tư, 30/12/2026". */
-export function formatLongDay(isoDateTime: string): string {
-  const text = dayjs(isoDateTime).tz(WAREHOUSE_TIMEZONE).locale('vi').format('dddd, DD/MM/YYYY')
-  return text.charAt(0).toUpperCase() + text.slice(1)
-}
-
 /** Day and month only, for places where the year is obvious. */
 export function formatDay(isoDateTime: string): string {
   return dayjs(isoDateTime).tz(WAREHOUSE_TIMEZONE).format('DD/MM')
