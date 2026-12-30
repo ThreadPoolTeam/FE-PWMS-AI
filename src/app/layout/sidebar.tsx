@@ -1,11 +1,17 @@
 import { DoubleLeftOutlined } from '@ant-design/icons'
 import { Tooltip } from 'antd'
-import type { MouseEvent, ReactNode } from 'react'
+import { Fragment, type MouseEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router'
 import styles from './app-layout.module.css'
 
-export type NavItem = { path: string; icon: ReactNode; label: string }
+export type NavItem = {
+  path: string
+  icon: ReactNode
+  label: string
+  /** Heading shown above the first item of each group. */
+  group?: string
+}
 
 type SidebarProps = {
   items: NavItem[]
@@ -32,21 +38,26 @@ export function Sidebar({ items, collapsed, onToggle, onNavigate, footer }: Side
   return (
     <aside className={styles.sidebar}>
       <nav className={styles.nav} aria-label={t('menu.label')}>
-        {items.map(({ path, icon, label }) => (
-          <Tooltip key={path} title={collapsed ? label : undefined} placement="right">
-            <Link
-              to={path}
-              className={styles.item}
-              aria-current={pathname === path ? 'page' : undefined}
-              onClick={(event) => {
-                markPressPoint(event)
-                onNavigate()
-              }}
-            >
-              <span aria-hidden>{icon}</span>
-              <span className={styles.label}>{label}</span>
-            </Link>
-          </Tooltip>
+        {items.map(({ path, icon, label, group }, index) => (
+          <Fragment key={path}>
+            {group && group !== items[index - 1]?.group && (
+              <span className={styles.group}>{group}</span>
+            )}
+            <Tooltip title={collapsed ? label : undefined} placement="right">
+              <Link
+                to={path}
+                className={styles.item}
+                aria-current={pathname === path ? 'page' : undefined}
+                onClick={(event) => {
+                  markPressPoint(event)
+                  onNavigate()
+                }}
+              >
+                <span aria-hidden>{icon}</span>
+                <span className={styles.label}>{label}</span>
+              </Link>
+            </Tooltip>
+          </Fragment>
         ))}
       </nav>
       <Tooltip title={collapsed ? toggleLabel : undefined} placement="right">

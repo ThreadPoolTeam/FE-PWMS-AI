@@ -1,9 +1,11 @@
-import { HomeOutlined } from '@ant-design/icons'
+import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet } from 'react-router'
 import { AccountMenu } from '@/features/account/account-menu'
+import { profileQuery } from '@/shared/profile'
 import { SoundButton } from '@/shared/sound/sound-button'
+import { sectionsFor } from '@/app/sections'
 import styles from './app-layout.module.css'
 import { Sidebar } from './sidebar'
 
@@ -16,7 +18,13 @@ export function AppLayout() {
   const { t } = useTranslation()
   const [collapsed, setCollapsed] = useState(() => window.innerWidth <= NARROW_WIDTH)
 
-  const items = [{ path: '/', icon: <HomeOutlined />, label: t('menu.home') }]
+  const { data: profile } = useQuery(profileQuery)
+  const items = sectionsFor(profile).map(({ path, icon, label, group }) => ({
+    path,
+    icon,
+    label: t(label),
+    group: t(group),
+  }))
   const collapseOnPhone = () => {
     if (window.innerWidth <= PHONE_WIDTH) setCollapsed(true)
   }

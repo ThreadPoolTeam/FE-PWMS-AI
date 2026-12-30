@@ -1,5 +1,6 @@
 import { Outlet, type RouteObject } from 'react-router'
 import { ForbiddenPage, NotFoundPage, RouteErrorPage } from '@/app/status-pages/status-pages'
+import { AppArea } from './app-area'
 import { HomePage } from './home-page'
 import { RequireLogin } from './require-login'
 
@@ -32,8 +33,38 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <HomePage /> },
       { path: 'forbidden', element: <ForbiddenPage /> },
+      {
+        element: <AppArea />,
+        HydrateFallback: () => null,
+        children: [
+          {
+            path: 'admin/users',
+            lazy: async () => ({
+              Component: (await import('@/features/admin/users/users-page')).UsersPage,
+            }),
+          },
+          {
+            path: 'admin/roles',
+            lazy: async () => ({
+              Component: (await import('@/features/admin/roles/roles-page')).RolesPage,
+            }),
+          },
+          {
+            path: 'admin/security',
+            lazy: async () => ({
+              Component: (await import('@/features/admin/security/security-page')).SecurityPage,
+            }),
+          },
+          {
+            path: 'admin/audit',
+            lazy: async () => ({
+              Component: (await import('@/features/admin/audit/audit-page')).AuditPage,
+            }),
+          },
+        ],
+      },
     ],
   },
-  // Error pages fill the screen, so none of them sits inside AppLayout. The first real page brings AppLayout in.
+  // Error pages fill the screen, so none of them sits inside AppLayout.
   { path: '*', element: <NotFoundPage /> },
 ]
