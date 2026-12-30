@@ -20,11 +20,11 @@
 
 - Ngưng, khóa, đổi vai trò, đổi cấu hình đều phải chọn lý do rồi viết ít nhất 10 ký tự.
 - Bảng quyền lưu từng vai trò một, vì backend nhận mỗi lần một vai trò. Nếu hỏng giữa chừng thì phần trước đó đã lưu.
+- Thanh bên mờ dần thay cho nhịp Loang, tiêu đề viết hoa mỗi từ. Đã ghi vào `design.md`.
 - Gọi là "Bộ phận" cho khớp với tệp Excel mẫu của backend.
 
 ## Còn lại
 
-- `design.md` còn ghi thanh bên dùng nhịp Loang và tiêu đề chỉ viết hoa chữ đầu câu. Trang quản trị đã đổi theo ý Camellya, cần sửa hai chỗ đó.
 - Các lý do có sẵn do FE tự đặt, nhóm cần xem lại.
 - Hồ sơ cá nhân (sửa hồ sơ, đổi mật khẩu, ảnh, phiên đăng nhập) chưa có trang.
 - Chưa thử trên Firefox, Safari và điện thoại thật.
