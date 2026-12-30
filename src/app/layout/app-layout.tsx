@@ -1,12 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Outlet } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
 import { AccountMenu } from '@/features/account/account-menu'
 import { profileQuery } from '@/shared/profile'
+import { PageScrollbar } from '@/shared/page-scrollbar/page-scrollbar'
 import { SoundButton } from '@/shared/sound/sound-button'
 import { sectionsFor } from '@/app/sections'
 import styles from './app-layout.module.css'
+import { BackToTop } from './back-to-top'
 import { Sidebar } from './sidebar'
 
 /** Below this width the sidebar starts collapsed. */
@@ -17,6 +19,13 @@ const PHONE_WIDTH = 640
 export function AppLayout() {
   const { t } = useTranslation()
   const [collapsed, setCollapsed] = useState(() => window.innerWidth <= NARROW_WIDTH)
+  const content = useRef<HTMLElement>(null)
+  const { pathname, search } = useLocation()
+  const page = new URLSearchParams(search).get('page')
+  // Another page, or another page of a list, starts from its top.
+  useEffect(() => {
+    if (content.current) content.current.scrollTop = 0
+  }, [pathname, page])
 
   const { data: profile } = useQuery(profileQuery)
   const items = sectionsFor(profile).map(({ path, icon, label, group }) => ({
@@ -43,9 +52,15 @@ export function AppLayout() {
           <span className={styles.name}>{t('app.name')}</span>
           <SoundButton />
         </header>
-        <main className={styles.content}>
-          <Outlet />
-        </main>
+        <div className={styles.body}>
+          <main ref={content} className={styles.content} tabIndex={-1}>
+            <div>
+              <Outlet />
+            </div>
+          </main>
+          <PageScrollbar area={content} />
+          <BackToTop area={content} />
+        </div>
       </div>
     </div>
   )

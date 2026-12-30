@@ -194,11 +194,26 @@
   white-space: nowrap;
 }
 
-.content {
+.body {
+  position: relative;
+  display: grid;
   flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   min-height: 0;
+}
+
+.content {
   padding: 26px 28px;
-  overflow: auto;
+  overflow: hidden auto;
+  outline: none;
+}
+
+/* Page scrollbar draws its own. Touch screens keep theirs, which hides by itself. */
+@media (hover: hover) and (pointer: fine) {
+  .content {
+    scrollbar-width: none;
+  }
 }
 
 @media (width <= 640px) {

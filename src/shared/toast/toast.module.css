@@ -10,8 +10,16 @@
 }
 
 /* Buttons at the bottom right stay reachable while a toast is showing. */
+:global(body:has([data-corner-button])) .stack {
+  bottom: 84px;
+}
+
 :global(body:has([data-bottom-actions])) .stack {
   bottom: 100px;
+}
+
+:global(body:has([data-bottom-actions]):has([data-corner-button])) .stack {
+  bottom: 164px;
 }
 
 .stack[data-expanded='true'] {

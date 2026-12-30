@@ -34,3 +34,24 @@ it('scrolls the page as far as the thumb is dragged', () => {
   fireEvent.pointerMove(track, { clientY: 500 })
   expect(window.scrollTo).toHaveBeenLastCalledWith(0, 1200)
 })
+
+it('scrolls one area when it is given one', () => {
+  const box = document.createElement('div')
+  vi.spyOn(box, 'clientHeight', 'get').mockReturnValue(400)
+  vi.spyOn(box, 'scrollHeight', 'get').mockReturnValue(1600)
+  const scrollTo = vi.fn<(x: number, y: number) => void>()
+  Object.assign(box, { scrollTo })
+  const track = render(<PageScrollbar area={{ current: box }} />).container
+    .firstElementChild as HTMLElement
+  track.setPointerCapture = () => {}
+  const thumb = track.firstElementChild as HTMLElement
+  expect(thumb.style.height).toBe('100px')
+  // The area starts below the header of the app.
+  track.getBoundingClientRect = () => new DOMRect(0, 60, 18, 400)
+  thumb.getBoundingClientRect = () => new DOMRect(0, 60, 18, 100)
+
+  fireEvent.pointerDown(track, { button: 0, clientY: 70 })
+  fireEvent.pointerMove(track, { clientY: 220 })
+  expect(scrollTo).toHaveBeenLastCalledWith(0, 600)
+  expect(window.scrollTo).not.toHaveBeenCalled()
+})

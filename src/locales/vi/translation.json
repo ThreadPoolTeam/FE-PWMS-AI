@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "PWMS-AI, quản lý kho cảng"
+    "name": "PWMS-AI, quản lý kho cảng",
+    "backToTop": "Về đầu trang"
   },
   "menu": {
     "label": "Điều hướng chính",

@@ -16,6 +16,10 @@
     width: 18px;
     touch-action: none;
   }
+
+  .track[data-area='true']:not([hidden]) {
+    position: absolute;
+  }
 }
 
 .thumb::before {
