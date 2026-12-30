@@ -38,7 +38,7 @@ beforeEach(() => {
 const inLayout = [
   {
     element: <AppLayout />,
-    children: [{ path: '/admin/users', element: <h1>Tồn kho</h1> }],
+    children: [{ path: '/system/users', element: <h1>Tồn kho</h1> }],
   },
 ]
 
@@ -51,7 +51,7 @@ it('says that the home page is not ready for people without a page yet', async (
 })
 
 it('shows a page inside the layout', async () => {
-  renderAt('/admin/users', inLayout)
+  renderAt('/system/users', inLayout)
 
   expect(await screen.findByRole('heading', { name: 'Tồn kho' })).toBeVisible()
   expect(await screen.findByRole('link', { name: 'Tài khoản' })).toHaveAttribute(
@@ -61,7 +61,7 @@ it('shows a page inside the layout', async () => {
 })
 
 it('collapses and expands the sidebar', async () => {
-  renderAt('/admin/users', inLayout)
+  renderAt('/system/users', inLayout)
 
   await userEvent.click(await screen.findByRole('button', { name: 'Thu gọn' }))
 
@@ -84,6 +84,16 @@ it('shows 404 for unknown paths and goes back home', async () => {
   expect(await screen.findByRole('heading', { name: 'Tính năng này chưa có' })).toBeVisible()
 })
 
+it.each(['/me', '/contracts', '/master-data/customers', '/ai-assistant'])(
+  'says that %s is not ready yet',
+  async (path) => {
+    renderAt(path)
+
+    expect(await screen.findByRole('heading', { name: 'Tính năng này chưa có' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Về trang chủ' })).toBeVisible()
+  },
+)
+
 it('shows the landing page without the app menu', async () => {
   vi.stubGlobal('scrollTo', vi.fn<(x: number, y: number) => void>())
   renderAt('/landing')
@@ -103,7 +113,7 @@ it('opens the first admin page and lists only the allowed ones', async () => {
 })
 
 it('shows the forbidden page, without the menu, for an admin page that is not allowed', async () => {
-  renderAt('/admin/roles')
+  renderAt('/system/roles')
 
   expect(await screen.findByText('Không có quyền truy cập')).toBeVisible()
   expect(screen.queryByRole('link', { name: 'Tài khoản' })).not.toBeInTheDocument()

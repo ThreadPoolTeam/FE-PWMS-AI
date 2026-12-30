@@ -54,7 +54,7 @@ export function AppLayout() {
     label: t(label),
     group: t(group),
     alert:
-      path === '/admin/users' && locked > 0
+      path === '/system/users' && locked > 0
         ? { count: locked, label: t('menu.accounts.locked', { count: locked }) }
         : undefined,
   }))

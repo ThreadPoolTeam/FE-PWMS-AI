@@ -45,7 +45,7 @@ export function RecentEvents({ targetId }: { targetId: string }) {
         ))}
       </ol>
       {data.totalCount > SHOWN && (
-        <Link className={styles.all} to={`/admin/audit?target=${targetId}`}>
+        <Link className={styles.all} to={`/system/audit?target=${targetId}`}>
           {t('admin.audit.seeAll', { count: data.totalCount })}
           <ArrowRightOutlined aria-hidden />
         </Link>

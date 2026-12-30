@@ -121,14 +121,14 @@ function renderAt(path: string) {
 }
 
 it('asks the backend for exactly the chosen state', async () => {
-  renderAt('/admin/users?state=locked')
+  renderAt('/system/users?state=locked')
 
   expect(await screen.findByText('Lê Thu Hà', {}, WAIT)).toBeVisible()
   expect(asked).toContain('/users?isActive=true&isLocked=true&page=1&pageSize=25')
 })
 
 it('filters by several choices only when they are applied, and by state at once', async () => {
-  const router = renderAt('/admin/users')
+  const router = renderAt('/system/users')
   await userEvent.click(await screen.findByRole('button', { name: 'Bộ lọc' }, WAIT))
   const panel = within(await screen.findByRole('dialog', { name: 'Bộ lọc' }))
   await userEvent.click(panel.getByRole('checkbox', { name: 'Nhân viên kho' }))
@@ -160,7 +160,7 @@ it('filters by several choices only when they are applied, and by state at once'
 }, 15_000)
 
 it('asks for whole kinds and single actions together', async () => {
-  renderAt('/admin/audit?what=kind:ROLE&what=LOGIN&result=success&result=failure')
+  renderAt('/system/audit?what=kind:ROLE&what=LOGIN&result=success&result=failure')
   await waitFor(
     () => expect(asked).toContain('/audit-events?targetType=ROLE&action=LOGIN&page=1&pageSize=25'),
     WAIT,
@@ -169,7 +169,7 @@ it('asks for whole kinds and single actions together', async () => {
 })
 
 it('sorts by a heading, and the other way round on the second press', async () => {
-  const router = renderAt('/admin/users')
+  const router = renderAt('/system/users')
   await screen.findByText('Lê Thu Hà', {}, WAIT)
   const heading = screen.getByRole('button', { name: 'Họ tên' })
   await userEvent.click(heading)
@@ -183,17 +183,19 @@ it('sorts by a heading, and the other way round on the second press', async () =
 })
 
 it('finds a person from anywhere and opens the account', async () => {
-  const router = renderAt('/admin/security')
+  const router = renderAt('/system/security')
   await screen.findByRole('spinbutton', { name: 'Khóa trong' }, WAIT)
   await userEvent.keyboard('{Control>}k{/Control}')
   const dialog = within(await screen.findByRole('dialog'))
   await userEvent.type(dialog.getByRole('textbox'), 'thu ha')
   await userEvent.click(await dialog.findByRole('button', { name: /Lê Thu Hà/ }, WAIT))
-  expect(router.state.location.pathname + router.state.location.search).toBe('/admin/users?open=u1')
+  expect(router.state.location.pathname + router.state.location.search).toBe(
+    '/system/users?open=u1',
+  )
 }, 15_000)
 
 it('closes the filter without changing anything on Escape', async () => {
-  const router = renderAt('/admin/users')
+  const router = renderAt('/system/users')
   const open = await screen.findByRole('button', { name: 'Bộ lọc' }, WAIT)
   await userEvent.click(open)
   const panel = within(await screen.findByRole('dialog', { name: 'Bộ lọc' }))
@@ -206,7 +208,7 @@ it('closes the filter without changing anything on Escape', async () => {
 }, 15_000)
 
 it('suspends an account only with a reason', async () => {
-  renderAt('/admin/users')
+  renderAt('/system/users')
   await userEvent.click(await screen.findByText('Lê Thu Hà', {}, WAIT))
   await userEvent.click(await screen.findByRole('button', { name: 'Thao tác khác' }))
   await userEvent.click(await screen.findByRole('menuitem', { name: /Ngưng tài khoản/ }))
@@ -236,7 +238,7 @@ it('shows what the backend refused next to its field', async () => {
     status: 409,
     body: { code: 'DUPLICATE_VALUE', errors: { employeeCode: ['Mã nhân viên đã tồn tại'] } },
   }
-  renderAt('/admin/users')
+  renderAt('/system/users')
   await userEvent.click(await screen.findByRole('button', { name: 'Tạo tài khoản' }, WAIT))
   const form = within(await screen.findByRole('dialog'))
   await userEvent.type(form.getByLabelText('Họ tên'), 'Mai Trang')
@@ -251,7 +253,7 @@ it('shows what the backend refused next to its field', async () => {
 }, 15_000)
 
 it('saves permissions per changed role and keeps the administrator locked', async () => {
-  renderAt('/admin/roles')
+  renderAt('/system/roles')
   const cell = await screen.findByRole('checkbox', { name: 'Nhân viên kho: Tra cứu nhật ký' }, WAIT)
   expect(screen.getByRole('checkbox', { name: 'Quản trị viên: Quản lý tài khoản' })).toBeDisabled()
 
@@ -272,7 +274,7 @@ it('saves permissions per changed role and keeps the administrator locked', asyn
 })
 
 it('refuses settings out of range and shows before and after when saving', async () => {
-  renderAt('/admin/security')
+  renderAt('/system/security')
   const lockout = await screen.findByLabelText('Khóa trong', {}, WAIT)
   await userEvent.clear(lockout)
   await userEvent.type(lockout, '90')

@@ -1,9 +1,27 @@
 import { Outlet, type RouteObject } from 'react-router'
-import { ForbiddenPage, NotFoundPage, RouteErrorPage } from '@/app/status-pages/status-pages'
+import {
+  ForbiddenPage,
+  NotFoundPage,
+  NotReadyPage,
+  RouteErrorPage,
+} from '@/app/status-pages/status-pages'
 import { SessionWarning } from '@/features/account/session-warning'
 import { AppArea } from './app-area'
 import { HomePage } from './home-page'
 import { RequireLogin } from './require-login'
+
+/** Paths from `docs/systemmd/routes.md` without a page yet. Remove one when its first page is added. */
+const notReady = [
+  'me',
+  'master-data',
+  'layout',
+  'contracts',
+  'inventory',
+  'placement',
+  'reporting',
+  'ai-assistant',
+  'notifications',
+]
 
 export const routes: RouteObject[] = [
   {
@@ -35,30 +53,31 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <HomePage /> },
       { path: 'forbidden', element: <ForbiddenPage /> },
+      ...notReady.map((path) => ({ path: `${path}/*`, element: <NotReadyPage /> })),
       {
         element: <AppArea />,
         HydrateFallback: () => null,
         children: [
           {
-            path: 'admin/users',
+            path: 'system/users',
             lazy: async () => ({
               Component: (await import('@/features/admin/users/users-page')).UsersPage,
             }),
           },
           {
-            path: 'admin/roles',
+            path: 'system/roles',
             lazy: async () => ({
               Component: (await import('@/features/admin/roles/roles-page')).RolesPage,
             }),
           },
           {
-            path: 'admin/security',
+            path: 'system/security',
             lazy: async () => ({
               Component: (await import('@/features/admin/security/security-page')).SecurityPage,
             }),
           },
           {
-            path: 'admin/audit',
+            path: 'system/audit',
             lazy: async () => ({
               Component: (await import('@/features/admin/audit/audit-page')).AuditPage,
             }),

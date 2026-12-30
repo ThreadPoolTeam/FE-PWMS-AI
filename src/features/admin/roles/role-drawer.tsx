@@ -129,7 +129,7 @@ function Details({ role }: { role: Role }) {
                 {
                   label: t('admin.roles.holders'),
                   value: (
-                    <Link className={styles.link} to={`/admin/users?role=${role.id}`}>
+                    <Link className={styles.link} to={`/system/users?role=${role.id}`}>
                       {t('admin.users.count', { count: holders.totalCount })}
                       <ArrowRightOutlined aria-hidden />
                     </Link>

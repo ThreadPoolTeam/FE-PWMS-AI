@@ -14,28 +14,28 @@ type Section = {
 /** Pages of the app, in menu order. The menu and the access check both read this list. */
 export const sections: Section[] = [
   {
-    path: '/admin/users',
+    path: '/system/users',
     permission: 'USER_MANAGE',
     icon: <UserOutlined />,
     label: 'menu.users',
     group: 'menu.people',
   },
   {
-    path: '/admin/roles',
+    path: '/system/roles',
     permission: 'ROLE_MANAGE',
     icon: <TeamOutlined />,
     label: 'menu.roles',
     group: 'menu.people',
   },
   {
-    path: '/admin/security',
+    path: '/system/security',
     permission: 'CONFIG_MANAGE',
     icon: <SettingOutlined />,
     label: 'menu.security',
     group: 'menu.system',
   },
   {
-    path: '/admin/audit',
+    path: '/system/audit',
     permission: 'AUDIT_VIEW',
     icon: <HistoryOutlined />,
     label: 'menu.audit',

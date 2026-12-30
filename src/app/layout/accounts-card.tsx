@@ -13,7 +13,7 @@ export function AccountsCard({ summary }: { summary: UserSummary }) {
   // One person who cannot log in still leaves a gap.
   const filled = active === total ? SQUARES : Math.floor((active / total) * SQUARES)
   return (
-    <Link to="/admin/users" className={styles.card}>
+    <Link to="/system/users" className={styles.card}>
       <span>
         {t('menu.accounts.title')}
         <b>

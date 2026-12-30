@@ -44,7 +44,7 @@ export function QuickSearch({ open, onClose, pages }: QuickSearchProps) {
         typed.trim() && search && people
           ? people.items.map((user) => ({
               key: user.id,
-              path: `/admin/users?open=${user.id}`,
+              path: `/system/users?open=${user.id}`,
               icon: <Avatar name={user.fullName} userId={user.hasAvatar ? user.id : undefined} />,
               label: user.fullName,
               note: `${user.employeeCode}, ${user.department}`,
