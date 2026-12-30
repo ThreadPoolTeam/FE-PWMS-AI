@@ -4,7 +4,6 @@
 
 - Tên file: `<yyyy-mm-dd>-<tên GitHub>-<chủ đề>.md`. Chủ đề bằng tiếng Anh, kebab-case.
 - Tối đa khoảng 30 dòng. Ghi kết quả thật, không chép lại kế hoạch hay liệt kê từng file.
-- Sửa lại đúng việc đó, như sửa theo review, thì cập nhật nhật ký cũ. Tính năng mới thì PR mới và nhật ký mới.
 - Không sửa nhật ký của PR khác hay của người khác. Review mà có sửa code thì người review ghi nhật ký riêng.
 - Không lập danh sách nhật ký ở đây, vì file chung sẽ gây conflict.
 
