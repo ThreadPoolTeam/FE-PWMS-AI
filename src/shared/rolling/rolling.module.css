@@ -1,0 +1,48 @@
+.rolling {
+  position: relative;
+  display: inline-block;
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.shown {
+  display: inline-flex;
+  vertical-align: top;
+  white-space: pre;
+}
+
+.shown i {
+  position: relative;
+  height: 1lh;
+  overflow: hidden;
+  font-style: normal;
+}
+
+/* The digit itself is there for its width only. */
+.shown i > span {
+  visibility: hidden;
+}
+
+.shown i::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  text-align: left;
+  white-space: pre;
+  content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9';
+  transform: translateY(calc(var(--digit) * -1lh));
+  transition: transform 0.5s var(--pw-ease);
+}
+
+/* Rolls up from zero when it first appears. */
+@starting-style {
+  .shown i::before {
+    transform: translateY(0);
+  }
+}

@@ -44,6 +44,7 @@
   height: 7px;
   background: var(--pw-soft-strong);
   border-radius: 2.5px;
+  transition: background-color var(--pw-fade);
 }
 
 .squares i[data-on='true'] {

@@ -1,0 +1,41 @@
+.tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1.5px var(--pw-ink-muted);
+  transition:
+    background-color 0.32s var(--pw-ease),
+    box-shadow 0.2s,
+    transform 0.35s var(--pw-spring);
+}
+
+.tick path {
+  fill: none;
+  stroke: var(--pw-card);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.28s 0.08s var(--pw-ease);
+}
+
+.tick[data-on='true'] {
+  background: var(--pw-ink);
+  box-shadow: none;
+}
+
+.tick[data-on='true'] path {
+  stroke-dashoffset: 0;
+}
+
+label:hover > .tick {
+  transform: scale(1.1);
+}
+
+label:active > .tick {
+  transform: scale(0.84);
+}

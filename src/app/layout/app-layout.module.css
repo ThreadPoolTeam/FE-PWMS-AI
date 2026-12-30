@@ -72,6 +72,7 @@
   height: 20px;
   padding: 0 5px;
   margin-left: auto;
+  line-height: 20px;
   font-size: 12px;
   font-weight: 600;
   color: var(--pw-card);
@@ -114,6 +115,7 @@
   overflow: hidden;
   font-size: 12px;
   color: var(--pw-ink-muted);
+  text-transform: capitalize;
   white-space: nowrap;
   transition: opacity 0.2s;
 }
@@ -138,8 +140,8 @@
   white-space: nowrap;
   border-radius: 10px;
   transition:
-    color 0.2s,
-    background-color 0.15s;
+    color var(--pw-fade),
+    background-color var(--pw-fade);
 }
 
 .item {
@@ -147,6 +149,7 @@
   isolation: isolate;
   overflow: hidden;
   color: var(--pw-ink-secondary);
+  text-transform: capitalize;
 }
 
 .item::before {
@@ -156,23 +159,11 @@
   content: '';
   background: var(--pw-ink);
   opacity: 0;
-  transition: opacity 0.16s;
+  transition: opacity var(--pw-fade);
 }
 
 .item[aria-current]::before {
   opacity: 1;
-  transition: none;
-  animation: bloom 0.34s var(--pw-ease);
-}
-
-@keyframes bloom {
-  from {
-    clip-path: circle(0 at var(--x, 20px) var(--y, 50%));
-  }
-
-  to {
-    clip-path: circle(240px at var(--x, 20px) var(--y, 50%));
-  }
 }
 
 .item:hover {
@@ -189,14 +180,6 @@
   font-size: 16px;
 }
 
-.item :global(.anticon) {
-  transition: transform 0.35s var(--pw-spring);
-}
-
-.item:active :global(.anticon) {
-  transform: scale(0.8);
-}
-
 .item:focus-visible,
 .toggle:focus-visible {
   outline: 2px solid var(--pw-ink);
@@ -210,8 +193,8 @@
 
 .toggle {
   font: inherit;
-  font-size: 13px;
   color: var(--pw-ink-muted);
+  text-transform: capitalize;
   cursor: pointer;
   background: none;
   border: 0;
@@ -264,7 +247,12 @@
   border-bottom: 1px solid var(--pw-border);
 }
 
+.find .label {
+  text-transform: capitalize;
+}
+
 .crumbs {
+  text-transform: capitalize;
   display: flex;
   flex: 1;
   gap: 9px;
@@ -375,6 +363,5 @@
   .shell *,
   .item::before {
     transition: none;
-    animation: none;
   }
 }

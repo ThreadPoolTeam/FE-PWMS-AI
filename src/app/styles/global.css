@@ -3,6 +3,8 @@
   color-scheme: light;
   --pw-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pw-spring: cubic-bezier(0.34, 1.5, 0.5, 1);
+  /* The chosen item of a vertical list fades in while the old one fades out. */
+  --pw-fade: 0.28s ease;
 }
 
 /* Ant Design has no token for body weight or figure style. */

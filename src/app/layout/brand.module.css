@@ -62,6 +62,7 @@
 .words small {
   font-size: 12px;
   line-height: 1.35;
+  text-transform: capitalize;
   color: var(--pw-ink-muted);
 }
 

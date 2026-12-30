@@ -1,6 +1,6 @@
 import { DoubleLeftOutlined, SearchOutlined } from '@ant-design/icons'
 import { Tooltip } from 'antd'
-import { Fragment, type MouseEvent, type ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router'
 import styles from './app-layout.module.css'
@@ -26,14 +26,6 @@ type SidebarProps = {
   extra?: ReactNode
   /** Shown at the very bottom. */
   footer: ReactNode
-}
-
-/** The black background spreads from where the item was pressed. */
-function markPressPoint(event: MouseEvent<HTMLElement>) {
-  if (event.detail === 0) return // Keyboard: keep the default point.
-  const box = event.currentTarget.getBoundingClientRect()
-  event.currentTarget.style.setProperty('--x', `${event.clientX - box.left}px`)
-  event.currentTarget.style.setProperty('--y', `${event.clientY - box.top}px`)
 }
 
 export function Sidebar(props: SidebarProps) {
@@ -69,10 +61,7 @@ export function Sidebar(props: SidebarProps) {
                 to={path}
                 className={styles.item}
                 aria-current={pathname === path ? 'page' : undefined}
-                onClick={(event) => {
-                  markPressPoint(event)
-                  onNavigate()
-                }}
+                onClick={onNavigate}
               >
                 <span aria-hidden>{icon}</span>
                 <span className={styles.label}>{label}</span>

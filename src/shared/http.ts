@@ -157,11 +157,15 @@ export function httpFile(path: string): Promise<Blob> {
   return http<Blob>(path, { file: true })
 }
 
-/** `?a=1&b=2`, leaving out what is empty. */
-export function toQuery(values: Record<string, string | number | boolean | undefined>): string {
+type QueryValue = string | number | boolean | undefined
+
+/** `?a=1&b=2&b=3`, leaving out what is empty. */
+export function toQuery(values: Record<string, QueryValue | string[]>): string {
   const query = new URLSearchParams()
   for (const [name, value] of Object.entries(values)) {
-    if (value !== undefined && value !== '') query.set(name, String(value))
+    for (const one of [value].flat()) {
+      if (one !== undefined && one !== '') query.append(name, String(one))
+    }
   }
   const text = query.toString()
   return text && `?${text}`
