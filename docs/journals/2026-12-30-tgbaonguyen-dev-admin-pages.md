@@ -2,7 +2,7 @@
 
 - **Người làm:** tgbaonguyen-dev
 - **Chức năng:** admin
-- **PR:** chưa mở
+- **PR:** #5
 
 ## Đã làm
 
