@@ -1,23 +1,39 @@
-import type { RouteObject } from 'react-router'
-import { HomePage } from '@/features/home/home-page'
-import { AppLayout } from './app-layout'
-import { ForbiddenPage, NotFoundPage, RouteErrorPage } from './status-pages'
+import { Outlet, type RouteObject } from 'react-router'
+import { ForbiddenPage, NotFoundPage, RouteErrorPage } from '@/app/status-pages/status-pages'
+import { HomePage } from './home-page'
+import { RequireLogin } from './require-login'
 
 export const routes: RouteObject[] = [
   {
-    path: '/',
-    element: <AppLayout />,
     errorElement: <RouteErrorPage />,
+    // Loaded on demand, so its pictures and motion never slow down the app itself.
+    lazy: async () => ({
+      Component: (await import('@/features/landing/landing-page')).LandingPage,
+    }),
+    HydrateFallback: () => null,
     children: [
+      { path: 'landing', element: null },
       {
-        // Keeps the menu visible when a single page crashes.
-        errorElement: <RouteErrorPage />,
-        children: [
-          { index: true, element: <HomePage /> },
-          { path: 'forbidden', element: <ForbiddenPage /> },
-          { path: '*', element: <NotFoundPage /> },
-        ],
+        // A dialog over the landing page.
+        path: 'login',
+        lazy: async () => ({
+          Component: (await import('@/features/account/login/login-dialog')).LoginDialog,
+        }),
       },
     ],
   },
+  {
+    element: (
+      <RequireLogin>
+        <Outlet />
+      </RequireLogin>
+    ),
+    errorElement: <RouteErrorPage />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'forbidden', element: <ForbiddenPage /> },
+    ],
+  },
+  // Error pages fill the screen, so none of them sits inside AppLayout. The first real page brings AppLayout in.
+  { path: '*', element: <NotFoundPage /> },
 ]

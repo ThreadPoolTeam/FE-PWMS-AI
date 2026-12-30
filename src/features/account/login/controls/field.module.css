@@ -1,0 +1,144 @@
+.field {
+  display: grid;
+  text-align: left;
+}
+
+.field label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.field[data-wrong='true'] label {
+  color: var(--pw-red-text);
+}
+
+.field .input {
+  position: relative;
+  height: 48px;
+}
+
+.field[data-wrong='true'] .input {
+  animation: shake 0.42s;
+}
+
+@keyframes shake {
+  20% {
+    transform: translateX(-8px);
+  }
+
+  40% {
+    transform: translateX(7px);
+  }
+
+  60% {
+    transform: translateX(-4px);
+  }
+
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+.input :global(.ant-input-prefix) {
+  margin-inline-end: 10px;
+  color: var(--pw-ink-muted);
+  transition: color 0.2s;
+}
+
+.input :global(.ant-input-prefix) > :global(.anticon) {
+  margin: 0;
+  transition: transform 0.35s var(--pw-spring);
+}
+
+.input:focus-within :global(.ant-input-prefix) {
+  color: var(--pw-ink);
+}
+
+.input:focus-within :global(.ant-input-prefix) > :global(.anticon) {
+  transform: scale(1.14);
+}
+
+.field[data-wrong='true'] .input :global(.ant-input-prefix) {
+  color: var(--pw-red);
+}
+
+/* TypedText draws the characters, so both must place them at the same distance. */
+.input input,
+.input :global(.ant-input-prefix) {
+  font-kerning: none;
+  font-variant-ligatures: none;
+}
+
+.input input[type='password'],
+.input:has(input[type='password']) :global(.ant-input-prefix) {
+  letter-spacing: 3px;
+}
+
+/* Firefox shows its own text: its password dots are wider and would not line up with the copy. */
+@supports (-moz-appearance: none) {
+  .input [data-masked] {
+    display: none;
+  }
+}
+
+@supports not (-moz-appearance: none) {
+  .input:not([data-overflow='true']) input:not(:autofill) {
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.input[data-overflow='true'] [data-masked],
+.input:has(input:autofill) [data-masked] {
+  visibility: hidden;
+}
+
+.eye {
+  margin-right: -6px;
+}
+
+/* Opens and closes smoothly, so the button below never jumps. */
+.noteSpace {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s var(--pw-ease),
+    opacity 0.2s,
+    visibility 0.3s;
+}
+
+.noteSpace[data-open='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.note {
+  min-height: 0;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--pw-ink-muted);
+}
+
+.note > span {
+  display: block;
+  padding-top: 6px;
+}
+
+.note[data-error='true'] {
+  color: var(--pw-red-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field[data-wrong='true'] .input {
+    animation: none;
+  }
+
+  .noteSpace,
+  .input :global(.ant-input-prefix) > :global(.anticon) {
+    transition: none;
+  }
+}

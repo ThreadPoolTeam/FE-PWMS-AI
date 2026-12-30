@@ -1,0 +1,138 @@
+.code {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 58px;
+  margin-top: 26px;
+}
+
+.code input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: text;
+  opacity: 0;
+}
+
+.box {
+  display: grid;
+  flex: 1 1 0;
+  max-width: 56px;
+  place-items: center;
+  min-width: 0;
+  height: 56px;
+  font-size: 22px;
+  font-weight: 600;
+  background: var(--pw-soft);
+  border-radius: 15px;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.5s var(--pw-ease),
+    opacity 0.35s;
+}
+
+/* A gap in the middle makes six digits easier to read. */
+.box:nth-child(4) {
+  margin-left: 12px;
+}
+
+.box > span {
+  animation: digit 0.32s var(--pw-spring);
+}
+
+@keyframes digit {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.7);
+  }
+}
+
+.box[data-current='true'] {
+  background: var(--pw-card);
+  box-shadow:
+    0 0 0 1.5px var(--pw-ink),
+    0 0 0 5px rgb(23 23 26 / 7%);
+}
+
+.box[data-current='true']::after {
+  width: 1.5px;
+  height: 22px;
+  content: '';
+  background: var(--pw-ink);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.code[data-state='wrong'] {
+  animation: shake 0.42s;
+}
+
+.code[data-state='wrong'] .box {
+  color: var(--pw-red-text);
+  background: var(--pw-red-bg);
+}
+
+@keyframes shake {
+  20% {
+    transform: translateX(-9px);
+  }
+
+  40% {
+    transform: translateX(8px);
+  }
+
+  60% {
+    transform: translateX(-5px);
+  }
+
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.code[data-state='right'] .box {
+  opacity: 0;
+  transform: translateX(calc(var(--from-center) * 52px)) scale(0.6);
+}
+
+.done {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px 0 14px;
+  font-weight: 600;
+  color: var(--pw-card);
+  pointer-events: none;
+  background: var(--pw-ink);
+  border-radius: 22px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.45s 0.12s,
+    transform 0.45s 0.12s var(--pw-spring);
+}
+
+.code[data-state='right'] .done {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code,
+  .code *,
+  .code *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

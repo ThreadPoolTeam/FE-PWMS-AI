@@ -1,0 +1,51 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
+import { beforeEach, expect, it, vi } from 'vitest'
+import '@/shared/i18n'
+import { LandingPage } from './landing-page'
+
+const scrollTo = vi.fn<(x: number, y: number) => void>()
+
+beforeEach(() => {
+  scrollTo.mockClear()
+  vi.stubGlobal('scrollTo', scrollTo)
+})
+
+const renderPage = () =>
+  render(
+    <MemoryRouter>
+      <LandingPage />
+    </MemoryRouter>,
+  )
+
+it('introduces the product and links to the login page', () => {
+  renderPage()
+
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Quản lý kho cho cảng biển')
+  for (const link of screen.getAllByRole('link', { name: 'Đăng nhập' })) {
+    expect(link).toHaveAttribute('href', '/login')
+  }
+  expect(document.title).toBe('2TY, phần mềm quản lý kho cho cảng biển')
+})
+
+it('has a target on the page for every link in the header and the footer', () => {
+  const { container } = renderPage()
+
+  const links = [...container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
+  expect(links.length).toBeGreaterThan(8)
+  for (const link of links) {
+    expect(document.getElementById(link.hash.slice(1))).toBeInTheDocument()
+  }
+})
+
+it('opens the matching answer from the footer and moves focus to it', async () => {
+  renderPage()
+  const footer = within(screen.getByRole('contentinfo'))
+
+  await userEvent.click(footer.getByRole('link', { name: 'Cách có tài khoản' }))
+
+  const answer = document.getElementById('faq-account')
+  expect(answer).toHaveAttribute('open')
+  expect(answer).toHaveFocus()
+})

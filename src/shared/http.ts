@@ -43,7 +43,7 @@ export function resetCsrfToken(): void {
 /** Fetches the token once and shares it between concurrent writes. */
 function getCsrfToken(): Promise<string> {
   if (!csrfToken) {
-    const pending = http<{ requestToken: string }>('/auth/antiforgery').then(
+    const pending = send<{ requestToken: string }>('/auth/antiforgery').then(
       (response) => response.requestToken,
     )
     csrfToken = pending
@@ -64,8 +64,7 @@ async function readProblem(response: Response): Promise<ProblemDetails> {
   }
 }
 
-/** Calls the backend with the session cookie, and a CSRF token on writes. Throws ApiError. */
-export async function http<T>(path: string, options: HttpOptions = {}): Promise<T> {
+async function send<T>(path: string, options: HttpOptions = {}): Promise<T> {
   const { method = 'GET', body, headers: extraHeaders, signal } = options
   const headers = new Headers(extraHeaders)
   headers.set('Accept', 'application/json')
@@ -97,4 +96,56 @@ export async function http<T>(path: string, options: HttpOptions = {}): Promise<
   }
   if (response.status === 204) return undefined as T
   return (await response.json()) as T
+}
+
+/** How long another tab needs to store the cookies it has just renewed. */
+const OTHER_TAB_MS = 300
+
+let refreshing: Promise<boolean> | null = null
+
+async function renewSession(): Promise<boolean> {
+  // The old token belongs to the expired session and would be refused.
+  resetCsrfToken()
+  try {
+    await send<void>('/auth/refresh', { method: 'POST' })
+    return true
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error
+    if (error.problem.code === 'REFRESH_ALREADY_ROTATED') {
+      await new Promise((resolve) => setTimeout(resolve, OTHER_TAB_MS))
+      return true
+    }
+    if (error.status === 401) return false
+    throw error
+  } finally {
+    resetCsrfToken()
+  }
+}
+
+/** Shared by all waiting requests, because using a refresh token twice ends the session. */
+function refreshSession(): Promise<boolean> {
+  refreshing ??= renewSession().finally(() => {
+    refreshing = null
+  })
+  return refreshing
+}
+
+/**
+ * Calls the backend with the session cookie, and a CSRF token on writes. Throws ApiError.
+ *
+ * The access cookie lasts a few minutes. When it has expired this renews it and sends the request
+ * once more. That is safe for writes too: the backend refused the first one before handling it.
+ */
+export async function http<T>(path: string, options: HttpOptions = {}): Promise<T> {
+  try {
+    return await send<T>(path, options)
+  } catch (error) {
+    const code = error instanceof ApiError ? error.problem.code : undefined
+    const expired = code === 'UNAUTHENTICATED'
+    if (!expired && code !== 'ANTIFORGERY_FAILED') throw error
+
+    const renewed = await refreshSession()
+    if (expired && !renewed) throw error
+    return send<T>(path, options)
+  }
 }

@@ -1,0 +1,77 @@
+.cargo {
+  overflow: hidden;
+  padding: var(--section-y) var(--gutter) clamp(64px, 10vh, 160px);
+  background: var(--pw-soft);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: 14px var(--gutter);
+  align-items: end;
+}
+
+.head p {
+  max-width: 30em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 1.6vw, 44px);
+  margin-top: clamp(12px, 3vh, 50px);
+}
+
+/* Pictures have wide empty edges, so they reach past their column. */
+.picture {
+  position: relative;
+  width: 166%;
+  margin-left: -33%;
+  pointer-events: none;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.picture [data-load] {
+  position: relative;
+  will-change: transform;
+}
+
+.picture [data-shadow] {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 78%;
+}
+
+.grid figcaption {
+  position: relative;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--pw-ink);
+}
+
+.grid h3 {
+  font-size: clamp(18px, 1.4vw, 36px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+
+.grid figcaption p {
+  font-size: clamp(14px, 0.92vw, 23px);
+  line-height: 1.5;
+}
+
+@media (max-width: 820px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 30px;
+  }
+}

@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState, type RefObject } from 'react'
+import type { SceneFrame, WarehouseScene } from '@/shared/warehouse-map/scene/warehouse-scene'
 import type { MapProps } from './types'
-import type { SceneFrame, WarehouseScene } from './warehouse-scene'
 
 type SceneInputs = MapProps & {
   focusedId?: string
@@ -34,7 +34,7 @@ export function useWarehouseScene(inputs: SceneInputs) {
     const start = async () => {
       // Three.js is large, so it is downloaded only when a map is shown.
       const [{ WarehouseScene }] = await Promise.all([
-        import('./warehouse-scene'),
+        import('@/shared/warehouse-map/scene/warehouse-scene'),
         document.fonts.load('600 64px "Be Vietnam Pro"', 'Khu 084ế'),
       ])
       if (cancelled || !canvas) return

@@ -1,0 +1,80 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 76px 48px 24px;
+}
+
+/* Each part of a new step slides in a moment after the one above it. */
+.body > *,
+.footer {
+  animation: enter 0.45s var(--pw-ease) backwards;
+}
+
+.body > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.body > :nth-child(n + 3) {
+  animation-delay: 0.1s;
+}
+
+.footer {
+  animation-delay: 0.15s;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.description {
+  margin: 6px 0 0;
+  color: var(--pw-ink-secondary);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.description strong {
+  color: var(--pw-ink);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--pw-ink-secondary);
+}
+
+@media (width <= 900px) {
+  .card {
+    gap: 8px;
+    padding: 28px 24px 14px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body > *,
+  .footer {
+    animation: none;
+  }
+}

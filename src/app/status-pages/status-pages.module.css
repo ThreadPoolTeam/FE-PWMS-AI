@@ -1,0 +1,139 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 32px;
+  min-height: 100dvh;
+  padding: 24px;
+  overflow: clip;
+  background: var(--pw-page);
+}
+
+/* An even dotted canvas, the same as under the warehouse map. */
+.page::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: radial-gradient(circle, var(--pw-map-grid) 1.1px, transparent 1.5px) 50% 50% / 24px
+    24px;
+}
+
+.message {
+  display: grid;
+  gap: clamp(32px, 7vh, 76px);
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.number {
+  --status-unit: min(0.31vh, 3.2px);
+
+  display: grid;
+  justify-items: center;
+  width: 88%;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 460px;
+  margin: 10px auto 0;
+  font-size: 16px;
+  color: var(--pw-ink-secondary);
+  text-wrap: balance;
+}
+
+.corner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  width: min(340px, 100%);
+  padding: 8px 16px 16px;
+  background: var(--pw-card);
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px var(--pw-border),
+    0 16px 34px -22px rgb(23 23 26 / 30%);
+}
+
+.facts {
+  margin: 0;
+  font-size: 13px;
+}
+
+.facts div {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+}
+
+.facts dt {
+  flex: none;
+  color: var(--pw-ink-muted);
+}
+
+.facts dd {
+  min-width: 0;
+  margin: 0;
+  font-weight: 600;
+}
+
+.facts :global(.ant-typography) {
+  max-width: 100%;
+  font-size: inherit;
+}
+
+.facts :global(.ant-typography-copy) {
+  color: var(--pw-ink-secondary);
+}
+
+/* The main button has its own row, the others share the next one. */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.buttons > * {
+  flex: 1 1 0;
+}
+
+.buttons > :first-child:nth-last-child(3) {
+  flex-basis: 100%;
+}
+
+/* Wide enough for the corner to stand beside the message, which then sits in the exact middle. */
+@media (width >= 1200px) {
+  .page {
+    grid-template-rows: 1fr;
+  }
+
+  .corner {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+  }
+}
+
+@media (width <= 640px) {
+  .page {
+    padding: 16px;
+  }
+
+  .corner {
+    width: 100%;
+  }
+}

@@ -4,7 +4,7 @@ Hình dáng, màu và cách phản hồi theo [design.md](design.md), bắt bu�
 
 - Dựng bằng component của Ant Design, chỉnh cho giống thư viện mẫu. Chỉ tự viết khi component có trong thư viện mẫu mà Ant Design không có. Không thêm thư viện giao diện khác.
 - Màu, cỡ chữ, bo góc nằm ở `src/app/theme.ts`, không ghi cứng mã màu trong component. Cần màu trong code thì lấy qua `theme.useToken()` của Ant Design, trong file CSS thì dùng biến `--pw-*` sinh từ `palette`.
-- Font nằm sẵn trong `src/app/fonts/`, không nạp từ mạng ngoài. `src/app/global.css` và `src/app/controls.css` chỉ chứa thứ Ant Design không có token. Component tự viết dùng CSS Modules đặt cạnh nó.
+- Font nằm sẵn trong `src/app/styles/fonts/`, không nạp từ mạng ngoài. `src/app/styles/global.css` và `src/app/styles/controls.css` chỉ chứa thứ Ant Design không có token. Component tự viết dùng CSS Modules đặt cạnh nó.
 - Mọi chữ hiển thị lấy qua `t()`, không viết thẳng trong component.
 - Ngày giờ hiển thị bằng `formatDateTime()`, luôn theo giờ của kho.
 - Báo kết quả một việc bằng `useToast()` trong `src/shared/toast/`, không dùng `message` hay `notification` của Ant Design. Có `ApiError` thì truyền vào `error` để tự lấy mã status và mã yêu cầu.

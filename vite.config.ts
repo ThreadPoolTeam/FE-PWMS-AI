@@ -14,7 +14,11 @@ export default defineConfig(({ mode }) => {
     server: {
       proxy: {
         // Same-origin in dev, so the backend session cookie works without CORS.
-        '/api': { target: env.API_PROXY_TARGET || 'http://localhost:5000' },
+        '/api': {
+          target: env.API_PROXY_TARGET || 'https://localhost:7080',
+          // Node does not trust the .NET development certificate. Only this dev proxy is affected.
+          secure: false,
+        },
       },
     },
     test: {

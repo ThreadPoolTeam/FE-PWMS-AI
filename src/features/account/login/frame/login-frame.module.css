@@ -1,0 +1,109 @@
+.dialog {
+  max-width: calc(100vw - 24px);
+}
+
+.dialog .container {
+  padding: 0;
+  /* Not `hidden`, which the browser may still scroll to a focused field, up into the red circle. */
+  overflow: clip;
+}
+
+/* Each step has its own visible heading. This one only names the dialog. */
+.name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Doubled to win over Ant Design's own darker color. */
+.mask.mask {
+  background: rgb(23 23 26 / 34%);
+  backdrop-filter: blur(5px);
+}
+
+.columns {
+  --move: 1s cubic-bezier(0.65, 0, 0.35, 1);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 600px;
+}
+
+/* Isolated, because Ant Design lifts a focused field above the red. */
+.form {
+  isolation: isolate;
+  display: grid;
+  grid-row: 1;
+  min-width: 0;
+  transition: opacity 0.35s;
+}
+
+.form[data-entering='true'] {
+  opacity: 0;
+}
+
+.form[data-side='right'] {
+  grid-column: 2;
+}
+
+.dialog:has([data-red='right']) .close {
+  color: var(--pw-card);
+  transition:
+    color 0.2s 0.4s,
+    background-color 0.2s;
+}
+
+/* The gray of Ant Design would hide the white cross. */
+.dialog:has([data-red='right']) .close:hover {
+  background: rgb(255 255 255 / 18%);
+}
+
+/* The red lies above the form, then below it. */
+@media (width <= 820px) {
+  .dialog {
+    max-width: min(460px, calc(100vw - 24px));
+  }
+
+  .columns {
+    --band: 132px;
+
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 600px;
+  }
+
+  .form[data-side] {
+    grid-column: 1;
+    padding-top: var(--band);
+  }
+
+  .form[data-side='left'] {
+    padding-top: 0;
+    padding-bottom: var(--band);
+  }
+
+  .dialog:has([data-red='left']) .close {
+    color: var(--pw-card);
+  }
+
+  .dialog:has([data-red='left']) .close:hover {
+    background: rgb(255 255 255 / 18%);
+  }
+
+  .dialog:has([data-red='right']) .close {
+    color: var(--pw-ink-secondary);
+  }
+
+  .dialog:has([data-red='right']) .close:hover {
+    background: var(--pw-soft-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form {
+    transition: none;
+  }
+}

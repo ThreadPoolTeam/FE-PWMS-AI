@@ -1,0 +1,36 @@
+.button {
+  min-height: 44px;
+  padding: 0 10px;
+  margin: 0 -10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--pw-ink);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  transition:
+    color 0.16s,
+    background-color 0.16s,
+    transform 0.18s var(--pw-ease);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--pw-ink);
+}
+
+.button:disabled {
+  color: var(--pw-disabled-text);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    color: var(--pw-red-text);
+    background: var(--pw-soft);
+  }
+}

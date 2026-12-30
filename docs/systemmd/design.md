@@ -49,7 +49,8 @@ Hiện đại, tinh gọn, bo tròn nhẹ: hơi mềm nhưng vẫn chắc. Trôn
 - Dấu ấn riêng là **ô vuông nhỏ bo góc**: chấm trạng thái, loader, đếm giờ, đếm kiện. Không dùng chấm tròn.
 - Icon chỉ lấy từ `@ant-design/icons` kiểu Outlined. Riêng mũi tên mở, thu gọn, chuyển trang, hoàn tác dùng nét tròn đầu như ở `#icon`. Loại hàng không có icon.
 - Chuyển động ngắn, chỉ để đáp lại thao tác, và chỗ nào bấm được cũng phải có. Chỉ phần thay đổi mới động, không dựng lại cả khối. Tôn trọng `prefers-reduced-motion`.
-- Chữ ngắn, bắt đầu bằng động từ, viết hoa chữ đầu câu. Không IN HOA cả nhãn, không dấu chấm than, không gạch dài, không dấu chấm giữa dòng.
+- Thanh cuộn của trang ẩn đi, rê chuột sát mép phải mới trượt ra: xám khi hiện, đen khi rê vào, đỏ khi kéo. Dùng chung `PageScrollbar`, đã gắn sẵn trong `app.tsx`.
+- Chữ ngắn, bắt đầu bằng động từ, viết hoa chữ đầu câu. Không IN HOA cả nhãn, không dấu chấm than, không gạch dài, không dấu chấm giữa dòng. Tiêu đề, mô tả ngắn, nhãn và thông báo không có dấu chấm ở cuối.
 
 ### Màu
 
@@ -95,6 +96,36 @@ Ant Design tô mục đang chọn bằng `colorPrimary`. Ở đây mục đang c
 | Quản trị                        | `phan-quyen`, `ma-tran`, `dich-vu`, `tac-vu`                                                               |
 | Trợ lý AI                       | `chat`, `khai-bao`                                                                                         |
 | Mọi trang có tải dữ liệu        | `skeleton` khi tải lần đầu, `trong-loi` khi trống hoặc lỗi, `dai-bao` khi mất kết nối, `toast` báo kết quả |
+
+## Trang giới thiệu
+
+`/landing` là ngoại lệ được Camellya duyệt. Trang này có nút, cỡ chữ và chuyển động riêng, nằm trong `src/features/landing/`. Không dùng chúng ở trang khác, và không lấy trang này làm mẫu cho màn hình trong ứng dụng.
+
+- Vẫn theo màu trong `theme.ts` và font Be Vietnam Pro.
+- Rê vào nút thì màu thứ hai dâng từ dưới lên phủ kín nút trong 600ms, chữ đứng yên và luôn màu trắng. Phủ xong thì đổi luôn màu nền bên dưới để không lộ viền màu cũ.
+- Chuyển động đi theo vị trí cuộn, cuộn ngược thì chạy ngược. Mọi chuyển động đăng ký qua `motion/stage.ts`, không tự gọi `requestAnimationFrame`, để trang đứng yên thì không tốn CPU.
+- Không thêm khách hàng, số liệu, giá hay thông tin liên hệ chưa có thật.
+
+## Đăng nhập
+
+`/login` cũng được Camellya duyệt riêng. Đây là hộp thoại mở đè lên trang giới thiệu, nằm trong `src/features/account/login/`.
+
+- Không dùng ảnh. Nền đỏ là một hình tròn rất lớn, chỉ lộ một phần. Đăng nhập thì đỏ nằm bên trái, form bên phải. Sang quên mật khẩu hoặc xác thực email thì đỏ trượt qua phải trong 1 giây, form đổi lúc đỏ đang phủ kín. Màn hẹp thì đỏ nằm trên, trượt xuống dưới.
+- Trên nền đỏ chỉ có tên 2TY cỡ lớn và một câu ngắn, trượt cùng mảng đỏ. Không đặt nút hay việc phụ như quên mật khẩu lên đó, chúng nằm trong form. Nút đóng nằm trên đỏ thì dấu trắng, rê vào có nền trắng mờ.
+- Ô nhập, nút, OTP theo `o-nhap`, `mat-khau`, `otp`, `nut`. Từng ký tự hiện dần và nhích lên 3px trong 240ms, ô đứng yên, mật khẩu hiện bằng ô vuông nhỏ.
+- Sai thì ô lắc một nhịp, viền đỏ, lời nhắc mở ra dưới ô mà không làm nút nhảy chỗ.
+- Đang chờ máy chủ thì mép đỏ trắng khẽ sóng. Sai thì lặng lại thành hai màu tách bạch. Đăng nhập được thì hai màu xoáy vào nhau, tan thành nền trắng, tên 2TY hiện ra rồi vào ứng dụng. Không phủ đỏ cả hộp. Phần này nằm trong `red-side/`, máy không có WebGL hoặc tắt chuyển động thì đỏ chỉ mờ đi.
+- Tiêu đề mọi bước nằm cùng một độ cao, việc phụ nằm sát đáy.
+- Nút chữ không gạch chân, rê vào thì có nền xám nhạt.
+
+## Trang lỗi
+
+Mọi mã dùng chung `StatusPage` trong `src/app/status-pages/status-pages.tsx`.
+
+- Con số tự diễn, tiêu đề và một câu giải thích nằm chính giữa màn hình. Nền là canvas chấm mờ, rải đều cả trang. Không có đường kẻ trang trí trên nền, quanh con số hay trong thẻ ở góc.
+- Mã lỗi, đường dẫn, mã yêu cầu và tất cả các nút nằm trong một thẻ cố định ở góc dưới bên trái. Không đặt nút hay mã ở chỗ khác. Góc phải để cho toast. Màn hẹp thì thẻ nằm dưới cùng.
+- Chỉ đặt nút làm được thật: thử lại, quay lại, đăng nhập lại, về trang chủ. Nút có ích nhất màu đỏ và đứng đầu. Tab vừa mở thì không có "Quay lại".
+- Mất mạng mà mở hoặc tải lại trang thì ứng dụng không chạy được, nên `public/sw.js` hiện `public/offline.html`. File này tự chứa mọi thứ và phải giống `StatusPage`. Sửa nó thì tăng số trong `sw.js`.
 
 ## Cần gì, dùng gì
 
@@ -189,7 +220,7 @@ Ant Design tô mục đang chọn bằng `colorPrimary`. Ở đây mục đang c
 | `chat`       | Chat              | Trang trợ lý AI                                                             |
 | `phan-quyen` | Phân quyền        | Quyền theo vai trò trước, chỉnh riêng từng người khi có ngoại lệ            |
 | `tim-nhanh`  | Tìm nhanh         | Mở bằng Ctrl K ở bất cứ trang nào                                           |
-| `trang-loi`  | Trang lỗi         | 19 mã, chiếm cả màn hình                                                    |
+| `trang-loi`  | Trang lỗi         | 19 mã, chiếm cả màn hình, xem mục "Trang lỗi"                               |
 
 ## Đã bị loại, không làm lại
 
@@ -201,8 +232,10 @@ Ant Design tô mục đang chọn bằng `colorPrimary`. Ở đây mục đang c
 - Khung "Còn 3 chỗ cần sửa" phía trên biểu mẫu.
 - Bộ lọc xếp nhãn làm vỡ hàng. Ngăn kéo để trống quá nửa.
 - Toast nhiều chữ, có nút chữ, có chữ trên đế màu, hoặc ô vuông dàn đều hết bề ngang.
+- Viền màu mảnh lộ ra quanh góc bo của phần trắng, như ở đế toast. Hai lớp cùng bo góc thì không xếp trùng khít lên nhau: lớp màu bên dưới chỉ bắt đầu từ chỗ nó cần lộ ra. Viền ngoài của thẻ dùng màu mực trong suốt, không dùng xám đặc vì trên nền tối nó thành viền trắng. Phóng ảnh 3 lần để kiểm tra góc, trên cả nền sáng lẫn nền tối.
 - Dải báo nền nhạt phẳng. Gạch chân bước hiện tại.
 - Trang lỗi chạy theo chuột, xếp số bằng khối hàng, hoặc ghi "Mất mạng". Dùng "Offline" hoặc "Mất kết nối".
+- Trang lỗi nằm trong khung có thanh bên. Trang lỗi, kể cả trang chưa làm xong, luôn chiếm cả màn hình.
 - Bắt bấm trúng ô tích mới chọn được hàng.
 
 ## Màn hẹp
