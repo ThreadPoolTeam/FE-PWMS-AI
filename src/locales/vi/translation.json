@@ -191,6 +191,11 @@
       "next": "Trang sau",
       "last": "Trang cuối"
     },
+    "badLink": {
+      "title": "Đường dẫn này không đúng",
+      "description": "Có thể bộ lọc trong đường dẫn đã bị sửa hoặc chép thiếu",
+      "reset": "Xem tất cả"
+    },
     "filtered": {
       "title": "Không có kết quả khớp",
       "description": "Bỏ bớt điều kiện lọc để xem nhiều hơn",
