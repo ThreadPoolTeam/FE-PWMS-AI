@@ -1,5 +1,5 @@
 import { formatDay } from '@/shared/date'
-import type { AuditEvent } from './audit-api'
+import type { AuditEvent } from '@/features/admin/audit/audit-api'
 
 export type EventGroup = { id: string; events: [AuditEvent, ...AuditEvent[]] }
 

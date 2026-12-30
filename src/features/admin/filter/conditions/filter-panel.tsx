@@ -17,7 +17,7 @@ import {
 } from './filter-group'
 import type { FilterMenuProps } from './filter-menu'
 import styles from './filter-panel.module.css'
-import { useSettled } from './use-settled'
+import { useSettled } from '@/features/admin/filter/use-settled'
 
 type FilterPanelProps = FilterMenuProps & { onCancel: () => void }
 

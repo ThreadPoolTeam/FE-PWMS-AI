@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { DrawerSection } from '@/features/admin/details/side-drawer'
 import { formatDateTime } from '@/shared/date'
-import { auditQuery } from './audit-api'
+import { auditQuery } from '@/features/admin/audit/audit-api'
 import { actionName, reasonText } from './event-words'
 import styles from './recent-events.module.css'
 

@@ -9,15 +9,19 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from 'antd'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FilterChips } from '@/features/admin/filter/filter-chips'
-import { countOf, type FilterGroup, type FilterValues } from '@/features/admin/filter/filter-group'
-import { FilterMenu } from '@/features/admin/filter/filter-menu'
+import { FilterChips } from '@/features/admin/filter/conditions/filter-chips'
+import {
+  countOf,
+  type FilterGroup,
+  type FilterValues,
+} from '@/features/admin/filter/conditions/filter-group'
+import { FilterMenu } from '@/features/admin/filter/conditions/filter-menu'
 import { SearchBar, SearchField } from '@/features/admin/filter/search-bar'
 import { SortMenu } from '@/features/admin/filter/sort-menu'
 import { Card } from '@/features/admin/list/card'
 import { PageHeader } from '@/features/admin/list/page-header'
 import { QuickTabs } from '@/features/admin/list/quick-tabs'
-import { RecordList } from '@/features/admin/list/record-list'
+import { RecordList } from '@/features/admin/list/table/record-list'
 import { Toolbar } from '@/features/admin/list/toolbar'
 import { useListParams } from '@/features/admin/list/use-list-params'
 import { allRolesQuery } from '@/features/admin/roles/roles-api'

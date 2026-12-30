@@ -3,9 +3,9 @@ import { useEffect, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import styles from './record-list.module.css'
 import { Pager } from './pager'
-import { Scene } from './scene'
-import { Skeleton } from './skeleton'
-import type { ListParams, Page } from './use-list-params'
+import { Scene } from '@/features/admin/list/states/scene'
+import { Skeleton } from '@/features/admin/list/states/skeleton'
+import type { ListParams, Page } from '@/features/admin/list/use-list-params'
 
 type RecordListProps<T> = {
   query: UseQueryResult<Page<T>>

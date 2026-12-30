@@ -58,5 +58,5 @@
 }
 
 .all {
-  composes: link from '../roles/role-drawer.module.css';
+  composes: link from '../../roles/role-drawer.module.css';
 }

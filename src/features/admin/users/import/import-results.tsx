@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { Person } from '@/features/admin/details/person'
+import { Person } from '@/features/admin/details/people/person'
 import { DrawerSection } from '@/features/admin/details/side-drawer'
 import { importStatusQuery, type ImportResult } from '@/features/admin/users/users-api'
 import { Loader } from '@/shared/loader/loader'

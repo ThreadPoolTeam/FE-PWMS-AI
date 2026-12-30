@@ -2,7 +2,7 @@ import { ArrowDownOutlined, ArrowUpOutlined, RightOutlined } from '@ant-design/i
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import styles from './data-table.module.css'
-import type { ListParams } from './use-list-params'
+import type { ListParams } from '@/features/admin/list/use-list-params'
 
 export type Column<T> = {
   name: string

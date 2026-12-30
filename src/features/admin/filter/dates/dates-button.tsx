@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { warehouseDay } from '@/shared/date'
 import styles from './dates-button.module.css'
 import { RangeCalendar, type DayRange } from './range-calendar'
-import { BarButton } from './search-bar'
+import { BarButton } from '@/features/admin/filter/search-bar'
 
 type DatesButtonProps = DayRange & { onChange: (range: DayRange) => void }
 

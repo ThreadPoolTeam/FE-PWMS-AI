@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import type { AuditEvent } from './audit-api'
+import type { AuditEvent } from '@/features/admin/audit/audit-api'
 import { groupEvents } from './event-groups'
 
 const event = (id: string, changes: Partial<AuditEvent> = {}): AuditEvent => ({

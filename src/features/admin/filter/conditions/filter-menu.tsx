@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { countOf, type FilterGroup, type FilterValues } from './filter-group'
 import styles from './filter-menu.module.css'
 import { FilterPanel } from './filter-panel'
-import { BarButton } from './search-bar'
+import { BarButton } from '@/features/admin/filter/search-bar'
 
 export type FilterMenuProps = {
   groups: FilterGroup[]

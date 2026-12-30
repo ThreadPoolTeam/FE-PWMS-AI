@@ -8,7 +8,7 @@ import { Button, Input, Select } from 'antd'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import styles from './pager.module.css'
-import { PAGE_SIZES, type ListParams } from './use-list-params'
+import { PAGE_SIZES, type ListParams } from '@/features/admin/list/use-list-params'
 
 export function Pager({ list, total }: { list: ListParams; total: number }) {
   const { t } = useTranslation()
