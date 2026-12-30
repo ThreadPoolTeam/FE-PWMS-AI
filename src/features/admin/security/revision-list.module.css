@@ -1,10 +1,23 @@
-.version {
+.changes {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 10px;
-  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
 }
 
-.version b {
-  font-weight: 600;
+.changes > span {
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--pw-ink-secondary);
+  background: var(--pw-soft);
+  border-radius: 9px;
+}
+
+.changes s {
+  color: var(--pw-ink-muted);
+}
+
+.changes b {
+  display: inline;
+  color: var(--pw-ink);
 }

@@ -1,6 +1,6 @@
-import { UndoOutlined } from '@ant-design/icons'
+import { CheckOutlined, SettingOutlined, UndoOutlined } from '@ant-design/icons'
 import { useQuery } from '@tanstack/react-query'
-import { Button, type TableProps } from 'antd'
+import { Button } from 'antd'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChangeList } from '@/features/admin/details/change-list'
@@ -9,8 +9,10 @@ import { DrawerSection, SideDrawer } from '@/features/admin/details/side-drawer'
 import { StatusTag } from '@/features/admin/details/status-tag'
 import { ReasonDialog } from '@/features/admin/forms/reason-dialog'
 import { useChange } from '@/features/admin/forms/use-change'
-import { DatesFilter, FilterBar, SearchFilter } from '@/features/admin/list/filter-bar'
-import { ListCard } from '@/features/admin/list/list-card'
+import { DatesField, SearchBar, SearchField } from '@/features/admin/filter/search-bar'
+import { RecordList } from '@/features/admin/list/record-list'
+import { Timeline, TimelineItem } from '@/features/admin/list/timeline'
+import { Toolbar } from '@/features/admin/list/toolbar'
 import type { ListParams } from '@/features/admin/list/use-list-params'
 import { usePersonName } from '@/features/admin/users/use-person-name'
 import { endOfDay, formatDateTime, startOfDay } from '@/shared/date'
@@ -33,58 +35,46 @@ export function RevisionList({ list, current }: { list: ListParams; current: Rev
     }),
   )
 
-  const columns: TableProps<Revision>['columns'] = [
-    {
-      title: t('admin.security.version'),
-      render: (_, { version }) => (
-        <span className={styles.version}>
-          <b>{t('admin.security.versionName', { version })}</b>
-          {version === current.version && (
-            <StatusTag tone="success">{t('admin.security.inUse')}</StatusTag>
-          )}
-        </span>
-      ),
-    },
-    { title: t('admin.security.reason'), dataIndex: 'reason', className: 'medium' },
-    {
-      title: t('admin.security.by'),
-      className: 'wide',
-      render: (_, { changedBy }) => <PersonName id={changedBy} />,
-    },
-    {
-      title: t('admin.security.at'),
-      render: (_, { changedAt }) => formatDateTime(changedAt),
-    },
-  ]
-
   return (
     <>
-      <FilterBar>
-        <SearchFilter
-          hint={t('admin.security.search')}
-          value={search}
-          maxLength={500}
-          onChange={(value) => list.set({ search: value })}
-        />
-        <DatesFilter
-          label={t('admin.security.at')}
-          from={from}
-          to={to}
-          onChange={(start, end) => list.set({ from: start, to: end })}
-        />
-      </FilterBar>
-      <ListCard
+      <Toolbar>
+        <SearchBar>
+          <SearchField
+            hint={t('admin.security.search')}
+            value={search}
+            maxLength={500}
+            onChange={(value) => list.set({ search: value })}
+          />
+          <DatesField
+            from={from}
+            to={to}
+            onChange={(start, end) => list.set({ from: start, to: end })}
+          />
+        </SearchBar>
+      </Toolbar>
+      <RecordList
         query={query}
         list={list}
-        columns={columns}
-        rowKey={({ version }) => String(version)}
-        onOpen={(revision) => {
-          setOpened(revision)
-          setOpen(true)
-        }}
+        loading="rows"
         search={search}
         onClearFilters={() => list.set({ search: '', from: '', to: '' })}
-      />
+      >
+        {(revisions) => (
+          <Timeline records={revisions} timeOf={(revision) => revision.changedAt}>
+            {(revision) => (
+              <RevisionItem
+                revision={revision}
+                before={revisions.find(({ version }) => version === revision.version - 1)}
+                inUse={revision.version === current.version}
+                onOpen={() => {
+                  setOpened(revision)
+                  setOpen(true)
+                }}
+              />
+            )}
+          </Timeline>
+        )}
+      </RecordList>
       {opened && (
         <RevisionDrawer
           revision={opened}
@@ -94,6 +84,44 @@ export function RevisionList({ list, current }: { list: ListParams; current: Rev
         />
       )}
     </>
+  )
+}
+
+type RevisionItemProps = {
+  revision: Revision
+  /** The version just before, when the list has it. */
+  before: Revision | undefined
+  inUse: boolean
+  onOpen: () => void
+}
+
+function RevisionItem({ revision, before, inUse, onOpen }: RevisionItemProps) {
+  const { t } = useTranslation()
+  const name = usePersonName(revision.changedBy)
+  const changes = before ? policyChanges(before.value, revision.value, t) : []
+  return (
+    <TimelineItem
+      time={revision.changedAt}
+      icon={inUse ? <CheckOutlined /> : <SettingOutlined />}
+      tone={inUse ? 'current' : 'plain'}
+      title={revision.reason}
+      note={t('admin.security.versionBy', {
+        version: revision.version,
+        name: revision.changedBy ? (name ?? t('admin.missing')) : t('admin.system'),
+      })}
+      aside={inUse && <StatusTag tone="success">{t('admin.security.inUse')}</StatusTag>}
+      onOpen={onOpen}
+    >
+      {changes.length > 0 && (
+        <span className={styles.changes}>
+          {changes.map(({ label, before: old, after }) => (
+            <span key={label}>
+              {label} <s>{old}</s> <b>{after}</b>
+            </span>
+          ))}
+        </span>
+      )}
+    </TimelineItem>
   )
 }
 

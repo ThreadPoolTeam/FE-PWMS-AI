@@ -1,0 +1,109 @@
+/* Typing sinks in, so the box does too. The filter button inside stands out. */
+.bar {
+  position: relative;
+  display: flex;
+  flex: 0 1 540px;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  min-height: 52px;
+  padding: 5px 6px 6px;
+  background: var(--pw-field);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 1px var(--pw-border-control),
+    inset 0 2px 2px rgb(23 23 26 / 4%);
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.bar:hover {
+  box-shadow: inset 0 0 0 1px var(--pw-border-control-hover);
+}
+
+.bar:has(input:focus) {
+  background: var(--pw-card);
+  box-shadow:
+    inset 0 0 0 1px var(--pw-ink),
+    0 0 0 3px rgb(23 23 26 / 7%);
+}
+
+.bar .search,
+.bar .dates {
+  flex: 1 1 150px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.bar .search :global(.ant-input-clear-icon) {
+  padding: 8px;
+  margin-right: -4px;
+}
+
+.bar .search :global(.ant-input-prefix) {
+  margin-right: 10px;
+  font-size: 16px;
+  color: var(--pw-ink-muted);
+}
+
+/* The box around them shows the focus instead. */
+.bar.bar .search:focus-within,
+.bar.bar .dates:focus-within {
+  outline: none;
+}
+
+/* A thin line between two fields that share the box. */
+.bar .search + .dates {
+  margin-left: 4px;
+  box-shadow: -1px 0 0 var(--pw-border-control);
+  border-radius: 0;
+}
+
+@media (width <= 640px) {
+  .bar {
+    flex: 1 1 100%;
+  }
+
+  /* Two dates need the room more than the calendar picture does. */
+  .bar .dates :global(.ant-picker-suffix) {
+    display: none;
+  }
+
+  .bar:has(.search + .dates) {
+    flex-wrap: wrap;
+  }
+
+  .bar .search + .dates {
+    flex: 1 1 100%;
+    margin: 0;
+    box-shadow: 0 -1px 0 var(--pw-border-control);
+  }
+}
+
+/* Two full dates and a button do not fit on one line. */
+@media (width <= 400px) {
+  .bar:has(.dates) {
+    flex-wrap: wrap;
+  }
+
+  .bar .dates {
+    flex: 1 1 100%;
+  }
+
+  .bar .dates :global(.ant-picker-range-separator) {
+    padding: 0 4px;
+  }
+
+  .bar:has(.dates) > :global(.ant-btn) {
+    width: 100%;
+  }
+
+  .bar:has(.dates) > :global(.ant-btn) span:not(:global(.anticon)) {
+    display: inline;
+  }
+}

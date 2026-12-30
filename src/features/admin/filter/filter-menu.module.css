@@ -1,0 +1,58 @@
+.anchor {
+  position: absolute;
+  inset: 0 0 -4px;
+  pointer-events: none;
+}
+
+.open.open {
+  flex: none;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 11px;
+}
+
+.count {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-right: -4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pw-card);
+  background: var(--pw-ink);
+  border-radius: 7px;
+  animation: pop 0.3s var(--pw-spring);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.5);
+  }
+}
+
+.popover {
+  max-width: none;
+}
+
+.popover .box {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+@media (width <= 400px) {
+  .word {
+    display: none;
+  }
+
+  .open.open {
+    padding: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count {
+    animation: none;
+  }
+}

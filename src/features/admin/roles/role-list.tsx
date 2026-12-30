@@ -1,98 +1,115 @@
-import { useQuery } from '@tanstack/react-query'
-import type { TableProps } from 'antd'
-import { useState } from 'react'
+import { AppstoreOutlined, CheckSquareOutlined } from '@ant-design/icons'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StatusTag } from '@/features/admin/details/status-tag'
-import { FilterBar, SearchFilter, SelectFilter } from '@/features/admin/list/filter-bar'
-import { ListCard } from '@/features/admin/list/list-card'
+import { FilterChips } from '@/features/admin/filter/filter-chips'
+import type { FilterGroup, FilterValues } from '@/features/admin/filter/filter-group'
+import { FilterMenu } from '@/features/admin/filter/filter-menu'
+import { SearchBar, SearchField } from '@/features/admin/filter/search-bar'
+import { CardGrid } from '@/features/admin/list/cards'
+import { RecordList } from '@/features/admin/list/record-list'
+import { Toolbar } from '@/features/admin/list/toolbar'
 import type { ListParams } from '@/features/admin/list/use-list-params'
+import { RoleCard } from './role-card'
 import { RoleDrawer } from './role-drawer'
-import styles from './role-list.module.css'
-import { rolesQuery, type Role } from './roles-api'
+import { permissionsQuery, rolesQuery, type Role } from './roles-api'
 
 /** `yes`, `no` or nothing chosen. */
 const toFlag = (value: string | undefined) => (value ? value === 'yes' : undefined)
 
-export function RoleList({ list }: { list: ListParams }) {
-  const { t } = useTranslation()
-  const [opened, setOpened] = useState<string>()
-  const [search, active, system] = ['search', 'active', 'system'].map(list.get)
-  const query = useQuery(
-    rolesQuery({
-      search,
-      isActive: toFlag(active),
-      isSystem: toFlag(system),
-      page: list.page,
-      pageSize: list.pageSize,
-    }),
-  )
+const toFilter = (search: string, { active, system }: FilterValues) => ({
+  search,
+  isActive: toFlag(active),
+  isSystem: toFlag(system),
+})
 
-  const columns: TableProps<Role>['columns'] = [
+/** `views` is the switch between this list and the permission table. */
+export function RoleList({ list, views }: { list: ListParams; views: ReactNode }) {
+  const { t } = useTranslation()
+  const client = useQueryClient()
+  const [opened, setOpened] = useState<string>()
+  const search = list.get('search')
+  const values = { active: list.get('active'), system: list.get('system') }
+  const query = useQuery(
+    rolesQuery({ ...toFilter(search, values), page: list.page, pageSize: list.pageSize }),
+  )
+  const { data: permissions = [] } = useQuery(permissionsQuery)
+
+  const groups: FilterGroup[] = [
     {
-      title: t('admin.roles.one'),
-      render: (_, role) => (
-        <span className={styles.name}>
-          <b>{role.name}</b>
-          {role.description && <small>{role.description}</small>}
-        </span>
-      ),
+      name: 'active',
+      label: t('admin.roles.state'),
+      icon: <CheckSquareOutlined aria-hidden />,
+      sections: [
+        {
+          options: [
+            { value: 'yes', label: t('admin.roles.active') },
+            { value: 'no', label: t('admin.roles.inactive') },
+          ],
+        },
+      ],
     },
     {
-      title: t('admin.roles.kind'),
-      className: 'medium',
-      render: (_, role) => t(role.isSystem ? 'admin.roles.system' : 'admin.roles.custom'),
-    },
-    {
-      title: t('admin.roles.permissions'),
-      className: 'medium',
-      render: (_, role) =>
-        role.permissions.length
-          ? t('admin.roles.permissionCount', { count: role.permissions.length })
-          : t('admin.roles.noPermission'),
-    },
-    {
-      title: t('admin.roles.state'),
-      render: (_, role) => <RoleState role={role} />,
+      name: 'system',
+      label: t('admin.roles.kind'),
+      icon: <AppstoreOutlined aria-hidden />,
+      sections: [
+        {
+          options: [
+            { value: 'yes', label: t('admin.roles.system') },
+            { value: 'no', label: t('admin.roles.custom') },
+          ],
+        },
+      ],
     },
   ]
 
   return (
     <>
-      <FilterBar>
-        <SearchFilter
-          hint={t('admin.roles.search')}
-          value={search ?? ''}
-          maxLength={100}
-          onChange={(value) => list.set({ search: value })}
-        />
-        <SelectFilter
-          label={t('admin.roles.state')}
-          value={active ?? ''}
-          options={[
-            { value: 'yes', label: t('admin.roles.active') },
-            { value: 'no', label: t('admin.roles.inactive') },
-          ]}
-          onChange={(value) => list.set({ active: value })}
-        />
-        <SelectFilter
-          label={t('admin.roles.kind')}
-          value={system ?? ''}
-          options={[
-            { value: 'yes', label: t('admin.roles.system') },
-            { value: 'no', label: t('admin.roles.custom') },
-          ]}
-          onChange={(value) => list.set({ system: value })}
-        />
-      </FilterBar>
-      <ListCard
+      <Toolbar>
+        <SearchBar>
+          <SearchField
+            hint={t('admin.roles.search')}
+            value={search}
+            maxLength={100}
+            onChange={(value) => list.set({ search: value })}
+          />
+          <FilterMenu
+            groups={groups}
+            values={values}
+            onApply={list.set}
+            total={{
+              key: ['roles', search],
+              load: (next) =>
+                client.fetchQuery(rolesQuery({ ...toFilter(search, next), page: 1, pageSize: 1 })),
+            }}
+            show="admin.roles.show"
+          />
+        </SearchBar>
+        {views}
+      </Toolbar>
+      <FilterChips groups={groups} values={values} onChange={list.set} />
+      <RecordList
         query={query}
         list={list}
-        columns={columns}
-        rowKey={(role) => role.id}
-        onOpen={(role) => setOpened(role.id)}
+        loading="cards"
         search={search}
         onClearFilters={() => list.set({ search: '', active: '', system: '' })}
-      />
+      >
+        {(roles) => (
+          <CardGrid>
+            {roles.map((role) => (
+              <RoleCard
+                key={role.id}
+                role={role}
+                permissions={permissions}
+                onOpen={() => setOpened(role.id)}
+              />
+            ))}
+          </CardGrid>
+        )}
+      </RecordList>
       <RoleDrawer roleId={opened} onClose={() => setOpened(undefined)} />
     </>
   )

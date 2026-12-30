@@ -1,0 +1,55 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: -6px 0 18px;
+}
+
+.chips > span {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 3px 0 12px;
+  font-weight: 600;
+  background: var(--pw-soft);
+  border-radius: 10px;
+  animation: pop 0.24s var(--pw-ease);
+}
+
+.chips > span > button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 11px;
+  color: var(--pw-ink-muted);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+}
+
+.chips > span > button:hover {
+  color: var(--pw-ink);
+  background: var(--pw-soft-strong);
+}
+
+.chips > span > button:focus-visible {
+  outline: 2px solid var(--pw-ink);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chips > span {
+    animation: none;
+  }
+}

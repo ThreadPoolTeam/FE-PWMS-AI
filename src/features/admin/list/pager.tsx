@@ -34,6 +34,9 @@ export function Pager({ list, total }: { list: ListParams; total: number }) {
     />
   )
 
+  // Everything is in sight already.
+  if (total <= (PAGE_SIZES[0] ?? 0)) return null
+
   return (
     <nav className={styles.pager} aria-label={t('admin.pager.label')}>
       <span className={styles.size}>
@@ -48,26 +51,28 @@ export function Pager({ list, total }: { list: ListParams; total: number }) {
       </span>
       <span className={styles.range}>
         {t('admin.pager.range', {
-          from: total ? (page - 1) * pageSize + 1 : 0,
+          from: (page - 1) * pageSize + 1,
           to: Math.min(total, page * pageSize),
           total,
         })}
       </span>
-      <span className={styles.steps}>
-        {step(t('admin.pager.first'), <VerticalRightOutlined aria-hidden />, 1, page <= 1, true)}
-        {step(t('admin.pager.previous'), <LeftOutlined aria-hidden />, page - 1, page <= 1)}
-        {/* The key brings the typed text back in line whenever the page changes. */}
-        <PageNumber key={page} page={page} onGo={go} />
-        <span className={styles.of}>{t('admin.pager.of', { pages })}</span>
-        {step(t('admin.pager.next'), <RightOutlined aria-hidden />, page + 1, page >= pages)}
-        {step(
-          t('admin.pager.last'),
-          <VerticalLeftOutlined aria-hidden />,
-          pages,
-          page >= pages,
-          true,
-        )}
-      </span>
+      {pages > 1 && (
+        <span className={styles.steps}>
+          {step(t('admin.pager.first'), <VerticalRightOutlined aria-hidden />, 1, page <= 1, true)}
+          {step(t('admin.pager.previous'), <LeftOutlined aria-hidden />, page - 1, page <= 1)}
+          {/* The key brings the typed text back in line whenever the page changes. */}
+          <PageNumber key={page} page={page} onGo={go} />
+          <span className={styles.of}>{t('admin.pager.of', { pages })}</span>
+          {step(t('admin.pager.next'), <RightOutlined aria-hidden />, page + 1, page >= pages)}
+          {step(
+            t('admin.pager.last'),
+            <VerticalLeftOutlined aria-hidden />,
+            pages,
+            page >= pages,
+            true,
+          )}
+        </span>
+      )}
     </nav>
   )
 }

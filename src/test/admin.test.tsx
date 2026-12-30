@@ -121,6 +121,39 @@ it('asks the backend for exactly the chosen state', async () => {
   expect(asked).toContain('/users?isActive=true&isLocked=true&page=1&pageSize=25')
 })
 
+it('filters only when the chosen conditions are applied together', async () => {
+  const router = renderAt('/admin/users')
+  await userEvent.click(await screen.findByRole('button', { name: 'Bộ lọc' }, WAIT))
+  const panel = within(await screen.findByRole('dialog', { name: 'Bộ lọc' }))
+  await userEvent.click(panel.getByRole('checkbox', { name: 'Nhân viên kho' }))
+  await userEvent.click(panel.getByRole('tab', { name: 'Trạng thái' }))
+  await userEvent.click(panel.getByRole('checkbox', { name: 'Đang bị khóa' }))
+  expect(router.state.location.search).toBe('')
+
+  await userEvent.click(await panel.findByRole('button', { name: 'Xem 1 tài khoản' }))
+  expect(router.state.location.search).toBe('?role=r2&state=locked')
+  await waitFor(() =>
+    expect(asked).toContain('/users?roleId=r2&isActive=true&isLocked=true&page=1&pageSize=25'),
+  )
+
+  const main = within(screen.getByRole('main'))
+  await userEvent.click(main.getByRole('button', { name: 'Bỏ Đang bị khóa' }))
+  expect(router.state.location.search).toBe('?role=r2')
+}, 15_000)
+
+it('closes the filter without changing anything on Escape', async () => {
+  const router = renderAt('/admin/users')
+  const open = await screen.findByRole('button', { name: 'Bộ lọc' }, WAIT)
+  await userEvent.click(open)
+  const panel = within(await screen.findByRole('dialog', { name: 'Bộ lọc' }))
+  await userEvent.click(panel.getByRole('checkbox', { name: 'Quản trị viên' }))
+  await userEvent.keyboard('{Escape}')
+
+  await waitFor(() => expect(open).toHaveAttribute('aria-expanded', 'false'))
+  expect(open).toHaveFocus()
+  expect(router.state.location.search).toBe('')
+}, 15_000)
+
 it('suspends an account only with a reason', async () => {
   renderAt('/admin/users')
   await userEvent.click(await screen.findByText('Lê Thu Hà', {}, WAIT))

@@ -17,9 +17,6 @@
   align-items: center;
   font-weight: 600;
   color: var(--pw-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--pw-border-control-hover);
-  text-underline-offset: 4px;
 }
 
 .link:hover {

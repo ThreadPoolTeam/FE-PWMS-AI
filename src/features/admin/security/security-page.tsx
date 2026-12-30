@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Tabs } from 'antd'
 import { useTranslation } from 'react-i18next'
-import cardStyles from '@/features/admin/list/list-card.module.css'
+import cardStyles from '@/features/admin/list/record-list.module.css'
 import { PageHeader } from '@/features/admin/list/page-header'
 import { Scene } from '@/features/admin/list/scene'
 import { Skeleton } from '@/features/admin/list/skeleton'
@@ -45,20 +45,19 @@ export function SecurityPage() {
       {current && tab === 'history' && <RevisionList list={list} current={current} />}
       {/* A new version means somebody saved, so the form starts again from those values. */}
       {current && tab === 'current' && <PolicyForm key={current.version} current={current} />}
-      {!current && (
-        <section className={cardStyles.card}>
-          {query.isError ? (
+      {!current &&
+        (query.isError ? (
+          <section className={cardStyles.card}>
             <Scene
               kind="failed"
               title={t('admin.failed.one')}
               description={t('admin.failed.server')}
               action={{ label: t('admin.failed.retry'), run: () => void query.refetch() }}
             />
-          ) : (
-            <Skeleton rows={7} />
-          )}
-        </section>
-      )}
+          </section>
+        ) : (
+          <Skeleton rows={7} />
+        ))}
     </>
   )
 }

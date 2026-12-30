@@ -4,7 +4,7 @@ import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SaveBar } from '@/features/admin/forms/save-bar'
 import { useChange } from '@/features/admin/forms/use-change'
-import cardStyles from '@/features/admin/list/list-card.module.css'
+import cardStyles from '@/features/admin/list/record-list.module.css'
 import { Scene } from '@/features/admin/list/scene'
 import { Skeleton } from '@/features/admin/list/skeleton'
 import { profileQuery } from '@/shared/profile'
@@ -52,11 +52,7 @@ export function PermissionTable() {
     )
   }
   if (!roles.data || !permissions.data) {
-    return (
-      <section className={cardStyles.card}>
-        <Skeleton rows={4} />
-      </section>
-    )
+    return <Skeleton rows={4} />
   }
 
   const held = profile?.permissions ?? []

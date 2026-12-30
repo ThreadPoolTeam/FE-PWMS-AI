@@ -1,27 +1,27 @@
 import type { UseQueryResult } from '@tanstack/react-query'
-import { Table, type TableProps } from 'antd'
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import styles from './list-card.module.css'
+import styles from './record-list.module.css'
 import { Pager } from './pager'
 import { Scene } from './scene'
 import { Skeleton } from './skeleton'
 import type { ListParams, Page } from './use-list-params'
 
-type ListCardProps<T> = {
+type RecordListProps<T> = {
   query: UseQueryResult<Page<T>>
   list: ListParams
-  columns: TableProps<T>['columns']
-  rowKey: (row: T) => string
-  onOpen: (row: T) => void
+  /** Draws the records. Cards or a timeline, whichever suits them. */
+  children: (records: T[]) => ReactNode
+  /** Shape of the placeholders on the first load. */
+  loading: 'cards' | 'rows'
   /** Text parameter, which gets its own message when nothing matches. */
   search?: string
   onClearFilters: () => void
 }
 
-/** A page of rows with every state: loading, failed, nothing found, and the rows themselves. */
-export function ListCard<T extends object>(props: ListCardProps<T>) {
-  const { query, list, columns, rowKey, onOpen, search = '', onClearFilters } = props
+/** A page of records with every state: loading, failed, nothing found, and the records. */
+export function RecordList<T>(props: RecordListProps<T>) {
+  const { query, list, children, loading, search = '', onClearFilters } = props
   const { t } = useTranslation()
   const { data, isPlaceholderData } = query
 
@@ -34,11 +34,7 @@ export function ListCard<T extends object>(props: ListCardProps<T>) {
   }, [beyondEnd, lastPage, set])
 
   if (query.isPending || beyondEnd) {
-    return (
-      <section className={styles.card}>
-        <Skeleton />
-      </section>
-    )
+    return <Skeleton shape={loading} />
   }
   if (query.isError && !data) {
     return (
@@ -76,24 +72,11 @@ export function ListCard<T extends object>(props: ListCardProps<T>) {
   }
 
   return (
-    <section className={styles.card} data-stale={isPlaceholderData} aria-busy={isPlaceholderData}>
-      <Table<T>
-        className={styles.table}
-        columns={columns}
-        dataSource={data.items}
-        rowKey={rowKey}
-        pagination={false}
-        onRow={(row) => ({
-          tabIndex: 0,
-          onClick: () => onOpen(row),
-          onKeyDown: (event) => {
-            if (event.key !== 'Enter' || event.target !== event.currentTarget) return
-            event.preventDefault()
-            onOpen(row)
-          },
-        })}
-      />
+    <>
+      <div className={styles.records} data-stale={isPlaceholderData} aria-busy={isPlaceholderData}>
+        {children(data.items)}
+      </div>
       <Pager list={list} total={data.totalCount} />
-    </section>
+    </>
   )
 }

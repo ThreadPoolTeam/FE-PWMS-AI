@@ -7,12 +7,21 @@
   gap: 14px;
   align-items: center;
   min-height: 65px;
-  padding: 0 20px;
-  border-bottom: 1px solid var(--pw-border);
+  padding: 0 4px;
 }
 
-.row:last-child {
-  border: 0;
+.rows[data-shape='cards'] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 292px), 1fr));
+  gap: 14px;
+}
+
+.rows[data-shape='cards'] .row {
+  min-height: 122px;
+  padding: 18px;
+  align-items: flex-start;
+  border: 1px solid var(--pw-border);
+  border-radius: 20px;
 }
 
 .row > span {
@@ -39,12 +48,6 @@
   width: 36px;
   height: 36px;
   border-radius: 13px;
-}
-
-.row .tag {
-  width: 92px;
-  height: 26px;
-  border-radius: 9px;
 }
 
 @keyframes shine {

@@ -146,11 +146,21 @@
     "unchanged": "Chưa có thay đổi",
     "filled": "{{filled}} trên {{total}} ô",
     "filter": {
-      "all": "Tất cả",
       "from": "Từ ngày",
       "to": "Đến ngày",
       "today": "Hôm nay",
-      "days": "{{count}} ngày qua"
+      "days": "{{count}} ngày qua",
+      "open": "Bộ lọc",
+      "openWith": "Bộ lọc, đang chọn {{count}}",
+      "conditions": "Điều kiện lọc",
+      "find": "Tìm điều kiện",
+      "noMatch": "Không có điều kiện nào khớp",
+      "chosen": "Đã chọn {{count}}",
+      "nothing": "Chưa chọn gì",
+      "remove": "Bỏ {{name}}",
+      "reset": "Xóa hết",
+      "clear": "Xóa lọc",
+      "apply": "Áp dụng"
     },
     "pager": {
       "label": "Phân trang",
@@ -166,12 +176,12 @@
     "filtered": {
       "title": "Không có kết quả khớp",
       "description": "Bỏ bớt điều kiện lọc để xem nhiều hơn",
-      "clear": "Bỏ bộ lọc"
+      "clear": "Xóa lọc"
     },
     "notFound": {
       "title": "Không thấy “{{word}}”",
       "description": "Thử gõ ngắn hơn hoặc kiểm tra lại chính tả",
-      "clear": "Bỏ bộ lọc"
+      "clear": "Xóa lọc"
     },
     "failed": {
       "title": "Chưa tải được danh sách",
@@ -217,7 +227,6 @@
       "matching": "{{count}} tài khoản khớp",
       "create": "Tạo tài khoản",
       "search": "Tìm tên, email, mã",
-      "person": "Người dùng",
       "fullName": "Họ tên",
       "employeeCode": "Mã nhân viên",
       "department": "Bộ phận",
@@ -377,7 +386,10 @@
         "sending": "Thư vẫn đang gửi, bạn đóng ngăn này cũng không sao",
         "finished": "Đã gửi xong",
         "notSent": "Chưa gửi được thư"
-      }
+      },
+      "workplace": "{{employeeCode}}, {{department}}",
+      "departmentHint": "Gõ tên bộ phận",
+      "show": "Xem {{count}} tài khoản"
     },
     "roles": {
       "one": "Vai trò",
@@ -451,7 +463,8 @@
           }
         }
       },
-      "fixed": "Không đổi được"
+      "fixed": "Không đổi được",
+      "show": "Xem {{count}} vai trò"
     },
     "security": {
       "changedBy": "Bản {{version}}, {{name}} đổi lúc {{time}}",
@@ -548,7 +561,8 @@
         "Bản mới không phù hợp": "Cấu hình mới gây khó cho người dùng",
         "Đổi nhầm": "Lần đổi vừa rồi nhập nhầm số",
         "Lý do khác": ""
-      }
+      },
+      "versionBy": "Bản {{version}}, {{name}} đổi"
     },
     "audit": {
       "one": "Sự kiện",
@@ -575,7 +589,6 @@
       "byAt": "{{name}}, {{time}}",
       "about": "Chỉ việc liên quan đến {{name}}",
       "aboutOne": "Chỉ việc của một tài khoản",
-      "clearTarget": "Bỏ lọc theo tài khoản",
       "summary": {
         "label": "Số liệu trong ngày",
         "today": "Hôm nay",
@@ -684,7 +697,12 @@
         "PASSWORD_CHANGED": "Mật khẩu đã đổi",
         "PASSWORD_RESET": "Mật khẩu đã đặt lại",
         "USER_DEACTIVATED": "Tài khoản đã ngưng"
-      }
+      },
+      "show": "Xem {{count}} sự kiện",
+      "byWhy": "{{name}}. {{reason}}"
+    },
+    "timeline": {
+      "today": "Hôm nay, {{day}}"
     }
   },
   "map": {

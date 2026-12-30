@@ -1,0 +1,55 @@
+.name {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 26px;
+}
+
+.name b {
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin-top: -10px;
+  color: var(--pw-ink-secondary);
+}
+
+.permissions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  margin-top: auto;
+}
+
+.permissions small {
+  font-size: 12px;
+  color: var(--pw-ink-secondary);
+}
+
+.permissions .kind {
+  margin-left: auto;
+  color: var(--pw-ink-muted);
+}
+
+.squares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.squares i {
+  width: 12px;
+  height: 12px;
+  background: var(--pw-soft-strong);
+  border-radius: 4px;
+}
+
+.squares i[data-on='true'] {
+  background: var(--pw-ink);
+}
