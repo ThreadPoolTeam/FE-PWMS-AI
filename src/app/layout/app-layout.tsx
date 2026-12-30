@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation } from 'react-router'
 import { AccountMenu } from '@/features/account/account-menu'
+import { LeaveGuardArea } from '@/features/admin/forms/leave-guard-area'
 import { usersSummaryQuery } from '@/features/admin/users/users-api'
 import { HeaderSlot } from '@/shared/header-slot'
 import { can, profileQuery } from '@/shared/profile'
@@ -95,9 +96,11 @@ export function AppLayout() {
         <div className={styles.body}>
           <main ref={content} className={styles.content} tabIndex={-1}>
             <div>
-              <HeaderSlot value={slot}>
-                <Outlet />
-              </HeaderSlot>
+              <LeaveGuardArea>
+                <HeaderSlot value={slot}>
+                  <Outlet />
+                </HeaderSlot>
+              </LeaveGuardArea>
             </div>
           </main>
           <PageScrollbar area={content} />

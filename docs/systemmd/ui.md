@@ -39,7 +39,7 @@ Bốn trang trong `src/features/admin/` là mẫu cho các trang sau. Trang mớ
 - Khóa nút gửi khi đang gửi. Lệnh ghi dùng `useChange` hoặc `useSingleMutation`, vì `isPending` đổi chậm hơn cú bấm đúp.
 - Người khác lưu trước thì giữ chữ đang gõ, chỉ cập nhật ô chưa sửa (`keepDirtyValues`). Đang gõ dở thì Esc không đóng biểu mẫu.
 - Danh sách ô tích và cấu hình chỉ giữ phần người dùng vừa đổi (`Picks`, `applyPicks`), không giữ bản sao cả danh sách, vì lưu lại sẽ ghi đè thay đổi của người khác.
-- `SaveBar` tự hỏi trước khi rời trang lúc còn thay đổi chưa lưu.
+- `SaveBar`, `FitDialog` và `SideDrawer` tự hỏi trước khi rời trang, bấm Lùi hay tải lại lúc còn thay đổi chưa lưu. Hộp thoại truyền `edited`, ngăn kéo truyền `closeOnOutside`. Chỗ khác thì gọi `useLeaveGuard`, không gọi thẳng `useBlocker` vì router chỉ nhận một cái mỗi lúc.
 - Ngăn chi tiết không tải được thì dùng `LoadFailed`: mục không có thật thì cho đóng, lỗi máy chủ thì cho thử lại.
 - Lấy chữ cái đầu hoặc cắt ngắn chữ thì dùng `letters()`, không dùng `slice`, `charAt` hay `split('')`, vì chúng cắt đôi emoji.
 

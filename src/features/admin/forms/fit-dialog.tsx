@@ -3,6 +3,7 @@ import type { FormEvent, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Loader } from '@/shared/loader/loader'
 import styles from './fit-dialog.module.css'
+import { useLeaveGuard } from './leave-guard'
 
 type FitDialogProps = {
   open: boolean
@@ -12,7 +13,7 @@ type FitDialogProps = {
   /** Says "Hủy" when left out. */
   cancel?: string
   pending: boolean
-  /** Something was typed, so Esc must not throw it away. */
+  /** Something was typed, so neither Esc nor leaving may throw it away. */
   edited?: boolean
   onSubmit: () => void
   onClose: () => void
@@ -35,6 +36,7 @@ export function FitDialog(props: FitDialogProps) {
     afterClose,
   } = props
   const { t } = useTranslation()
+  useLeaveGuard(open && edited, 'dialog')
   const submit = (event: FormEvent) => {
     event.preventDefault()
     if (!pending) onSubmit()

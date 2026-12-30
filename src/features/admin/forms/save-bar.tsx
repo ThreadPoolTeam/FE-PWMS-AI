@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { HeaderSlot } from '@/shared/header-slot'
 import { Loader } from '@/shared/loader/loader'
-import { LeaveGuard } from './leave-guard'
+import { useLeaveGuard } from './leave-guard'
 import styles from './save-bar.module.css'
 
 type SaveBarProps = {
@@ -24,6 +24,7 @@ export function SaveBar(props: SaveBarProps) {
   const { changes, note, blocked = false, pending = false, onDiscard, onSave } = props
   const { t } = useTranslation()
   const slot = use(HeaderSlot)
+  useLeaveGuard(changes > 0, 'page')
   if (changes === 0) return null
 
   const bar = (
@@ -51,10 +52,5 @@ export function SaveBar(props: SaveBarProps) {
       </Button>
     </div>
   )
-  return (
-    <>
-      {slot ? createPortal(bar, slot) : bar}
-      <LeaveGuard />
-    </>
-  )
+  return slot ? createPortal(bar, slot) : bar
 }

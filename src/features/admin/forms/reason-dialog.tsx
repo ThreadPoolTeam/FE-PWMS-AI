@@ -18,13 +18,15 @@ type ReasonDialogProps = {
   children?: ReactNode
   /** False while something above is still wrong. */
   ready?: boolean
+  /** Something above was already changed. */
+  edited?: boolean
   onSubmit: (reason: string) => void
   onClose: () => void
 }
 
 /** Choose a reason first, so reasons can be counted, then explain it in words. */
 export function ReasonDialog(props: ReasonDialogProps) {
-  const { reasons, ready = true, onSubmit, children, ...dialog } = props
+  const { reasons, ready = true, edited = false, onSubmit, children, ...dialog } = props
   const { t } = useTranslation()
   const id = useId()
   const [chosen, setChosen] = useState('')
@@ -51,7 +53,7 @@ export function ReasonDialog(props: ReasonDialogProps) {
   return (
     <FitDialog
       {...dialog}
-      edited={chosen !== '' || text !== ''}
+      edited={edited || chosen !== '' || text !== ''}
       onSubmit={submit}
       afterClose={reset}
     >

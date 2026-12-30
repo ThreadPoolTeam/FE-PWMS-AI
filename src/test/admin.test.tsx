@@ -103,7 +103,14 @@ beforeEach(() => {
       asked.push(address)
       return path in answers ? Response.json(answers[path]) : Response.json({}, { status: 404 })
     }
-    sent.push({ method: init.method ?? '', path, body: JSON.parse(init.body as string) })
+    sent.push({
+      method: init.method ?? '',
+      path,
+      body:
+        init.body instanceof FormData
+          ? Object.fromEntries(init.body)
+          : JSON.parse(init.body as string),
+    })
     return refusal
       ? Response.json(refusal.body, { status: refusal.status })
       : Response.json(answers[path] ?? {})
@@ -453,4 +460,74 @@ it('keeps a role somebody else gave while the roles were being changed', async (
     await waitFor(() => expect(sent).toHaveLength(2))
     expect(sent[1]?.body).toMatchObject({ version: 8, roleIds: ['r3', 'r1'] })
   })
+}, 15_000)
+
+it('asks before the back button closes a half-filled dialog', async () => {
+  const router = renderAt('/system/audit')
+  await router.navigate('/system/users')
+  await userEvent.click(await screen.findByText('Lê Thu Hà', {}, WAIT))
+  await userEvent.click(await screen.findByRole('button', { name: 'Đổi vai trò' }, WAIT))
+  const choice = await screen.findByRole('checkbox', { name: 'Quản trị viên' }, WAIT)
+  await userEvent.click(choice)
+  await userEvent.keyboard('{Escape}')
+
+  void router.navigate(-1)
+  await userEvent.click(await screen.findByRole('button', { name: 'Ở lại' }))
+  expect(router.state.location.search).toBe('?open=u1')
+  expect(choice).toBeChecked()
+
+  void router.navigate(-1)
+  await userEvent.click(await screen.findByRole('button', { name: 'Bỏ thay đổi và rời đi' }))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/system/audit'))
+}, 15_000)
+
+it('asks before a reload only while something is typed', async () => {
+  renderAt('/system/users')
+  const reload = () => window.dispatchEvent(new Event('beforeunload', { cancelable: true }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Tạo tài khoản' }, WAIT))
+  const name = await screen.findByLabelText('Họ tên')
+  expect(reload()).toBe(true)
+  await userEvent.type(name, 'Hà')
+  expect(reload()).toBe(false)
+  await userEvent.clear(name)
+  expect(reload()).toBe(true)
+}, 15_000)
+
+const workbook = (name: string, content = 'x') => new File([content], name)
+const fileInput = () => document.querySelector<HTMLInputElement>('input[type=file]')!
+
+async function openImport() {
+  renderAt('/system/users')
+  await userEvent.click(await screen.findByRole('button', { name: 'Nhập từ Excel' }, WAIT))
+  await screen.findByText('Thả tệp vào đây hoặc bấm để chọn')
+}
+
+it('refuses an empty workbook without sending it', async () => {
+  await openImport()
+  await userEvent.upload(fileInput(), workbook('trong.xlsx', ''))
+  expect(await screen.findByText(/^Tệp này không có gì bên trong/)).toBeInTheDocument()
+  expect(sent).toHaveLength(0)
+}, 15_000)
+
+it('ignores another workbook while the accounts are being created', async () => {
+  answers['/users/import'] = { total: 2, users: [], id: null }
+  try {
+    await openImport()
+    await userEvent.upload(fileInput(), workbook('dau.xlsx'))
+    const create = await screen.findByRole('button', { name: 'Tạo 2 tài khoản' }, WAIT)
+    const usual = globalThis.fetch
+    let finish = () => {}
+    vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+      if (init.method !== 'GET') await new Promise<void>((resolve) => (finish = resolve))
+      return usual(url, init)
+    })
+    await userEvent.click(create)
+    await userEvent.upload(fileInput(), workbook('sau.xlsx'))
+    expect(screen.getByText('dau.xlsx')).toBeInTheDocument()
+    expect(screen.queryByText('sau.xlsx')).not.toBeInTheDocument()
+    finish()
+    await waitFor(() => expect(sent).toHaveLength(2))
+  } finally {
+    delete answers['/users/import']
+  }
 }, 15_000)

@@ -37,6 +37,7 @@ export function RolesDialog({ user, open, onClose }: RolesDialogProps) {
       reasons="admin.users.rolesReasons"
       pending={change.isPending}
       ready={value.length > 0}
+      edited={Object.keys(picks).length > 0}
       onSubmit={(reason) => change.mutate(reason)}
       onClose={close}
     >
