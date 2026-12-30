@@ -1046,7 +1046,7 @@
     "tooLong": "Mật khẩu tối đa 128 ký tự",
     "different": "Chưa trùng với ô trên",
     "rules": {
-      "length": "Từ 10 ký tự",
+      "length": "Từ {{min}} ký tự",
       "mix": "Có chữ và số",
       "email": "Không chứa tên email"
     },

@@ -1,10 +1,11 @@
 import { LockOutlined } from '@ant-design/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useQuery } from '@tanstack/react-query'
 import { Button } from 'antd'
 import { useEffect } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { setPassword } from '@/features/account/account-api'
+import { passwordPolicyQuery, setPassword } from '@/features/account/account-api'
 import { PasswordField } from '@/features/account/login/controls/field'
 import { SubmitButton } from '@/features/account/login/controls/submit-button'
 import { TextButton } from '@/features/account/login/controls/text-button'
@@ -13,7 +14,7 @@ import { ApiError } from '@/shared/http'
 import { hasCode, useFailureToast } from './auth-error'
 import styles from './form.module.css'
 import { useSingleMutation } from '@/shared/use-single-mutation'
-import { passwordRules, passwordSchema } from './password-rules'
+import { MIN_LENGTH, passwordRules, passwordSchema } from './password-rules'
 
 type NewPasswordFormProps = {
   token: string
@@ -29,7 +30,8 @@ export function NewPasswordForm(props: NewPasswordFormProps) {
   const { token, email, onSaved, onBack, onRestart } = props
   const { t } = useTranslation()
   const showFailure = useFailureToast()
-  const rules = passwordRules(email)
+  const { data: { minLength } = {} } = useQuery(passwordPolicyQuery)
+  const rules = passwordRules(email, minLength)
   const form = useForm({
     resolver: zodResolver(passwordSchema(rules)),
     defaultValues: { newPassword: '', confirmPassword: '' },
@@ -112,7 +114,7 @@ export function NewPasswordForm(props: NewPasswordFormProps) {
           {rules.map(({ key, met }) => (
             <li key={key} data-met={met(typed)}>
               <i aria-hidden />
-              {t(`newPassword.rules.${key}`)}
+              {t(`newPassword.rules.${key}`, { min: minLength ?? MIN_LENGTH })}
             </li>
           ))}
         </ul>

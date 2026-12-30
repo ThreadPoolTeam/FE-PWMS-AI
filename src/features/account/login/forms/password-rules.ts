@@ -2,16 +2,16 @@ import { z } from 'zod'
 
 type Rule = { key: 'length' | 'mix' | 'email'; met: (password: string) => boolean }
 
-/** The backend default. An administrator can ask for more, then its answer appears on the field. */
-const MIN_LENGTH = 10
+/** The least an administrator can ask for. Used until the backend says what is asked now. */
+export const MIN_LENGTH = 10
 /** The backend ignores shorter names, which would rule out almost every password. */
 const MIN_NAME_LENGTH = 4
 
 /** Mirrors SecurityPolicy.AcceptsPassword in the backend, to show progress while typing. */
-export function passwordRules(email?: string): Rule[] {
+export function passwordRules(email?: string, minLength = MIN_LENGTH): Rule[] {
   const name = email?.split('@')[0]?.toLowerCase() ?? ''
   const rules: Rule[] = [
-    { key: 'length', met: (password) => password.length >= MIN_LENGTH },
+    { key: 'length', met: (password) => password.length >= minLength },
     { key: 'mix', met: (password) => /\p{L}/u.test(password) && /\p{Nd}/u.test(password) },
   ]
   if (name.length >= MIN_NAME_LENGTH) {

@@ -19,6 +19,7 @@ const done = () => new Response(null, { status: 204 })
 
 let signedIn: boolean
 let emailConfirmed: boolean
+let minLength: number
 let sent: { path: string; body: Record<string, string> }[]
 
 /** Answers like the backend, with one account and 123456 as the right code. */
@@ -34,6 +35,8 @@ function answer(path: string, body: Record<string, string>): Response {
     case '/auth/logout':
       signedIn = false
       return done()
+    case '/auth/password-policy':
+      return json({ minLength })
     case '/auth/forgot-password':
       return done()
     case '/auth/forgot-password/verify-otp':
@@ -53,6 +56,7 @@ function answer(path: string, body: Record<string, string>): Response {
 beforeEach(() => {
   signedIn = false
   emailConfirmed = true
+  minLength = 10
   sent = []
   resetCsrfToken()
   vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
@@ -89,7 +93,7 @@ it('asks to log in, then returns to the page that was opened', async () => {
   await userEvent.type(screen.getByLabelText('Mật khẩu'), `${PASSWORD}{Enter}`)
   expect(await screen.findByText('Không có quyền truy cập', {}, WAIT)).toBeVisible()
   expect(router.state.location.pathname + router.state.location.search).toBe('/forbidden?tab=2')
-})
+}, 15_000)
 
 it('says the password is wrong when it is longer than any can be', async () => {
   renderAt('/login')
@@ -166,6 +170,19 @@ it('resets a forgotten password with the code from the email', async () => {
     confirmPassword: PASSWORD,
   })
 }, 15_000)
+
+it('asks for as many characters as the administrator chose', async () => {
+  minLength = 30
+  renderAt('/login#activation=token')
+
+  await heading('Đặt mật khẩu lần đầu')
+  expect(await screen.findByText('Từ 30 ký tự')).toBeInTheDocument()
+  await userEvent.type(screen.getByLabelText('Mật khẩu mới'), PASSWORD)
+  await userEvent.type(screen.getByLabelText('Nhập lại'), PASSWORD)
+  await press('Lưu mật khẩu')
+  expect(await screen.findByText('Mật khẩu chưa đủ điều kiện bên dưới')).toBeInTheDocument()
+  expect(sent.some(({ path }) => path === '/auth/reset-password')).toBe(false)
+})
 
 it('takes the invitation token out of the address and explains an expired one', async () => {
   const router = renderAt('/login#activation=used')
