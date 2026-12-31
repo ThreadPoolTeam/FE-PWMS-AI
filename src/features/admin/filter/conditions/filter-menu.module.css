@@ -4,8 +4,11 @@
   pointer-events: none;
 }
 
-/* The button grows with the number, so neither covers the other. */
-.with.with {
+/*
+ * The button grows with the number, so neither covers the other. Three times, to win over the fixed
+ * width in search-bar.module.css whichever file loads last.
+ */
+.with.with.with {
   width: auto;
   padding: 0 8px 0 11px;
   color: var(--pw-ink);
