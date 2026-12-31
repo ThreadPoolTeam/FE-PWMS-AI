@@ -10,6 +10,7 @@ import {
   refusalOf,
   useFailureToast,
   useRefusalText,
+  useWaitText,
   waitSeconds,
   type Refusal,
 } from './auth-error'
@@ -44,6 +45,7 @@ export function CodeForm<T>(props: CodeFormProps<T>) {
   const { t } = useTranslation()
   const showFailure = useFailureToast()
   const refusalText = useRefusalText()
+  const waitText = useWaitText()
   const [code, setCode] = useState('')
   const [wrong, setWrong] = useState(false)
   const [problem, setProblem] = useState<ReactNode>()
@@ -84,7 +86,7 @@ export function CodeForm<T>(props: CodeFormProps<T>) {
         setProblem(t('code.wrong'))
       } else {
         setCode('')
-        if (wait) setProblem(t('login.tooMany', { count: wait }))
+        if (wait) setProblem(waitText(wait))
         else showFailure(t('code.task'), error, () => checking.mutate(value))
       }
     },

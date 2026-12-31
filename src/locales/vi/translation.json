@@ -1169,6 +1169,7 @@
     "refused": "Email hoặc mật khẩu không đúng",
     "refusedOften": "Email hoặc mật khẩu không đúng. Sai nhiều lần thì tài khoản bị khóa tạm",
     "tooMany": "Thử quá nhiều lần, chờ {{count}} giây rồi làm lại",
+    "tooManyMinutes": "Thử quá nhiều lần, chờ {{count}} phút rồi làm lại",
     "noAccount": "Chưa có tài khoản? Liên hệ quản trị viên",
     "back": "Về đăng nhập",
     "done": "Đăng nhập thành công"

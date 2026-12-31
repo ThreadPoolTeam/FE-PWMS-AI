@@ -17,6 +17,15 @@ export function waitSeconds(error: unknown): number | undefined {
   return Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : 60
 }
 
+/** How long to wait, in minutes once seconds are hard to read. */
+export function useWaitText(): (seconds: number) => string {
+  const { t } = useTranslation()
+  return (seconds) =>
+    seconds > 60
+      ? t('login.tooManyMinutes', { count: Math.ceil(seconds / 60) })
+      : t('login.tooMany', { count: seconds })
+}
+
 /** What stops the whole login, whatever is typed. */
 export type Refusal =
   { kind: 'locked' | 'network'; minutes: number } | { kind: 'deactivated' | 'expired' | 'robot' }
@@ -54,13 +63,14 @@ export function useRefusalText(): (refusal: Refusal) => NoticeText {
 export function useFailureToast() {
   const { t } = useTranslation()
   const toast = useToast()
+  const waitText = useWaitText()
 
   return (task: string, error: unknown, retry: () => void) => {
     const wait = waitSeconds(error)
     const offline = navigator.onLine ? undefined : t('status.offline.title')
     toast.error(task, {
       error,
-      reason: wait ? t('login.tooMany', { count: wait }) : offline,
+      reason: wait ? waitText(wait) : offline,
       action: { kind: 'retry', run: retry },
     })
   }

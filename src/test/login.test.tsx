@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -315,16 +315,26 @@ it.each([
   expect(screen.getByLabelText('Mật khẩu')).toBeValid()
 })
 
+it.each([
+  ['45', 'chờ 45 giây'],
+  ['3223', 'chờ 54 phút'],
+])('tells how long to wait after too many codes, %s seconds', async (seconds, text) => {
+  afterPassword = () => refuse(429, 'TOO_MANY_REQUESTS', { 'Retry-After': seconds })
+  renderAt('/login')
+  await logIn()
+
+  expect(await screen.findByText(new RegExp(text))).toBeInTheDocument()
+})
+
 it('says why when the account is deactivated while the app is open', async () => {
   refreshCode = 'ACCOUNT_DEACTIVATED'
   renderAt('/')
 
   await heading('Đăng nhập')
   expect(screen.getByRole('alert')).toHaveTextContent('Ngưng hoạt động')
-  expect(screen.getByRole('link', { name: 'pwms.ai.system@gmail.com' })).toHaveAttribute(
-    'href',
-    'mailto:pwms.ai.system@gmail.com',
-  )
+  expect(
+    within(screen.getByRole('alert')).getByRole('link', { name: 'pwms.ai.system@gmail.com' }),
+  ).toHaveAttribute('href', 'mailto:pwms.ai.system@gmail.com')
 })
 
 it('asks staff for the code from the email and remembers the device only when told to', async () => {

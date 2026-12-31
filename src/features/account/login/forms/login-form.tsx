@@ -16,6 +16,7 @@ import {
   refusalOf,
   useFailureToast,
   useRefusalText,
+  useWaitText,
   waitSeconds,
   type Refusal,
 } from './auth-error'
@@ -45,6 +46,7 @@ export function LoginForm(props: LoginFormProps) {
   const { t } = useTranslation()
   const showFailure = useFailureToast()
   const refusalText = useRefusalText()
+  const waitText = useWaitText()
   const [refusal, setRefusal] = useState(props.refusal)
   const robot = useRef<TurnstileHandle>(null)
   const [refused, setRefused] = useState(0)
@@ -77,7 +79,7 @@ export function LoginForm(props: LoginFormProps) {
         const key = refused + 1 >= WARN_AFTER ? 'login.refusedOften' : 'login.refused'
         form.setError('password', { type: 'refused', message: key }, { shouldFocus: true })
       } else if (wait) {
-        form.setError('password', { message: t('login.tooMany', { count: wait }) })
+        form.setError('password', { message: waitText(wait) })
       } else {
         showFailure(t('login.title'), error, () => login.mutate(values))
       }
