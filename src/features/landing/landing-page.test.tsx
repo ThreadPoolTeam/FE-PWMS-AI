@@ -8,6 +8,8 @@ import { LandingPage } from './landing-page'
 const scrollTo = vi.fn<(x: number, y: number) => void>()
 
 beforeEach(() => {
+  // A footer link leaves its #hash on the shared jsdom URL; start each test without it.
+  window.history.replaceState(null, '', '/')
   scrollTo.mockClear()
   vi.stubGlobal('scrollTo', scrollTo)
 })
@@ -48,4 +50,15 @@ it('opens the matching answer from the footer and moves focus to it', async () =
   const answer = document.getElementById('faq-account')
   expect(answer).toHaveAttribute('open')
   expect(answer).toHaveFocus()
+})
+
+it('gives the real support address in the footer as a mail link', () => {
+  renderPage()
+  const footer = within(screen.getByRole('contentinfo'))
+
+  const mail = footer.getByRole('link', { name: 'pwms.ai.system@gmail.com' })
+  expect(mail).toHaveAttribute('href', 'mailto:pwms.ai.system@gmail.com')
+  expect(footer.getByText('Địa chỉ: Cảng Quốc tế Nam Vân Phong, Khánh Hòa')).toBeInTheDocument()
+  expect(footer.getByText('Điện thoại: 0123 456 789')).toBeInTheDocument()
+  expect(footer.queryByText(/example\.com|Đà Nẵng/)).toBeNull()
 })

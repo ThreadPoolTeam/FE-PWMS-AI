@@ -1132,6 +1132,11 @@
     },
     "footer": {
       "description": "Phần mềm quản lý kho cho cảng biển, từ lúc báo hàng đến khi xuất kho",
+      "contact": {
+        "phone": "Điện thoại: 0123 456 789",
+        "email": "Email:",
+        "address": "Địa chỉ: Cảng Quốc tế Nam Vân Phong, Khánh Hòa"
+      },
       "page": "Tìm hiểu",
       "account": "Tài khoản",
       "getAccount": "Cách có tài khoản",
