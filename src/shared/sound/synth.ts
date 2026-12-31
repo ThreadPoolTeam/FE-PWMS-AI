@@ -7,7 +7,8 @@ function getOutput(): { audio: AudioContext; output: GainNode } {
   if (!context || !output) {
     context = new AudioContext()
     output = context.createGain()
-    output.gain.value = 0.8
+    // Loud enough for laptop speakers. Any two sounds together still stay below 1, where they would crackle.
+    output.gain.value = 1.8
     // Anything above 1500 Hz sounds sharp on small speakers.
     const soften = new BiquadFilterNode(context, { type: 'lowpass', frequency: 1500, Q: 0.4 })
     output.connect(soften).connect(context.destination)
