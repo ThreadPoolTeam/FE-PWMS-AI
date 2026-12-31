@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { SECTION_IDS, type JumpTo } from '@/features/landing/section-ids'
+import { CONTACT_EMAIL } from '@/shared/contact'
 import styles from './landing-footer.module.css'
 
 const YEAR = new Date().getFullYear()
@@ -14,10 +15,13 @@ export function LandingFooter({ onJump }: { onJump: JumpTo }) {
         <div className={styles.about}>
           <strong>{t('landing.brand')}</strong>
           <p>{t('landing.footer.description')}</p>
-          {/* Placeholders, so not links: nobody should call or write to them by accident. */}
           <address>
+            {/* The phone number is still a placeholder, so it is not a link. */}
             <span>{t('landing.footer.contact.phone')}</span>
-            <span>{t('landing.footer.contact.email')}</span>
+            <span>
+              {t('landing.footer.contact.email')}{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            </span>
             <span>{t('landing.footer.contact.address')}</span>
           </address>
         </div>

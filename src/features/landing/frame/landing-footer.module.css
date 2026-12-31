@@ -30,6 +30,15 @@
   color: var(--pw-ink-secondary);
 }
 
+.about address a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--pw-border);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+
 .footer h2 {
   margin-bottom: 4px;
   font-size: inherit;
@@ -48,6 +57,7 @@
 
 @media (hover: hover) {
   .footer li a:hover,
+  .about address a:hover,
   .bottom a:hover {
     color: var(--pw-red);
   }
