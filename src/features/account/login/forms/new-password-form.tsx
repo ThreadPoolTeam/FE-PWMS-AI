@@ -11,6 +11,7 @@ import { SubmitButton } from '@/features/account/login/controls/submit-button'
 import { TextButton } from '@/features/account/login/controls/text-button'
 import { AuthCard } from '@/features/account/login/frame/auth-card'
 import { passwordRules, passwordSchema } from '@/features/account/password/password-rules'
+import { useTopDownCheck } from '@/features/account/password/use-top-down-check'
 import { RuleList } from '@/features/account/password/rule-list'
 import { ApiError } from '@/shared/http'
 import { hasCode, useFailureToast } from './auth-error'
@@ -38,6 +39,7 @@ export function NewPasswordForm(props: NewPasswordFormProps) {
     defaultValues: { newPassword: '', confirmPassword: '' },
     mode: 'onTouched',
   })
+  const check = useTopDownCheck(form, ['newPassword', 'confirmPassword'])
   useEffect(() => form.setFocus('newPassword'), [form])
   const typed = useWatch({ control: form.control, name: 'newPassword' })
 
@@ -79,6 +81,7 @@ export function NewPasswordForm(props: NewPasswordFormProps) {
       <form
         className={styles.form}
         noValidate
+        {...check}
         onSubmit={(event) =>
           void form.handleSubmit((values) => {
             if (!save.isPending && !save.isSuccess) save.mutate({ resetToken: token, ...values })

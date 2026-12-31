@@ -179,6 +179,7 @@
       "title": "Đổi mật khẩu",
       "current": "Mật khẩu hiện tại",
       "missing": "Nhập mật khẩu hiện tại",
+      "same": "Phải khác mật khẩu hiện tại",
       "submit": "Đổi mật khẩu",
       "task": "Đổi mật khẩu",
       "tooOften": "Sai mật khẩu quá nhiều lần",

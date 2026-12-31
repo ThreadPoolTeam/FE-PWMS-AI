@@ -23,18 +23,17 @@ export function passwordRules(email?: string, minLength = MIN_LENGTH): PasswordR
   return rules
 }
 
-export const passwordSchema = (rules: PasswordRule[]) =>
-  z
-    .object({
-      newPassword: z
-        .string()
-        .max(128, 'newPassword.tooLong')
-        .refine((password) => rules.every((rule) => rule.met(password)), 'newPassword.weak'),
-      confirmPassword: z.string(),
-    })
-    .refine((values) => values.newPassword === values.confirmPassword, {
-      path: ['confirmPassword'],
-      message: 'newPassword.different',
-      // Also compare while the first field is still weak, so both problems show at once.
-      when: () => true,
-    })
+export const passwordSchema = (rules: PasswordRule[]) => {
+  const newPassword = z
+    .string()
+    .max(128, 'newPassword.tooLong')
+    .refine((password) => rules.every((rule) => rule.met(password)), 'newPassword.weak')
+
+  return z.object({ newPassword, confirmPassword: z.string() }).refine(
+    // The field above comes first: a password that is not right yet is not worth repeating.
+    (values) =>
+      values.newPassword === values.confirmPassword ||
+      !newPassword.safeParse(values.newPassword).success,
+    { path: ['confirmPassword'], message: 'newPassword.different' },
+  )
+}

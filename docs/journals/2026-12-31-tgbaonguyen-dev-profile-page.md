@@ -15,6 +15,7 @@
 
 ## Đã chốt
 
+- Các ô mật khẩu kiểm từ trên xuống, nhập ô nào trước cũng vậy. Ô trên chưa đạt thì chưa so ô “Nhập lại”. Áp dụng cả màn đặt lại mật khẩu.
 - Người dùng chỉ sửa được ảnh, số điện thoại và mật khẩu của mình. Thông tin còn lại do người quản trị sửa.
 - Mỗi lần đăng nhập là một dòng trong danh sách thiết bị, nên trang chỉ hiện 4 dòng đầu, bấm nút mới hiện hết.
 - Chữ thay ảnh đại diện lấy hai từ cuối của tên, giống các trang quản trị.

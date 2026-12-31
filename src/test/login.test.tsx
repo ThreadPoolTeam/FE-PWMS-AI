@@ -187,6 +187,18 @@ it('asks for as many characters as the administrator chose', async () => {
   expect(sent.some(({ path }) => path === '/auth/reset-password')).toBe(false)
 })
 
+it('compares the repeated password again when the one above changes', async () => {
+  renderAt('/login#activation=token')
+
+  await heading('Đặt mật khẩu lần đầu')
+  await userEvent.type(screen.getByLabelText('Nhập lại'), PASSWORD)
+  await userEvent.type(screen.getByLabelText('Mật khẩu mới'), `${PASSWORD}x`)
+  await userEvent.tab()
+  expect(await screen.findByText('Chưa trùng với ô trên')).toBeInTheDocument()
+  await userEvent.type(screen.getByLabelText('Mật khẩu mới'), '{Backspace}')
+  await waitFor(() => expect(screen.getByLabelText('Nhập lại')).toBeValid())
+})
+
 it('takes the invitation token out of the address and explains an expired one', async () => {
   const router = renderAt('/login#activation=used')
 

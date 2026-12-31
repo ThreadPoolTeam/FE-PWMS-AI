@@ -160,7 +160,7 @@ it(
     expect(await screen.findByText('Từ 14 ký tự')).toBeVisible()
     await fillPasswords('cu', 'Matkhau2026', 'khac')
     expect(screen.getByText('Mật khẩu chưa đủ điều kiện bên dưới')).toBeVisible()
-    expect(screen.getByText('Chưa trùng với ô trên')).toBeVisible()
+    expect(screen.queryByText('Chưa trùng với ô trên')).not.toBeInTheDocument()
     expect(sent).toHaveLength(0)
   },
   LONG,
@@ -316,6 +316,62 @@ it(
 
     expect(password).toHaveValue('bi-mat-1')
     expect(phone).toHaveValue('0905')
+  },
+  LONG,
+)
+
+it(
+  'checks the passwords from the top down, whichever was typed first',
+  async () => {
+    await openProfile()
+    await screen.findByText('Từ 14 ký tự')
+    const current = screen.getByLabelText('Mật khẩu hiện tại')
+    const next = screen.getByLabelText('Mật khẩu mới')
+    const again = screen.getByLabelText('Nhập lại')
+    const wrong = (field: HTMLElement) => field.getAttribute('aria-invalid') === 'true'
+
+    // From the bottom: only what is above gets the blame.
+    await userEvent.type(again, 'Matkhaumoi2026')
+    await userEvent.tab()
+    await waitFor(() => expect([current, next, again].map(wrong)).toEqual([true, true, false]))
+    expect(screen.getByText('Nhập mật khẩu hiện tại')).toBeVisible()
+
+    // The new password is right now, so the repeated one is compared with it.
+    await userEvent.type(next, 'Matkhaumoi2027')
+    await userEvent.click(current)
+    expect(await screen.findByText('Chưa trùng với ô trên')).toBeVisible()
+    expect(wrong(next)).toBe(false)
+
+    // Correcting the upper field clears the lower one.
+    await userEvent.type(next, '{Backspace}6')
+    await waitFor(() => expect(wrong(again)).toBe(false))
+
+    // The current password is compared with the new one as well.
+    await userEvent.type(current, 'Matkhaumoi2026')
+    await userEvent.tab()
+    expect(await screen.findByText('Phải khác mật khẩu hiện tại')).toBeVisible()
+    await userEvent.type(current, '7')
+    await waitFor(() => expect(wrong(next)).toBe(false))
+  },
+  LONG,
+)
+
+it(
+  'keeps what the backend said about a password while another field is left',
+  async () => {
+    await openProfile()
+    await screen.findByText('Từ 14 ký tự')
+    refusal = {
+      status: 422,
+      body: { errors: { currentPassword: ['Mật khẩu hiện tại không đúng'] } },
+    }
+    await fillPasswords('sai', 'Matkhaumoi2026')
+    await screen.findByText('Mật khẩu hiện tại không đúng')
+
+    await userEvent.click(screen.getByLabelText('Nhập lại'))
+    await userEvent.tab()
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    expect(screen.getByLabelText('Mật khẩu hiện tại')).toBeInvalid()
   },
   LONG,
 )
