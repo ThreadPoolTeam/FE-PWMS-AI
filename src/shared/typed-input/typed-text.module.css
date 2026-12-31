@@ -1,11 +1,16 @@
 .text {
   position: absolute;
-  inset: 0 11px 0 35px;
+  inset: 0 11px;
   display: flex;
   align-items: center;
   pointer-events: none;
   color: var(--pw-ink);
   white-space: pre;
+}
+
+/* After the icon. */
+:global(.anticon) + .text {
+  left: 35px;
 }
 
 .text i {

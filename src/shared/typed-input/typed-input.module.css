@@ -35,6 +35,10 @@
   transition: transform 0.35s var(--pw-spring);
 }
 
+.bare :global(.ant-input-prefix) {
+  margin-inline-end: 0;
+}
+
 .input:focus-within :global(.ant-input-prefix) {
   color: var(--pw-ink);
 }

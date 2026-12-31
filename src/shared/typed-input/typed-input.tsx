@@ -12,7 +12,7 @@ type TypedInputProps = Omit<InputProps, 'value' | 'prefix'> & {
   ref?: Ref<InputRef>
   value: string
   /** The characters are drawn right after it. */
-  icon: ReactNode
+  icon?: ReactNode
 }
 
 /** Each character fades in as it is typed. Shakes once when `aria-invalid` turns true. */
@@ -44,7 +44,7 @@ export function TypedInput({ icon, className = '', ...input }: TypedInputProps) 
   return (
     <Input
       {...input}
-      className={`${styles.input} ${className}`}
+      className={`${styles.input} ${icon ? '' : styles.bare} ${className}`}
       prefix={
         <>
           {icon}

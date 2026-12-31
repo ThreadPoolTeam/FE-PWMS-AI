@@ -1,10 +1,14 @@
-import { Input, type InputProps } from 'antd'
+import type { InputProps } from 'antd'
 import { useId, type ReactNode } from 'react'
 import { useController, type Control, type FieldPath, type FieldValues } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { TypedInput } from '@/shared/typed-input/typed-input'
 import styles from './form-field.module.css'
 
-type FormFieldProps<T extends FieldValues> = Omit<InputProps, 'name' | 'defaultValue'> & {
+type FormFieldProps<T extends FieldValues> = Omit<
+  InputProps,
+  'name' | 'value' | 'defaultValue' | 'prefix'
+> & {
   control: Control<T>
   name: FieldPath<T>
   label: string
@@ -22,7 +26,7 @@ export function FormField<T extends FieldValues>(props: FormFieldProps<T>) {
   return (
     <div className={styles.field}>
       <label htmlFor={id}>{label}</label>
-      <Input
+      <TypedInput
         {...input}
         {...field}
         id={id}

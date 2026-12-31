@@ -2,7 +2,7 @@ import type { InputProps, InputRef } from 'antd'
 import { useId, useState, type KeyboardEvent, type Ref } from 'react'
 import { useTranslation } from 'react-i18next'
 import { EyeButton } from '@/features/account/password/eye-button'
-import { TypedInput } from '@/features/account/typed-input/typed-input'
+import { TypedInput } from '@/shared/typed-input/typed-input'
 import styles from './field.module.css'
 
 type FieldProps = Omit<InputProps, 'id' | 'status' | 'value'> & {
