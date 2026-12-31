@@ -10,11 +10,12 @@ import { PasswordField } from '@/features/account/login/controls/field'
 import { SubmitButton } from '@/features/account/login/controls/submit-button'
 import { TextButton } from '@/features/account/login/controls/text-button'
 import { AuthCard } from '@/features/account/login/frame/auth-card'
+import { passwordRules, passwordSchema } from '@/features/account/password/password-rules'
+import { RuleList } from '@/features/account/password/rule-list'
 import { ApiError } from '@/shared/http'
 import { hasCode, useFailureToast } from './auth-error'
 import styles from './form.module.css'
 import { useSingleMutation } from '@/shared/use-single-mutation'
-import { MIN_LENGTH, passwordRules, passwordSchema } from './password-rules'
 
 type NewPasswordFormProps = {
   token: string
@@ -110,14 +111,7 @@ export function NewPasswordForm(props: NewPasswordFormProps) {
             />
           )}
         />
-        <ul className={styles.rules}>
-          {rules.map(({ key, met }) => (
-            <li key={key} data-met={met(typed)}>
-              <i aria-hidden />
-              {t(`newPassword.rules.${key}`, { min: minLength ?? MIN_LENGTH })}
-            </li>
-          ))}
-        </ul>
+        <RuleList rules={rules} typed={typed} minLength={minLength} />
         <SubmitButton
           label={t('newPassword.submit')}
           pending={save.isPending}

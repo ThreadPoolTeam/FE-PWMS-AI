@@ -1,7 +1,7 @@
-import { EyeInvisibleOutlined, EyeOutlined } from '@ant-design/icons'
-import { Button, Input, type InputProps, type InputRef } from 'antd'
+import { Input, type InputProps, type InputRef } from 'antd'
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type Ref } from 'react'
 import { useTranslation } from 'react-i18next'
+import { EyeButton } from '@/features/account/password/eye-button'
 import styles from './field.module.css'
 import { TypedText } from './typed-text'
 
@@ -79,16 +79,7 @@ export function PasswordField(props: Omit<FieldProps, 'type' | 'suffix' | 'hint'
       hint={capsLock ? t('login.capsLock') : undefined}
       onKeyDown={checkCapsLock}
       onKeyUp={checkCapsLock}
-      suffix={
-        <Button
-          type="text"
-          size="small"
-          className={styles.eye}
-          icon={shown ? <EyeInvisibleOutlined aria-hidden /> : <EyeOutlined aria-hidden />}
-          aria-label={t(shown ? 'login.hidePassword' : 'login.showPassword')}
-          onClick={() => setShown(!shown)}
-        />
-      }
+      suffix={<EyeButton shown={shown} onToggle={() => setShown(!shown)} className={styles.eye} />}
     />
   )
 }
