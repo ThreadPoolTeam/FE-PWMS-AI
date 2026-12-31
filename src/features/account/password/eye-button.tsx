@@ -11,7 +11,8 @@ export function EyeButton({ shown, onToggle, className }: EyeButtonProps) {
       type="text"
       size="small"
       className={className}
-      icon={shown ? <EyeInvisibleOutlined aria-hidden /> : <EyeOutlined aria-hidden />}
+      // The icon shows the current state: an open eye means the password is visible.
+      icon={shown ? <EyeOutlined aria-hidden /> : <EyeInvisibleOutlined aria-hidden />}
       aria-label={t(shown ? 'login.hidePassword' : 'login.showPassword')}
       onClick={onToggle}
     />

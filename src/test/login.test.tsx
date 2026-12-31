@@ -243,3 +243,20 @@ it('returns to the login page when the session ends while the app is open', asyn
   await press('Tải lô hàng')
   expect(await heading('Đăng nhập')).toBeInTheDocument()
 })
+
+it('shows a crossed eye while the password is hidden and an open eye once it shows', async () => {
+  renderAt('/login')
+  await heading('Đăng nhập')
+  const password = screen.getByLabelText('Mật khẩu')
+  const eye = () => screen.getByRole('button', { name: /mật khẩu$/ })
+
+  expect(password).toHaveAttribute('type', 'password')
+  expect(eye()).toHaveAccessibleName('Hiện mật khẩu')
+  expect(eye().querySelector('.anticon-eye-invisible')).not.toBeNull()
+
+  await userEvent.click(eye())
+  expect(password).toHaveAttribute('type', 'text')
+  expect(eye()).toHaveAccessibleName('Ẩn mật khẩu')
+  expect(eye().querySelector('.anticon-eye')).not.toBeNull()
+  expect(eye().querySelector('.anticon-eye-invisible')).toBeNull()
+})
