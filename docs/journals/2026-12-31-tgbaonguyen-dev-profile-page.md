@@ -8,7 +8,7 @@
 
 - Thêm trang `/me`: xem thông tin, đổi ảnh đại diện, số điện thoại, mật khẩu và đăng xuất các thiết bị khác. Mở từ menu tài khoản hoặc Ctrl+K.
 - Ảnh được cắt vuông ở giữa và thu về tối đa 512px ngay trên trình duyệt trước khi gửi, nên không kèm vị trí chụp. Thanh bên hiện ảnh thật.
-- Ô mật khẩu vẽ ô vuông theo từng ký tự và danh sách điều kiện dùng chung với trang đăng nhập, danh sách nằm ở `src/features/account/password`.
+- Hiệu ứng hiện từng ký tự của trang đăng nhập tách ra `src/features/account/typed-input`, dùng cho ô mật khẩu và số điện thoại. Danh sách điều kiện mật khẩu nằm ở `src/features/account/password`.
 - Sửa lỗi có sẵn: bật chế độ giảm chuyển động của máy thì menu tài khoản nằm ngoài màn hình, không đăng xuất được.
 - Sửa lỗi có sẵn: số trên nút lọc tràn ra ngoài khung ở trang Tài khoản.
 - Thử mọi trang với chữ dài hết mức backend nhận (tên 150, vai trò 100, lý do 500 ký tự) và sửa các chỗ bị tràn trong ngăn kéo, hộp đổi vai trò và bộ lọc.
@@ -22,4 +22,5 @@
 
 ## Còn lại
 
+- `PUT /profile` chỉ nhận số điện thoại. Muốn cho người dùng tự đổi tên thì backend phải thêm, nhóm chưa quyết.
 - Chưa thử trên Firefox, Safari và điện thoại thật.

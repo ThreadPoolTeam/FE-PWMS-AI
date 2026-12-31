@@ -1,0 +1,88 @@
+.input {
+  position: relative;
+}
+
+.input:has(input[aria-invalid='true']) {
+  animation: shake 0.42s;
+}
+
+@keyframes shake {
+  20% {
+    transform: translateX(-8px);
+  }
+
+  40% {
+    transform: translateX(7px);
+  }
+
+  60% {
+    transform: translateX(-4px);
+  }
+
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+.input :global(.ant-input-prefix) {
+  margin-inline-end: 10px;
+  color: var(--pw-ink-muted);
+  transition: color 0.2s;
+}
+
+.input :global(.ant-input-prefix) > :global(.anticon) {
+  margin: 0;
+  transition: transform 0.35s var(--pw-spring);
+}
+
+.input:focus-within :global(.ant-input-prefix) {
+  color: var(--pw-ink);
+}
+
+.input:focus-within :global(.ant-input-prefix) > :global(.anticon) {
+  transform: scale(1.14);
+}
+
+.input:has(input[aria-invalid='true']) :global(.ant-input-prefix) {
+  color: var(--pw-red);
+}
+
+/* TypedText draws the characters, so both must place them at the same distance. */
+.input input,
+.input :global(.ant-input-prefix) {
+  font-kerning: none;
+  font-variant-ligatures: none;
+}
+
+.input input[type='password'],
+.input:has(input[type='password']) :global(.ant-input-prefix) {
+  letter-spacing: 3px;
+}
+
+/* Firefox shows its own text: its password dots are wider and would not line up with the copy. */
+@supports (-moz-appearance: none) {
+  .input [data-masked] {
+    display: none;
+  }
+}
+
+@supports not (-moz-appearance: none) {
+  .input:not([data-overflow='true']) input:not(:autofill) {
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.input[data-overflow='true'] [data-masked],
+.input:has(input:autofill) [data-masked] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input:has(input[aria-invalid='true']) {
+    animation: none;
+  }
+
+  .input :global(.ant-input-prefix) > :global(.anticon) {
+    transition: none;
+  }
+}

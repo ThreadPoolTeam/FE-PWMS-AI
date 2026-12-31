@@ -53,6 +53,17 @@
   flex: none;
 }
 
+/* No room for all three, so the buttons go below together. */
+@container (width <= 280px) {
+  .form > div {
+    justify-content: flex-end;
+  }
+
+  .form .input {
+    flex-basis: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .value {
     transition: none;

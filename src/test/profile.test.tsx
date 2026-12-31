@@ -94,6 +94,8 @@ it(
     expect(screen.getByText('nam.tran@congty.vn')).toBeVisible()
 
     const field = await editPhone('12😀')
+    const drawn = field.parentElement?.querySelectorAll('[data-masked="false"] > i')
+    expect(Array.from(drawn ?? [], (letter) => letter.textContent)).toEqual(['1', '2', '😀'])
     await userEvent.keyboard('{Enter}')
     expect(await screen.findByRole('alert')).toHaveTextContent('Nhập 10 hoặc 11 số')
     expect(sent).toHaveLength(0)
@@ -298,6 +300,22 @@ it(
     await userEvent.type(field, '2')
     expect(squares()).toHaveLength(14)
     expect(rule).toHaveAttribute('data-met', 'true')
+  },
+  LONG,
+)
+
+it(
+  'lets go of the phone field when another field is chosen',
+  async () => {
+    await openProfile()
+    const phone = await editPhone('0905')
+
+    const password = screen.getByLabelText('Mật khẩu hiện tại')
+    await userEvent.click(password)
+    await userEvent.keyboard('bi-mat-1')
+
+    expect(password).toHaveValue('bi-mat-1')
+    expect(phone).toHaveValue('0905')
   },
   LONG,
 )

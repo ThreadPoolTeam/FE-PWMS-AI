@@ -1,8 +1,9 @@
-import { CheckOutlined, CloseOutlined, EditOutlined } from '@ant-design/icons'
+import { CheckOutlined, CloseOutlined, EditOutlined, PhoneOutlined } from '@ant-design/icons'
 import { useQueryClient } from '@tanstack/react-query'
-import { Button, Input, type InputRef } from 'antd'
-import { useCallback, useRef, useState, type FormEvent } from 'react'
+import { Button, type InputRef } from 'antd'
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { TypedInput } from '@/features/account/typed-input/typed-input'
 import { Note } from '@/features/admin/forms/form-field'
 import { useLeaveGuard } from '@/features/admin/forms/leave-guard'
 import { useChange } from '@/features/admin/forms/use-change'
@@ -11,8 +12,6 @@ import { Loader } from '@/shared/loader/loader'
 import { profileQuery, type Profile } from '@/shared/profile'
 import styles from './phone.module.css'
 import { updatePhone } from './profile-api'
-
-const focusInput = (input: InputRef | null) => input?.focus()
 
 /** Edited in place, because it is the only detail people may change themselves. */
 export function Phone({ profile }: { profile: Profile }) {
@@ -23,6 +22,13 @@ export function Phone({ profile }: { profile: Profile }) {
   const [error, setError] = useState<string>()
   const changed = typed !== undefined && typed.trim() !== saved
   useLeaveGuard(changed, 'page')
+
+  // Not a ref callback: Ant Design calls those again on every blur, which would pull the focus back.
+  const input = useRef<InputRef>(null)
+  const editing = typed !== undefined
+  useEffect(() => {
+    if (editing) input.current?.focus()
+  }, [editing])
 
   // Closing the field takes the focus back to the button that opened it.
   const closing = useRef(false)
@@ -71,8 +77,9 @@ export function Phone({ profile }: { profile: Profile }) {
   return (
     <form className={styles.form} noValidate onSubmit={submit}>
       <div>
-        <Input
-          ref={focusInput}
+        <TypedInput
+          ref={input}
+          icon={<PhoneOutlined aria-hidden />}
           className={styles.input}
           inputMode="tel"
           autoComplete="tel"
