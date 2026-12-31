@@ -23,6 +23,8 @@ export type User = {
   roles: { id: string; code: string; name: string; isActive: boolean }[]
   emailConfirmed: boolean
   invitationStatus: 'PENDING' | 'SENT' | 'FAILED' | null
+  /** Only administrators set one up. Everybody else gets a code by email. */
+  hasAuthenticatorApp: boolean
 }
 
 export type UserFilter = {
@@ -97,7 +99,7 @@ export const assignRoles = (user: User, roleIds: string[], reason: string) =>
   })
 
 export type UserAction =
-  'deactivate' | 'activate' | 'unlock' | 'revoke-sessions' | 'resend-invitation'
+  'deactivate' | 'activate' | 'unlock' | 'revoke-sessions' | 'resend-invitation' | 'reset-two-step'
 
 export const runUserAction = (user: User, action: UserAction, reason: string) =>
   http<unknown>(`/users/${user.id}/${action}`, {

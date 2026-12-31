@@ -45,6 +45,7 @@ const user = {
   roles: [{ id: 'r2', code: 'STAFF', name: 'Nhân viên kho', isActive: true }],
   emailConfirmed: true,
   invitationStatus: null,
+  hasAuthenticatorApp: false,
 }
 const settings = {
   version: 3,
@@ -56,6 +57,14 @@ const settings = {
     lockoutMinutes: 15,
     sessionIdleMinutes: 30,
     sessionMaxHours: 12,
+    ipFailedLoginLimit: 100,
+    ipFailedLoginLimitWithoutTurnstile: 30,
+    ipBlockMinutes: 15,
+    skipTurnstile: false,
+    lockedAccountsAlertCount: 5,
+    lockedAccountsAlertWindowMinutes: 15,
+    resetCodesAlertCount: 10,
+    alertGroupingMinutes: 30,
   },
   reason: 'Cấu hình mặc định',
   changedBy: null,
@@ -587,5 +596,58 @@ it('ignores another workbook while the accounts are being created', async () => 
     await waitFor(() => expect(sent).toHaveLength(2))
   } finally {
     delete answers['/users/import']
+  }
+}, 15_000)
+
+it('saves the checkbox for Turnstile and checks both network limits against each other', async () => {
+  renderAt('/system/security')
+  const limit = await screen.findByLabelText('Số lần sai mỗi mạng', {}, WAIT)
+  const fallback = screen.getByLabelText('Khi Turnstile không chạy')
+  await userEvent.clear(limit)
+  await userEvent.type(limit, '40')
+  await userEvent.clear(fallback)
+  await userEvent.type(fallback, '50')
+  expect(screen.getByRole('alert')).toHaveTextContent('Không được lớn hơn mức trên là 40')
+  expect(screen.getByRole('button', { name: 'Lưu' })).toBeDisabled()
+
+  await userEvent.clear(fallback)
+  await userEvent.type(fallback, '20')
+  await userEvent.click(screen.getByRole('checkbox', { name: 'Tạm bỏ qua Turnstile' }))
+  expect(screen.getByText(/Chỉ bật khi Turnstile đang lỗi/)).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+  const dialog = within(await screen.findByRole('dialog'))
+  expect(dialog.getByText('Đang bật')).toBeInTheDocument()
+  await userEvent.click(dialog.getAllByRole('radio')[0]!)
+  await userEvent.type(dialog.getByRole('textbox'), 'Turnstile đang lỗi')
+  await userEvent.click(dialog.getAllByRole('button').at(-1)!)
+  await waitFor(() => expect(sent).toHaveLength(1))
+  expect(sent[0]?.body).toMatchObject({
+    version: 3,
+    value: {
+      ...settings.value,
+      ipFailedLoginLimit: 40,
+      ipFailedLoginLimitWithoutTurnstile: 20,
+      skipTurnstile: true,
+    },
+  })
+}, 20_000)
+
+it('resets the two-step login of another administrator', async () => {
+  answers['/users/u1'] = { ...user, hasAuthenticatorApp: true }
+  try {
+    renderAt('/system/users')
+    await userEvent.click(await screen.findByText('Lê Thu Hà', {}, WAIT))
+    expect(await screen.findByText('Đã cài ứng dụng')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Thao tác khác' }))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: /Đặt lại xác thực hai bước/ }),
+    )
+    const confirm = await screen.findByRole('button', { name: 'Đặt lại' })
+    await userEvent.click(screen.getByRole('radio', { name: 'Mất điện thoại' }))
+    await userEvent.type(screen.getByRole('textbox', { name: 'Mô tả' }), 'Mất máy sáng nay')
+    await userEvent.click(confirm)
+    await waitFor(() => expect(sent[0]?.path).toBe('/users/u1/reset-two-step'))
+  } finally {
+    answers['/users/u1'] = user
   }
 }, 15_000)

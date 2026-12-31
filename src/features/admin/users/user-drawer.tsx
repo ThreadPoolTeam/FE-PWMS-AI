@@ -4,6 +4,7 @@ import {
   LockOutlined,
   LogoutOutlined,
   MailOutlined,
+  MobileOutlined,
   StopOutlined,
   TeamOutlined,
   UndoOutlined,
@@ -38,6 +39,7 @@ const icons: Record<UserAction, ReactNode> = {
   'resend-invitation': <MailOutlined aria-hidden />,
   unlock: <UnlockOutlined aria-hidden />,
   'revoke-sessions': <LogoutOutlined aria-hidden />,
+  'reset-two-step': <MobileOutlined aria-hidden />,
   activate: <UndoOutlined aria-hidden />,
   deactivate: <StopOutlined aria-hidden />,
 }
@@ -47,7 +49,9 @@ function actionsFor(user: User, isSelf: boolean): UserAction[] {
   if (!user.isActive) return ['activate']
   const actions: UserAction[] = user.isActivated ? ['revoke-sessions'] : ['resend-invitation']
   if (stateOf(user) === 'locked') actions.unshift('unlock')
-  return isSelf ? actions : [...actions, 'deactivate']
+  if (isSelf) return actions
+  if (user.hasAuthenticatorApp) actions.push('reset-two-step')
+  return [...actions, 'deactivate']
 }
 
 export function UserDrawer({ userId, onClose }: UserDrawerProps) {
@@ -183,6 +187,9 @@ function Details({ user, showEvents }: { user: User; showEvents: boolean }) {
               label: t('admin.users.phoneNumber'),
               value: user.phoneNumber && <PhoneText value={user.phoneNumber} />,
             },
+            ...(user.hasAuthenticatorApp
+              ? [{ label: t('admin.users.twoStep'), value: t('admin.users.twoStepApp') }]
+              : []),
             ...(state === 'invited' && user.invitationStatus
               ? [
                   {

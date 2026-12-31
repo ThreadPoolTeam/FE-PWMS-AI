@@ -447,6 +447,18 @@
             "Liên kết hết hạn": "Liên kết cũ đã quá 72 giờ",
             "Lý do khác": ""
           }
+        },
+        "reset-two-step": {
+          "label": "Đặt lại xác thực hai bước",
+          "title": "Đặt lại xác thực hai bước của {{name}}",
+          "effect": "Người này bị đăng xuất khỏi mọi thiết bị và phải cài lại ứng dụng xác thực ở lần đăng nhập sau. Mã dự phòng cũ không dùng được nữa",
+          "confirm": "Đặt lại",
+          "task": "Đặt lại xác thực hai bước của {{name}}",
+          "reasons": {
+            "Mất điện thoại": "Mất điện thoại đã cài ứng dụng xác thực",
+            "Đổi điện thoại": "Đổi điện thoại mới, không còn ứng dụng cũ",
+            "Lý do khác": ""
+          }
         }
       },
       "import": {
@@ -492,7 +504,9 @@
         "-createdAt": "Mới tạo trước",
         "createdAt": "Tạo lâu nhất trước"
       },
-      "people": "{{count}} người"
+      "people": "{{count}} người",
+      "twoStep": "Xác thực hai bước",
+      "twoStepApp": "Đã cài ứng dụng"
     },
     "roles": {
       "one": "Vai trò",
@@ -598,10 +612,20 @@
           "description": "Chặn người dò mật khẩu",
           "since": "Áp dụng từ lần đăng nhập tiếp theo"
         },
+        "network": {
+          "title": "Chặn mạng dò mật khẩu",
+          "description": "Đếm lần sai của mọi tài khoản từ cùng một địa chỉ IP",
+          "since": "Áp dụng từ lần đăng nhập tiếp theo"
+        },
         "session": {
           "title": "Phiên đăng nhập",
           "description": "Tự đăng xuất khi để máy trống hoặc dùng quá lâu",
           "since": "Số giờ tối đa chỉ áp dụng cho phiên mới"
+        },
+        "alerts": {
+          "title": "Thư cảnh báo",
+          "description": "Gửi cho mọi quản trị viên hệ thống và pwms.ai.system@gmail.com",
+          "since": "Áp dụng từ cảnh báo tiếp theo"
         }
       },
       "fields": {
@@ -639,6 +663,41 @@
           "label": "Phải đăng nhập lại sau",
           "hint": "Từ {{min}} đến {{max}} giờ, dù đang dùng",
           "unit": "giờ"
+        },
+        "ipFailedLoginLimit": {
+          "label": "Số lần sai mỗi mạng",
+          "hint": "Từ {{min}} đến {{max}} lần trong 1 giờ",
+          "unit": "lần"
+        },
+        "ipFailedLoginLimitWithoutTurnstile": {
+          "label": "Khi Turnstile không chạy",
+          "hint": "Từ {{min}} đến {{max}} lần, không hơn mức trên",
+          "unit": "lần"
+        },
+        "ipBlockMinutes": {
+          "label": "Chặn mạng trong",
+          "hint": "Từ {{min}} đến {{max}} phút",
+          "unit": "phút"
+        },
+        "lockedAccountsAlertCount": {
+          "label": "Báo khi nhiều tài khoản bị khóa",
+          "hint": "Từ {{min}} đến {{max}} tài khoản",
+          "unit": "tài khoản"
+        },
+        "lockedAccountsAlertWindowMinutes": {
+          "label": "Đếm tài khoản bị khóa trong",
+          "hint": "Từ {{min}} đến {{max}} phút",
+          "unit": "phút"
+        },
+        "resetCodesAlertCount": {
+          "label": "Báo khi xin nhiều mã đặt lại",
+          "hint": "Từ {{min}} đến {{max}} mã mỗi ngày cho một tài khoản",
+          "unit": "mã"
+        },
+        "alertGroupingMinutes": {
+          "label": "Gộp cảnh báo cùng loại trong",
+          "hint": "Từ {{min}} đến {{max}} phút",
+          "unit": "phút"
         }
       },
       "values": {
@@ -648,7 +707,14 @@
         "failedLoginWindowMinutes": "{{count}} phút",
         "lockoutMinutes": "{{count}} phút",
         "sessionIdleMinutes": "{{count}} phút",
-        "sessionMaxHours": "{{count}} giờ"
+        "sessionMaxHours": "{{count}} giờ",
+        "ipFailedLoginLimit": "{{count}} lần",
+        "ipFailedLoginLimitWithoutTurnstile": "{{count}} lần",
+        "ipBlockMinutes": "{{count}} phút",
+        "lockedAccountsAlertCount": "{{count}} tài khoản",
+        "lockedAccountsAlertWindowMinutes": "{{count}} phút",
+        "resetCodesAlertCount": "{{count}} mã",
+        "alertGroupingMinutes": "{{count}} phút"
       },
       "outOfRange": "Nhập số từ {{min}} đến {{max}}",
       "unsaved": "{{count}} thay đổi chưa lưu",
@@ -687,14 +753,23 @@
         "changed": "Vừa đổi, chưa lưu",
         "password": "Mật khẩu có ít nhất {{passwordMinLength}} ký tự và khác {{passwordHistoryCount}} mật khẩu gần nhất",
         "lockout": "Nhập sai {{failedLoginLimit}} lần trong {{failedLoginWindowMinutes}} phút thì bị khóa {{lockoutMinutes}} phút",
-        "session": "Để máy trống {{sessionIdleMinutes}} phút thì tự đăng xuất, dùng liên tục thì sau {{sessionMaxHours}} giờ phải đăng nhập lại"
+        "session": "Để máy trống {{sessionIdleMinutes}} phút thì tự đăng xuất, dùng liên tục thì sau {{sessionMaxHours}} giờ phải đăng nhập lại",
+        "network": "Một mạng nhập sai {{limit}} lần trong 1 giờ thì cả mạng bị chặn đăng nhập {{minutes}} phút"
       },
       "changes": "Thay đổi",
       "firstVersion": "Bản đầu tiên",
       "moreChanges": "và {{count}} mục khác",
       "state": "Trạng thái",
       "replaced": "Đã thay",
-      "compare": "Bấm để so với bản đang dùng"
+      "compare": "Bấm để so với bản đang dùng",
+      "aboveLimit": "Không được lớn hơn mức trên là {{max}}",
+      "skipTurnstile": {
+        "label": "Tạm bỏ qua Turnstile",
+        "hint": "Turnstile kiểm tra người đăng nhập không phải bot",
+        "warning": "Đăng nhập sẽ không còn kiểm tra bot. Chỉ bật khi Turnstile đang lỗi",
+        "on": "Đang bật",
+        "off": "Đang tắt"
+      }
     },
     "audit": {
       "one": "Sự kiện",
@@ -783,7 +858,9 @@
         "SECURITY_SETTINGS_UPDATED": "Đổi cấu hình bảo mật",
         "SECURITY_SETTINGS_RESTORED": "Dùng lại cấu hình cũ",
         "USERS_IMPORTED": "Nhập tài khoản từ Excel",
-        "AUDIT_EXPORTED": "Xuất nhật ký"
+        "AUDIT_EXPORTED": "Xuất nhật ký",
+        "TWO_STEP_ENABLED": "Cài ứng dụng xác thực",
+        "USER_TWO_STEP_RESET": "Đặt lại xác thực hai bước"
       },
       "fields": {
         "fullName": "Họ tên",
@@ -813,7 +890,16 @@
         "failedLoginWindowMinutes": "Số phút đếm lần sai",
         "lockoutMinutes": "Số phút khóa",
         "sessionIdleMinutes": "Số phút không dùng thì đăng xuất",
-        "sessionMaxHours": "Số giờ tối đa của phiên"
+        "sessionMaxHours": "Số giờ tối đa của phiên",
+        "ipFailedLoginLimit": "Số lần sai mỗi mạng",
+        "ipFailedLoginLimitWithoutTurnstile": "Khi Turnstile không chạy",
+        "ipBlockMinutes": "Chặn mạng trong",
+        "lockedAccountsAlertCount": "Báo khi nhiều tài khoản bị khóa",
+        "lockedAccountsAlertWindowMinutes": "Đếm tài khoản bị khóa trong",
+        "resetCodesAlertCount": "Báo khi xin nhiều mã đặt lại",
+        "alertGroupingMinutes": "Gộp cảnh báo cùng loại trong",
+        "skipTurnstile": "Tạm bỏ qua Turnstile",
+        "hasAuthenticatorApp": "Đã cài ứng dụng xác thực"
       },
       "codes": {
         "INVALID_CREDENTIALS": "Sai email hoặc mật khẩu",
@@ -826,7 +912,12 @@
         "EMAIL_CHANGED": "Email đã đổi",
         "PASSWORD_CHANGED": "Mật khẩu đã đổi",
         "PASSWORD_RESET": "Mật khẩu đã đặt lại",
-        "USER_DEACTIVATED": "Tài khoản đã ngưng"
+        "USER_DEACTIVATED": "Tài khoản đã ngưng",
+        "TOO_MANY_FAILURES": "Mạng này nhập sai quá nhiều lần",
+        "ACCOUNT_DEACTIVATED": "Tài khoản đã ngưng",
+        "OTP_INVALID_OR_EXPIRED": "Mã xác thực không đúng",
+        "TWO_STEP_RESET": "Đã đặt lại xác thực hai bước",
+        "ADMIN_ACCESS_GRANTED": "Vừa được giao quyền quản trị"
       },
       "show": "Xem {{count}} sự kiện",
       "times": "{{count}} lần",
@@ -1086,7 +1177,7 @@
     "title": "Kiểm tra hộp thư",
     "label": "Mã xác thực 6 số",
     "task": "Kiểm tra mã xác thực",
-    "resetDescription": "Nếu email này có tài khoản, mã 6 số sẽ tới trong ít phút",
+    "resetDescription": "Nếu email này có tài khoản, mã 8 ký tự sẽ tới trong ít phút",
     "verifyDescription": "Nhập mã 6 số vừa gửi để xác thực email",
     "wrong": "Mã không đúng hoặc đã hết hạn",
     "right": "Đã xác thực",
@@ -1094,7 +1185,67 @@
     "resendIn": "Gửi lại sau",
     "resend": "Gửi lại mã",
     "otherEmail": "Dùng email khác",
-    "otherAccount": "Dùng tài khoản khác"
+    "otherAccount": "Dùng tài khoản khác",
+    "lettersLabel": "Mã xác thực 8 ký tự",
+    "loginDescription": "Nhập mã 8 ký tự vừa gửi để đăng nhập",
+    "remember": "Nhớ thiết bị này 30 ngày",
+    "rememberHint": "Không chọn nếu đây là máy dùng chung",
+    "appTitle": "Mã trong ứng dụng",
+    "appDescription": "Mở Microsoft Authenticator và nhập mã 6 số của tài khoản 2TY"
+  },
+  "refusal": {
+    "locked": {
+      "title": "Tài khoản đang bị khóa tạm",
+      "description": "Có nhiều lần nhập sai. Thử lại sau {{count}} phút, liên hệ quản trị viên hoặc gửi thư tới <mail>{{email}}</mail>"
+    },
+    "network": {
+      "title": "Mạng này đang bị chặn tạm",
+      "description": "Có quá nhiều lần đăng nhập sai từ mạng này. Thử lại sau {{count}} phút, hoặc tắt VPN rồi thử lại"
+    },
+    "deactivated": {
+      "title": "Ngưng hoạt động",
+      "description": "Tài khoản của bạn đã ngưng hoạt động. Liên hệ quản trị viên hoặc gửi thư tới <mail>{{email}}</mail>"
+    },
+    "expired": {
+      "title": "Đã hết thời gian xác thực",
+      "description": "Đăng nhập lại để nhận mã mới"
+    },
+    "robot": {
+      "title": "Chưa xác minh được",
+      "description": "Chờ ô xác minh hiện dấu tích rồi thử lại"
+    }
+  },
+  "recovery": {
+    "use": "Dùng mã dự phòng",
+    "useApp": "Dùng mã trong ứng dụng",
+    "title": "Mã dự phòng",
+    "description": "Nhập một trong 10 mã bạn đã lưu khi cài ứng dụng. Mỗi mã dùng một lần",
+    "label": "Mã dự phòng",
+    "missing": "Nhập mã dự phòng",
+    "wrong": "Mã không đúng hoặc đã dùng rồi",
+    "submit": "Đăng nhập"
+  },
+  "setup": {
+    "title": "Cài ứng dụng xác thực",
+    "mailDescription": "Quản trị viên cần thêm một bước bảo vệ. Nhập mã 8 ký tự vừa gửi để bắt đầu",
+    "qr": "Mã QR để thêm tài khoản vào ứng dụng",
+    "install": "Cài Microsoft Authenticator trên điện thoại",
+    "add": "Bấm dấu +, chọn Khác rồi quét mã QR",
+    "type": "Nhập mã 6 số hiện trong ứng dụng",
+    "noCamera": "Không quét được thì nhập khóa này:"
+  },
+  "recoveryCodes": {
+    "title": "Lưu mã dự phòng",
+    "description": "Dùng khi mất điện thoại. Các mã này chỉ hiện một lần",
+    "list": "Mã dự phòng",
+    "copy": "Sao chép",
+    "copied": "Sao chép mã dự phòng",
+    "copyFailed": "Trình duyệt không cho sao chép. Hãy tải về",
+    "download": "Tải về",
+    "fileName": "2TY-ma-du-phong.txt",
+    "fileTitle": "Mã dự phòng 2TY của {{email}}. Mỗi mã dùng một lần",
+    "kept": "Tôi đã lưu các mã này",
+    "next": "Vào hệ thống"
   },
   "newPassword": {
     "title": "Đặt mật khẩu mới",

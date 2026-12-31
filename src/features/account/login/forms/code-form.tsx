@@ -1,11 +1,18 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CodeInput } from '@/features/account/login/controls/code-input'
+import { CodeInput, codeKinds, type CodeKind } from '@/features/account/login/controls/code-input'
 import { TextButton } from '@/features/account/login/controls/text-button'
 import { AuthCard } from '@/features/account/login/frame/auth-card'
 import { Loader } from '@/shared/loader/loader'
 import { playSound } from '@/shared/sound/sound'
-import { hasCode, useFailureToast, waitSeconds } from './auth-error'
+import {
+  hasCode,
+  refusalOf,
+  useFailureToast,
+  useRefusalText,
+  waitSeconds,
+  type Refusal,
+} from './auth-error'
 import { useSingleMutation } from '@/shared/use-single-mutation'
 import styles from './code-form.module.css'
 
@@ -15,20 +22,31 @@ const RESEND_SECONDS = 60
 const SHAKE_MS = 480
 
 type CodeFormProps<T> = {
-  description: ReactNode
+  kind: CodeKind
+  title?: string
+  description?: ReactNode
+  /** Shown above the boxes. */
+  children?: ReactNode
   check: (code: string) => Promise<T>
-  resend: () => Promise<void>
+  /** Left out for codes that no email brings. */
+  resend?: () => Promise<void>
   onChecked: (result: T) => void
+  /** Called instead of explaining it here, when trying another code is no use. */
+  onStopped?: (refusal: Refusal) => void
   back: ReactNode
+  /** Instead of the line about sending the code again. */
+  footer?: ReactNode
 }
 
-/** Asks for the six digits from an email and checks them as soon as the last one is typed. */
-export function CodeForm<T>({ description, check, resend, onChecked, back }: CodeFormProps<T>) {
+/** Asks for a code and checks it as soon as the last character is typed. */
+export function CodeForm<T>(props: CodeFormProps<T>) {
+  const { kind, title, description, children, check, resend, onChecked, onStopped, back } = props
   const { t } = useTranslation()
   const showFailure = useFailureToast()
+  const refusalText = useRefusalText()
   const [code, setCode] = useState('')
   const [wrong, setWrong] = useState(false)
-  const [problem, setProblem] = useState<string>()
+  const [problem, setProblem] = useState<ReactNode>()
   const [seconds, setSeconds] = useState(RESEND_SECONDS)
 
   useEffect(() => {
@@ -54,7 +72,13 @@ export function CodeForm<T>({ description, check, resend, onChecked, back }: Cod
     },
     onError: (error, value) => {
       const wait = waitSeconds(error)
-      if (hasCode(error, 'OTP_INVALID_OR_EXPIRED')) {
+      const refusal = refusalOf(error)
+      if (refusal && onStopped) {
+        onStopped(refusal)
+      } else if (refusal) {
+        setCode('')
+        setProblem(refusalText(refusal).description)
+      } else if (hasCode(error, 'OTP_INVALID_OR_EXPIRED')) {
         playSound('error')
         setWrong(true)
         setProblem(t('code.wrong'))
@@ -66,14 +90,16 @@ export function CodeForm<T>({ description, check, resend, onChecked, back }: Cod
     },
   })
   const sending = useSingleMutation({
-    mutationFn: resend,
+    mutationFn: async () => resend?.(),
     onSuccess: () => {
       setProblem(undefined)
       setSeconds(RESEND_SECONDS)
     },
     onError: (error) => {
       const wait = waitSeconds(error)
-      if (wait) setSeconds(wait)
+      const refusal = refusalOf(error)
+      if (refusal && onStopped) onStopped(refusal)
+      else if (wait) setSeconds(wait)
       else showFailure(t('code.resend'), error, () => sending.mutate())
     },
   })
@@ -84,7 +110,7 @@ export function CodeForm<T>({ description, check, resend, onChecked, back }: Cod
     setWrong(false)
     setCode(next)
     if (next) setProblem(undefined)
-    if (next.length === 6) checking.mutate(next)
+    if (next.length === codeKinds[kind].length) checking.mutate(next)
   }
 
   const state = checking.isSuccess
@@ -97,24 +123,29 @@ export function CodeForm<T>({ description, check, resend, onChecked, back }: Cod
 
   return (
     <AuthCard
-      title={t('code.title')}
+      title={title ?? t('code.title')}
       description={description}
       footer={
-        <>
-          <span>{t('code.missing')}</span>
-          {seconds > 0 ? (
-            <span>
-              {t('code.resendIn')} <strong className={styles.time}>{clock(seconds)}</strong>
-            </span>
-          ) : (
-            <TextButton disabled={sending.isPending} onClick={() => sending.mutate()}>
-              {t('code.resend')}
-            </TextButton>
-          )}
-        </>
+        resend ? (
+          <>
+            <span>{t('code.missing')}</span>
+            {seconds > 0 ? (
+              <span>
+                {t('code.resendIn')} <strong className={styles.time}>{clock(seconds)}</strong>
+              </span>
+            ) : (
+              <TextButton disabled={sending.isPending} onClick={() => sending.mutate()}>
+                {t('code.resend')}
+              </TextButton>
+            )}
+          </>
+        ) : (
+          props.footer
+        )
       }
     >
-      <CodeInput value={code} onChange={type} state={state} />
+      {children}
+      <CodeInput kind={kind} value={code} onChange={type} state={state} />
       <p className={styles.problem} role="alert">
         {state === 'checking' ? <Loader /> : problem}
       </p>

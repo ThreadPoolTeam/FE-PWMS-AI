@@ -1,0 +1,43 @@
+.guide {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 16px;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+.guide figure {
+  margin: 0;
+}
+
+.guide ol {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+  margin: 0;
+}
+
+.guide p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--pw-ink-secondary);
+}
+
+.guide p :global(.ant-typography) {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* The six boxes below need less air when the guide sits above them. */
+.guide + div {
+  margin-top: 16px;
+}
+
+@media (width <= 360px) {
+  .guide {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+}

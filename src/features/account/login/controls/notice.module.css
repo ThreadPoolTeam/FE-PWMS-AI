@@ -1,0 +1,22 @@
+.notice {
+  padding: 12px 14px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--pw-red-text);
+  overflow-wrap: anywhere;
+  background: var(--pw-red-bg);
+  border-radius: 12px;
+}
+
+.notice strong {
+  font-weight: 600;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice a {
+  font-weight: 600;
+  color: inherit;
+}

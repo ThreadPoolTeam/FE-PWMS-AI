@@ -12,7 +12,9 @@
 - Cookie truy cập chỉ sống vài phút. Gặp `UNAUTHENTICATED`, `http()` tự gia hạn phiên rồi gửi lại đúng một lần. Các request đang chờ dùng chung một lượt gia hạn. Feature không tự gọi `/auth/refresh`.
 - `SessionWarning` hỏi trước khi phiên tự hết 2 phút, hoặc một phần ba hạn nếu hạn quá ngắn. Giờ hết phiên lấy từ `/profile/sessions`, so theo `serverNow()` vì đồng hồ máy có thể sai. Các tab báo nhau khi phiên được gia hạn.
 - Trang cần đăng nhập nằm trong `RequireLogin` ở `routes.tsx`. Chưa đăng nhập, phiên bị thu hồi hoặc email chưa xác thực thì về `/login`, đăng nhập xong quay lại trang cũ.
-- `/login` gồm cả quên mật khẩu, đặt mật khẩu lần đầu từ thư mời và xác thực email. Mã đặt lại chỉ giữ trong bộ nhớ, không để trên URL.
+- `/login` gồm cả quên mật khẩu, đặt mật khẩu lần đầu từ thư mời và xác thực email. Mã đặt lại, khóa cài ứng dụng và mã dự phòng chỉ giữ trong bộ nhớ, không để trên URL.
+- Đúng mật khẩu mà backend trả `403 MFA_REQUIRED` thì chưa có phiên. `method` cho biết bước tiếp theo: `EMAIL`, `APP` hoặc `APP_SETUP`. Quá `expiresAt` hoặc gặp `LOGIN_STEP_INVALID` thì đăng nhập lại từ đầu.
+- `VITE_TURNSTILE_SITE_KEY` là khóa công khai của Turnstile, phải có ở môi trường mà backend có `Security:TurnstileSecretKey`. Mỗi mã xác minh dùng một lần, nên sau mỗi lần gửi không thành công phải lấy mã mới.
 - Gọi `resetCsrfToken()` sau khi đăng nhập và đăng xuất.
 - Không lưu token hay dữ liệu cá nhân trong `localStorage`, `sessionStorage`.
 - Ẩn nút theo quyền chỉ để dễ dùng. Backend mới là nơi chặn.
@@ -28,6 +30,7 @@
 | 404           | Báo không tìm thấy                   |
 | 409           | Báo dữ liệu đã thay đổi, cho tải lại |
 | 422           | Hiện lỗi ở từng ô                    |
+| 423, 429      | Báo phải chờ bao lâu, `Retry-After`  |
 | 5xx, mất mạng | Báo lỗi chung, cho thử lại           |
 
 Backend đổi field, route hay `code` thì sửa frontend cùng đợt.

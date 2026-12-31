@@ -14,15 +14,22 @@ const PASSWORD = 'Cang7Song2Neo'
 const WAIT = { timeout: 5000 }
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status })
-const refuse = (status: number, code: string) => json({ code }, status)
+const refuse = (status: number, code: string, headers?: HeadersInit, more?: object) =>
+  new Response(JSON.stringify({ code, ...more }), { status, headers })
 const done = () => new Response(null, { status: 204 })
 
 let signedIn: boolean
 let emailConfirmed: boolean
 let minLength: number
+/** What the login answers after the right password, instead of opening a session. */
+let afterPassword: (() => Response) | undefined
+let refreshCode: string
 let sent: { path: string; body: Record<string, string> }[]
 
-/** Answers like the backend, with one account and 123456 as the right code. */
+const RESET_CODE = 'K7M2XQ9P'
+const APP_CODE = '123456'
+
+/** Answers like the backend, with one account. */
 function answer(path: string, body: Record<string, string>): Response {
   switch (path) {
     case '/auth/antiforgery':
@@ -30,8 +37,22 @@ function answer(path: string, body: Record<string, string>): Response {
     case '/auth/login':
       if ((body.password?.length ?? 0) > 128) return refuse(422, 'VALIDATION_FAILED')
       if (body.password !== PASSWORD) return refuse(401, 'INVALID_CREDENTIALS')
+      if (afterPassword) return afterPassword()
       signedIn = true
       return json({ emailConfirmed })
+    case '/auth/login/verify':
+      if (![RESET_CODE, APP_CODE, 'ABCD-EFGH-JKLM'].includes(body.code ?? '')) {
+        return refuse(422, 'OTP_INVALID_OR_EXPIRED')
+      }
+      signedIn = true
+      return json({ emailConfirmed })
+    case '/auth/login/authenticator':
+      return json({ setupUri: 'otpauth://totp/2TY:nam?secret=ABCDEFGH', secret: 'ABCDEFGH' })
+    case '/auth/login/authenticator/confirm':
+      signedIn = true
+      return json({ emailConfirmed, recoveryCodes: ['ABCD-EFGH-JKLM', 'NPQR-STUV-WXYZ'] })
+    case '/auth/refresh':
+      return refuse(401, refreshCode)
     case '/auth/logout':
       signedIn = false
       return done()
@@ -40,7 +61,7 @@ function answer(path: string, body: Record<string, string>): Response {
     case '/auth/forgot-password':
       return done()
     case '/auth/forgot-password/verify-otp':
-      return body.otp === '123456'
+      return body.otp === RESET_CODE
         ? json({ resetToken: 'reset-1' })
         : refuse(400, 'OTP_INVALID_OR_EXPIRED')
     case '/auth/reset-password':
@@ -59,6 +80,8 @@ beforeEach(() => {
   signedIn = false
   emailConfirmed = true
   minLength = 10
+  afterPassword = undefined
+  refreshCode = 'INVALID_REFRESH_TOKEN'
   sent = []
   resetCsrfToken()
   vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
@@ -156,10 +179,11 @@ it('resets a forgotten password with the code from the email', async () => {
   await heading('Quên mật khẩu')
   await press('Gửi mã')
   await heading('Kiểm tra hộp thư')
-  await userEvent.type(screen.getByLabelText('Mã xác thực 6 số'), '000000')
+  await userEvent.type(screen.getByLabelText('Mã xác thực 8 ký tự'), 'aaaaaaaa')
   expect(await screen.findByText('Mã không đúng hoặc đã hết hạn')).toBeInTheDocument()
-  await waitFor(() => expect(screen.getByLabelText('Mã xác thực 6 số')).toHaveValue(''))
-  await userEvent.type(screen.getByLabelText('Mã xác thực 6 số'), '123456')
+  await waitFor(() => expect(screen.getByLabelText('Mã xác thực 8 ký tự')).toHaveValue(''))
+  await userEvent.click(screen.getByLabelText('Mã xác thực 8 ký tự'))
+  await userEvent.paste('k7m2-xq9p')
 
   await heading('Đặt mật khẩu mới')
   await userEvent.type(screen.getByLabelText('Mật khẩu mới'), PASSWORD)
@@ -260,3 +284,110 @@ it('shows a crossed eye while the password is hidden and an open eye once it sho
   expect(eye().querySelector('.anticon-eye')).not.toBeNull()
   expect(eye().querySelector('.anticon-eye-invisible')).toBeNull()
 })
+
+const secondStep =
+  (method: string, seconds = 600) =>
+  () =>
+    refuse(403, 'MFA_REQUIRED', undefined, {
+      method,
+      expiresAt: new Date(Date.now() + seconds * 1000).toISOString(),
+    })
+
+async function logIn() {
+  await heading('Đăng nhập')
+  await userEvent.type(screen.getByLabelText('Email'), EMAIL)
+  await userEvent.type(screen.getByLabelText('Mật khẩu'), `${PASSWORD}{Enter}`)
+}
+
+it.each([
+  ['ACCOUNT_LOCKED', 423, 'Tài khoản đang bị khóa tạm', /Thử lại sau 2 phút/],
+  ['TOO_MANY_FAILURES', 429, 'Mạng này đang bị chặn tạm', /Thử lại sau 2 phút, hoặc tắt VPN/],
+  ['ACCOUNT_DEACTIVATED', 401, 'Ngưng hoạt động', /Tài khoản của bạn đã ngưng hoạt động/],
+  ['TURNSTILE_FAILED', 422, 'Chưa xác minh được', /thử lại/],
+])('explains %s above the form, not at the password', async (code, status, title, text) => {
+  afterPassword = () => refuse(status, code, { 'Retry-After': '90' })
+  renderAt('/login')
+  await logIn()
+
+  const notice = await screen.findByRole('alert')
+  expect(notice).toHaveTextContent(title)
+  expect(notice).toHaveTextContent(text)
+  expect(screen.getByLabelText('Mật khẩu')).toBeValid()
+})
+
+it('says why when the account is deactivated while the app is open', async () => {
+  refreshCode = 'ACCOUNT_DEACTIVATED'
+  renderAt('/')
+
+  await heading('Đăng nhập')
+  expect(screen.getByRole('alert')).toHaveTextContent('Ngưng hoạt động')
+  expect(screen.getByRole('link', { name: 'pwms.ai.system@gmail.com' })).toHaveAttribute(
+    'href',
+    'mailto:pwms.ai.system@gmail.com',
+  )
+})
+
+it('asks staff for the code from the email and remembers the device only when told to', async () => {
+  afterPassword = secondStep('EMAIL')
+  renderAt('/login')
+  await logIn()
+
+  await heading('Kiểm tra hộp thư')
+  const remember = screen.getByRole('checkbox', { name: 'Nhớ thiết bị này 30 ngày' })
+  expect(remember).not.toBeChecked()
+  await userEvent.click(remember)
+  await userEvent.click(screen.getByLabelText('Mã xác thực 8 ký tự'))
+  await userEvent.paste('K7M2 XQ9P')
+
+  expect(await heading('Hồ sơ cá nhân')).toBeVisible()
+  expect(sent.find(({ path }) => path === '/auth/login/verify')?.body).toEqual({
+    code: RESET_CODE,
+    rememberDevice: true,
+  })
+}, 15_000)
+
+it('takes a recovery code from an administrator without the phone', async () => {
+  afterPassword = secondStep('APP')
+  renderAt('/login')
+  await logIn()
+
+  await heading('Mã trong ứng dụng')
+  expect(screen.queryByText('Chưa nhận được?')).not.toBeInTheDocument()
+  await press('Dùng mã dự phòng')
+  await heading('Mã dự phòng')
+  await userEvent.type(screen.getByLabelText('Mã dự phòng'), 'sai{Enter}')
+  expect(await screen.findByText('Mã không đúng hoặc đã dùng rồi')).toBeInTheDocument()
+  await userEvent.clear(screen.getByLabelText('Mã dự phòng'))
+  await userEvent.type(screen.getByLabelText('Mã dự phòng'), 'ABCD-EFGH-JKLM{Enter}')
+  expect(await heading('Hồ sơ cá nhân')).toBeVisible()
+}, 15_000)
+
+it('sets up the app and shows the recovery codes before opening the app', async () => {
+  afterPassword = secondStep('APP_SETUP')
+  renderAt('/login')
+  await logIn()
+
+  await heading('Cài ứng dụng xác thực')
+  await userEvent.click(screen.getByLabelText('Mã xác thực 8 ký tự'))
+  await userEvent.paste(RESET_CODE)
+  expect(await screen.findByText('ABCD EFGH', {}, WAIT)).toBeInTheDocument()
+  await userEvent.type(screen.getByLabelText('Mã xác thực 6 số'), APP_CODE)
+
+  await heading('Lưu mã dự phòng')
+  expect(screen.getByText('NPQR-STUV-WXYZ')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Vào hệ thống' })).toBeDisabled()
+  await userEvent.click(screen.getByRole('checkbox', { name: 'Tôi đã lưu các mã này' }))
+  await press('Vào hệ thống')
+  expect(await heading('Hồ sơ cá nhân')).toBeVisible()
+}, 20_000)
+
+it('goes back to the login when the time for the second step is over', async () => {
+  afterPassword = secondStep('EMAIL', 2)
+  renderAt('/login')
+  await logIn()
+
+  await heading('Kiểm tra hộp thư')
+  await heading('Đăng nhập')
+  expect(screen.getByRole('alert')).toHaveTextContent('Đã hết thời gian xác thực')
+  expect(screen.getByLabelText('Email')).toHaveValue(EMAIL)
+}, 15_000)

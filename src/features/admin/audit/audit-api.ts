@@ -96,6 +96,8 @@ export const actionsByTarget: Record<string, string[]> = {
     'USER_DEACTIVATED',
     'USER_UNLOCKED',
     'USER_SESSIONS_REVOKED',
+    'TWO_STEP_ENABLED',
+    'USER_TWO_STEP_RESET',
     'INVITATION_RESENT',
     'INVITATION_LINK_ISSUED',
     'INVITATION_DELIVERY',

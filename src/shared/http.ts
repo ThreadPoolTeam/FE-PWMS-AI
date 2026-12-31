@@ -9,12 +9,15 @@ export type ProblemDetails = {
   code?: string
   traceId?: string
   errors?: Record<string, string[]>
+  /** Sent with `MFA_REQUIRED`: how to finish the login, and until when. */
+  method?: string
+  expiresAt?: string
 }
 
 export class ApiError extends Error {
   readonly status: number
   readonly problem: ProblemDetails
-  /** Raw `Retry-After` header, sent with 429. */
+  /** Raw `Retry-After` header, sent with 423 and 429. */
   readonly retryAfter: string | null
 
   constructor(status: number, problem: ProblemDetails, retryAfter: string | null = null) {
@@ -114,22 +117,23 @@ async function send<T>(path: string, options: HttpOptions = {}): Promise<T> {
 /** How long another tab needs to store the cookies it has just renewed. */
 const OTHER_TAB_MS = 300
 
-let refreshing: Promise<boolean> | null = null
+let refreshing: Promise<ApiError | undefined> | null = null
 
-async function renewSession(): Promise<boolean> {
+/** Resolves with the reason when the session cannot be renewed. */
+async function renewSession(): Promise<ApiError | undefined> {
   // The old token belongs to the expired session and would be refused.
   resetCsrfToken()
   try {
     await send<void>('/auth/refresh', { method: 'POST' })
     announceRenewal()
-    return true
+    return undefined
   } catch (error) {
     if (!(error instanceof ApiError)) throw error
     if (error.problem.code === 'REFRESH_ALREADY_ROTATED') {
       await new Promise((resolve) => setTimeout(resolve, OTHER_TAB_MS))
-      return true
+      return undefined
     }
-    if (error.status === 401) return false
+    if (error.status === 401) return error
     throw error
   } finally {
     resetCsrfToken()
@@ -137,7 +141,7 @@ async function renewSession(): Promise<boolean> {
 }
 
 /** Shared by all waiting requests, because using a refresh token twice ends the session. */
-function refreshSession(): Promise<boolean> {
+function refreshSession(): Promise<ApiError | undefined> {
   refreshing ??= renewSession().finally(() => {
     refreshing = null
   })
@@ -158,8 +162,10 @@ export async function http<T>(path: string, options: HttpOptions = {}): Promise<
     const expired = code === 'UNAUTHENTICATED'
     if (!expired && code !== 'ANTIFORGERY_FAILED') throw error
 
-    const renewed = await refreshSession()
-    if (expired && !renewed) throw error
+    const refusal = await refreshSession()
+    // Says more than "not signed in", so the login page can explain it.
+    if (expired && refusal?.problem.code === 'ACCOUNT_DEACTIVATED') throw refusal
+    if (expired && refusal) throw error
     return send<T>(path, options)
   }
 }
