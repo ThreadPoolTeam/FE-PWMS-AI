@@ -98,6 +98,8 @@ export const actionsByTarget: Record<string, string[]> = {
     'USER_SESSIONS_REVOKED',
     'TWO_STEP_ENABLED',
     'USER_TWO_STEP_RESET',
+    'TRUSTED_DEVICE_REMOVED',
+    'RECOVERY_CODES_REPLACED',
     'INVITATION_RESENT',
     'INVITATION_LINK_ISSUED',
     'INVITATION_DELIVERY',

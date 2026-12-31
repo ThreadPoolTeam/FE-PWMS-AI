@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { PageHeader } from '@/features/admin/list/page-header'
 import { profileQuery } from '@/shared/profile'
 import { SessionsCard } from './devices/sessions-card'
+import { TwoStepCard } from './two-step/two-step-card'
 import { AboutCard } from './about-card'
 import { PasswordCard } from './password-card'
 import styles from './profile-page.module.css'
@@ -21,6 +22,7 @@ export function ProfilePage() {
         <div>
           <AboutCard profile={profile} />
           <SessionsCard />
+          <TwoStepCard email={profile.email} />
         </div>
         <PasswordCard profile={profile} />
       </div>

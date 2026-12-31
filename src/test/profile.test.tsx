@@ -56,6 +56,7 @@ beforeEach(() => {
     if (init.method === 'GET') {
       if (path === '/profile') return Response.json(profile)
       if (path === '/profile/sessions') return Response.json({ items: sessions })
+      if (path === '/auth/two-step') return Response.json({ method: null, devices: [] })
       if (path === '/auth/password-policy') return Response.json({ minLength: 14 })
       return Response.json({}, { status: 404 })
     }

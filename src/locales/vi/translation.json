@@ -201,6 +201,31 @@
       "endTitle": "Đăng xuất {{name}}?",
       "endEffect": "Thiết bị đó phải đăng nhập lại mới dùng tiếp được",
       "task": "Đăng xuất {{name}}"
+    },
+    "twoStep": "Đăng nhập hai bước",
+    "devices": {
+      "title": "Thiết bị đã nhớ",
+      "description": "Đăng nhập trên các thiết bị này không cần nhập mã trong thư",
+      "empty": "Chưa có thiết bị nào. Chọn Nhớ thiết bị này khi nhập mã đăng nhập để thêm",
+      "until": "Nhớ từ {{from}} đến {{to}}",
+      "forget": "Quên",
+      "forgetOne": "Quên {{name}}",
+      "forgetAll": "Quên tất cả",
+      "ask": "{{task}}?",
+      "effect": "Lần đăng nhập sau phải nhập mã trong thư. Phiên đang mở không bị đăng xuất"
+    },
+    "recovery": {
+      "title": "Mã dự phòng",
+      "description": "Dùng để đăng nhập khi không có ứng dụng xác thực",
+      "left": "Còn {{count}} trên {{total}} mã",
+      "low": "Sắp hết mã, hãy tạo bộ mới",
+      "replace": "Tạo mã mới",
+      "task": "Tạo mã dự phòng mới",
+      "effect": "Nhập mã 6 số trong ứng dụng xác thực. Các mã cũ hết dùng được ngay",
+      "missing": "Nhập đủ 6 số",
+      "tooMany": "Nhập sai quá nhiều lần. Thử lại sau {{count}} phút",
+      "once": "Lưu các mã này lại, chúng chỉ hiện một lần",
+      "done": "Xong"
     }
   },
   "admin": {
@@ -860,6 +885,8 @@
         "USERS_IMPORTED": "Nhập tài khoản từ Excel",
         "AUDIT_EXPORTED": "Xuất nhật ký",
         "TWO_STEP_ENABLED": "Cài ứng dụng xác thực",
+        "TRUSTED_DEVICE_REMOVED": "Quên thiết bị đã nhớ",
+        "RECOVERY_CODES_REPLACED": "Tạo mã dự phòng mới",
         "USER_TWO_STEP_RESET": "Đặt lại xác thực hai bước"
       },
       "fields": {
@@ -880,6 +907,7 @@
         "total": "Số tài khoản",
         "count": "Số dòng",
         "sessions": "Số phiên đã đăng xuất",
+        "devices": "Số thiết bị đã quên",
         "name": "Tên",
         "description": "Mô tả",
         "permissions": "Quyền",

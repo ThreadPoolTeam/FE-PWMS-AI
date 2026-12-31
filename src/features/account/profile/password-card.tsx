@@ -16,6 +16,7 @@ import { profileQuery, type Profile } from '@/shared/profile'
 import { useToast } from '@/shared/toast/toast-context'
 import { PasswordInput } from './password-input'
 import { changePassword, sessionsQuery, type PasswordChange } from './profile-api'
+import { twoStepQuery } from './two-step/two-step-api'
 import styles from './profile-page.module.css'
 
 const EMPTY: PasswordChange = { currentPassword: '', newPassword: '', confirmPassword: '' }
@@ -66,6 +67,8 @@ export function PasswordCard({ profile }: { profile: Profile }) {
     onDone: () => {
       form.reset(EMPTY)
       void client.invalidateQueries(sessionsQuery)
+      // A new password also forgets every remembered device.
+      void client.invalidateQueries(twoStepQuery)
     },
     onFieldErrors: (errors, code) => {
       const wrong = FIELDS.filter((name) => errors[name])

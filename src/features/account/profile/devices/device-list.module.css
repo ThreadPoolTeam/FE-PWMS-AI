@@ -74,6 +74,7 @@
   }
 
   .end {
+    flex: 1 1 calc(100% - 54px);
     margin-left: 54px;
   }
 }
