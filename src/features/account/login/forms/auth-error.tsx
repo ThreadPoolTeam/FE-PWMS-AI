@@ -1,7 +1,6 @@
-import type { ReactNode } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 import type { NoticeText } from '@/features/account/login/controls/notice'
-import { CONTACT_EMAIL } from '@/shared/contact'
+import { ContactText } from '@/shared/contact-text'
 import { ApiError } from '@/shared/http'
 import { useToast } from '@/shared/toast/toast-context'
 
@@ -40,20 +39,14 @@ export function refusalOf(error: unknown): Refusal | undefined {
   return undefined
 }
 
-const MailLink = ({ children }: { children?: ReactNode }) => (
-  <a href={`mailto:${CONTACT_EMAIL}`}>{children}</a>
-)
-
 export function useRefusalText(): (refusal: Refusal) => NoticeText {
   const { t } = useTranslation()
   return (refusal) => ({
     title: t(`refusal.${refusal.kind}.title`),
     description: (
-      <Trans
+      <ContactText
         i18nKey={`refusal.${refusal.kind}.description`}
         count={'minutes' in refusal ? refusal.minutes : undefined}
-        values={{ email: CONTACT_EMAIL }}
-        components={{ mail: <MailLink /> }}
       />
     ),
   })

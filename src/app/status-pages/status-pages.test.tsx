@@ -45,6 +45,10 @@ it('shows the facts that support needs', async () => {
   const corner = await screen.findByRole('complementary', { name: 'Thông tin lỗi' })
   expect(corner).toHaveTextContent('500')
   expect(corner).toHaveTextContent('yc-4192')
+  expect(screen.getByRole('link', { name: 'pwms.ai.system@gmail.com' })).toHaveAttribute(
+    'href',
+    'mailto:pwms.ai.system@gmail.com',
+  )
   // The tab was opened on this page, so there is nothing to go back to.
   expect(screen.queryByRole('button', { name: 'Quay lại' })).not.toBeInTheDocument()
 })

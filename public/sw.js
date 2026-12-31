@@ -2,7 +2,7 @@
 // because the app that draws the other error pages did not load. Nothing else is cached.
 
 // Raise the number after changing offline.html, so browsers fetch the new one.
-const CACHE = 'offline-2'
+const CACHE = 'offline-3'
 const PAGE = '/offline.html'
 
 self.addEventListener('install', (event) => {

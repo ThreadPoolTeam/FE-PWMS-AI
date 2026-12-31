@@ -28,6 +28,7 @@
     "code": "Mã lỗi",
     "path": "Đường dẫn",
     "requestId": "Mã yêu cầu",
+    "support": "Hỗ trợ",
     "unexpected": {
       "title": "Đã có lỗi xảy ra",
       "description": "Vui lòng tải lại trang. Nếu vẫn lỗi, hãy báo quản trị viên"
@@ -1143,7 +1144,7 @@
       },
       "account": {
         "question": "Làm sao để có tài khoản?",
-        "answer": "Quản trị viên của đơn vị bạn tạo tài khoản. Bạn sẽ nhận email để đặt mật khẩu"
+        "answer": "Quản trị viên của đơn vị bạn tạo tài khoản. Bạn sẽ nhận email để đặt mật khẩu. Cần giúp thì gửi thư tới <mail>{{email}}</mail>"
       },
       "privacy": {
         "question": "Thông tin khách hàng có được bảo vệ không?",
@@ -1156,7 +1157,7 @@
     },
     "closing": {
       "title": "Đã có tài khoản?",
-      "description": "Nếu chưa, hãy nhờ quản trị viên của đơn vị bạn tạo giúp"
+      "description": "Nếu chưa, hãy nhờ quản trị viên của đơn vị bạn tạo giúp hoặc gửi thư tới <mail>{{email}}</mail>"
     },
     "footer": {
       "description": "Phần mềm quản lý kho cho cảng biển, từ lúc báo hàng đến khi xuất kho",
@@ -1198,7 +1199,7 @@
     "refusedOften": "Email hoặc mật khẩu không đúng. Sai nhiều lần thì tài khoản bị khóa tạm",
     "tooMany": "Thử quá nhiều lần, chờ {{count}} giây rồi làm lại",
     "tooManyMinutes": "Thử quá nhiều lần, chờ {{count}} phút rồi làm lại",
-    "noAccount": "Chưa có tài khoản? Liên hệ quản trị viên",
+    "noAccount": "Chưa có tài khoản? Liên hệ quản trị viên hoặc gửi thư tới <mail>{{email}}</mail>",
     "back": "Về đăng nhập",
     "done": "Đăng nhập thành công"
   },
@@ -1299,7 +1300,7 @@
     "expired": {
       "title": "Đã hết hạn",
       "reset": "Lượt đặt lại mật khẩu này không dùng được nữa",
-      "invitation": "Liên kết trong thư không dùng được nữa. Nhờ quản trị viên gửi lại thư mới",
+      "invitation": "Liên kết trong thư không dùng được nữa. Nhờ quản trị viên gửi lại thư mới hoặc gửi thư tới <mail>{{email}}</mail>",
       "again": "Nhận mã mới"
     }
   },

@@ -232,6 +232,9 @@ it('takes the invitation token out of the address and explains an expired one', 
   await userEvent.type(screen.getByLabelText('Nhập lại'), PASSWORD)
   await press('Lưu mật khẩu')
   expect(await heading('Đã hết hạn')).toBeInTheDocument()
+  // Only an administrator can send a new invitation.
+  const help = within(screen.getByText(/^Liên kết trong thư không dùng được nữa/))
+  expect(help.getByRole('link', { name: 'pwms.ai.system@gmail.com' })).toBeInTheDocument()
 })
 
 it('asks to verify the email before opening the app', async () => {

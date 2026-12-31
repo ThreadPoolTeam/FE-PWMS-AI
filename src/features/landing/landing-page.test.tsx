@@ -52,6 +52,15 @@ it('opens the matching answer from the footer and moves focus to it', async () =
   expect(answer).toHaveFocus()
 })
 
+it('offers the support address to people without an account', () => {
+  const { container } = renderPage()
+
+  for (const place of ['#faq-account', 'section:last-of-type']) {
+    const mail = container.querySelector(`${place} a[href="mailto:pwms.ai.system@gmail.com"]`)
+    expect(mail).toHaveTextContent('pwms.ai.system@gmail.com')
+  }
+})
+
 it('gives the real support address in the footer as a mail link', () => {
   renderPage()
   const footer = within(screen.getByRole('contentinfo'))

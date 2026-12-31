@@ -20,6 +20,7 @@ import {
   waitSeconds,
   type Refusal,
 } from './auth-error'
+import { ContactText } from '@/shared/contact-text'
 import { useSingleMutation } from '@/shared/use-single-mutation'
 import styles from './form.module.css'
 
@@ -91,7 +92,11 @@ export function LoginForm(props: LoginFormProps) {
     <AuthCard
       title={t('login.title')}
       description={t('login.description')}
-      footer={t('login.noAccount')}
+      footer={
+        <span>
+          <ContactText i18nKey="login.noAccount" />
+        </span>
+      }
     >
       {refusal && <Notice {...refusalText(refusal)} />}
       <form

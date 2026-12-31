@@ -13,6 +13,7 @@ import { AuthCard } from '@/features/account/login/frame/auth-card'
 import { passwordRules, passwordSchema } from '@/features/account/password/password-rules'
 import { useTopDownCheck } from '@/features/account/password/use-top-down-check'
 import { RuleList } from '@/features/account/password/rule-list'
+import { ContactText } from '@/shared/contact-text'
 import { ApiError } from '@/shared/http'
 import { hasCode, useFailureToast } from './auth-error'
 import styles from './form.module.css'
@@ -60,7 +61,11 @@ export function NewPasswordForm(props: NewPasswordFormProps) {
       <AuthCard
         key="expired"
         title={t('newPassword.expired.title')}
-        description={t(onRestart ? 'newPassword.expired.reset' : 'newPassword.expired.invitation')}
+        description={
+          <ContactText
+            i18nKey={onRestart ? 'newPassword.expired.reset' : 'newPassword.expired.invitation'}
+          />
+        }
         footer={onRestart && <TextButton onClick={onBack}>{t('login.back')}</TextButton>}
       >
         <div className={styles.form}>

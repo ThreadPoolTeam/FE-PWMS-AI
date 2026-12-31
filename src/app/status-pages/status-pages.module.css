@@ -91,6 +91,14 @@
   font-weight: 600;
 }
 
+.facts a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--pw-border);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
 .facts :global(.ant-typography) {
   max-width: 100%;
   font-size: inherit;
