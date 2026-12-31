@@ -34,10 +34,15 @@
   }
 }
 
-/* The field with its two buttons needs the whole row on a phone. */
 @container (width <= 420px) {
-  .body dl > div:has(form) {
+  /* A value that does not fit beside its name goes below it, still at the right edge. */
+  .body dl > div {
     flex-wrap: wrap;
+    gap: 2px 16px;
+  }
+
+  /* The field with its two buttons needs the whole row. */
+  .body dl > div:has(form) {
     gap: 6px;
   }
 

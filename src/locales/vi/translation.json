@@ -188,6 +188,8 @@
     "sessions": {
       "title": "Thiết bị đang đăng nhập",
       "description": "Thấy thiết bị lạ thì đăng xuất nó rồi đổi mật khẩu",
+      "all": "Xem hết {{count}} thiết bị",
+      "less": "Thu gọn danh sách",
       "device": "{{browser}} trên {{system}}",
       "unknown": "Thiết bị không rõ",
       "since": "Đăng nhập lúc {{time}}",

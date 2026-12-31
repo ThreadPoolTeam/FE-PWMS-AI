@@ -261,3 +261,24 @@ it(
   },
   LONG,
 )
+
+it(
+  'shows a few logins first and the rest when asked',
+  async () => {
+    sessions = [
+      ...Array.from({ length: 11 }, (_, index) => session(`old-${index}`, false, null)),
+      session('now', true, null),
+    ]
+    await openProfile()
+
+    const button = await screen.findByRole('button', { name: 'Xem hết 12 thiết bị' })
+    expect(screen.getByText('Thiết bị này')).toBeVisible()
+    expect(screen.getAllByRole('button', { name: /^Đăng xuất / })).toHaveLength(3)
+
+    await userEvent.click(button)
+    expect(screen.getAllByRole('button', { name: /^Đăng xuất / })).toHaveLength(11)
+    await userEvent.click(screen.getByRole('button', { name: 'Thu gọn danh sách' }))
+    expect(screen.getAllByRole('button', { name: /^Đăng xuất / })).toHaveLength(3)
+  },
+  LONG,
+)

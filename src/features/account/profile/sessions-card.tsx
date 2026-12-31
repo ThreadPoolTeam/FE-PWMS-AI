@@ -20,6 +20,9 @@ const ICONS = {
   phone: <MobileOutlined aria-hidden />,
 }
 
+/** Every login adds one until it runs out, so a list of all of them would fill the page. */
+const SHOWN = 4
+
 function useDeviceName() {
   const { t } = useTranslation()
   return ({ userAgent }: Session) => {
@@ -37,6 +40,7 @@ export function SessionsCard() {
   const nameOf = useDeviceName()
   const [ending, setEnding] = useState<Session>()
   const [asking, setAsking] = useState(false)
+  const [all, setAll] = useState(false)
 
   const end = useChange({
     task: t('me.sessions.task', { name: ending ? nameOf(ending) : '' }),
@@ -64,7 +68,7 @@ export function SessionsCard() {
       )}
       {query.data && (
         <ul className={styles.sessions}>
-          {query.data.map((session) => (
+          {query.data.slice(0, all ? undefined : SHOWN).map((session) => (
             <li key={session.id}>
               <span className={styles.icon}>{ICONS[readDevice(session.userAgent).kind]}</span>
               <span className={styles.text}>
@@ -93,6 +97,13 @@ export function SessionsCard() {
             </li>
           ))}
         </ul>
+      )}
+      {query.data && query.data.length > SHOWN && (
+        <div className={styles.more}>
+          <Button aria-expanded={all} onClick={() => setAll(!all)}>
+            {all ? t('me.sessions.less') : t('me.sessions.all', { count: query.data.length })}
+          </Button>
+        </div>
       )}
       <FitDialog
         open={asking}
