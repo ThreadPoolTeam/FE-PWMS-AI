@@ -8,6 +8,7 @@ import { z } from 'zod'
 import { FitDialog } from '@/features/admin/forms/fit-dialog'
 import { FormField, Note } from '@/features/admin/forms/form-field'
 import { useChange } from '@/features/admin/forms/use-change'
+import { isCode, NOT_CODE } from '@/features/admin/users/form/user-schema'
 import styles from './role-dialog.module.css'
 import { allRolesQuery, cloneRole, updateRole, type Role } from './roles-api'
 
@@ -20,6 +21,8 @@ type RoleDialogProps = {
   onClose: () => void
 }
 
+const CODE_MAX = 64
+
 const schema = (creating: boolean) =>
   z.object({
     sourceRoleId: z.string().refine((id) => !creating || id !== '', 'admin.roles.errors.source'),
@@ -27,8 +30,9 @@ const schema = (creating: boolean) =>
     code: z
       .string()
       .trim()
+      // The same rule as the server: separators only between letters or digits.
       .refine(
-        (code) => !creating || /^[A-Za-z0-9._-]{1,64}$/.test(code),
+        (code) => !creating || (code.length <= CODE_MAX && isCode(code)),
         'admin.roles.errors.code',
       ),
     description: z.string().trim().max(500, 'admin.roles.errors.description'),
@@ -126,6 +130,8 @@ export function RoleDialog({ role, source, open, onClose }: RoleDialogProps) {
             name="code"
             label={t('admin.roles.code')}
             hint={t('admin.roles.codeHint')}
+            drop={NOT_CODE}
+            maxLength={CODE_MAX}
             autoComplete="off"
           />
         )}

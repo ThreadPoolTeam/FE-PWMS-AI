@@ -29,6 +29,7 @@ import { RolesDialog } from './form/roles-dialog'
 import styles from './user-drawer.module.css'
 import { UserFormDrawer } from './form/user-form-drawer'
 import { stateOf, stateTones } from './user-state'
+import { PhoneText } from '@/shared/phone/phone-input'
 import { runUserAction, userQuery, type User, type UserAction } from './users-api'
 
 type UserDrawerProps = { userId: string | undefined; onClose: () => void }
@@ -178,7 +179,10 @@ function Details({ user, showEvents }: { user: User; showEvents: boolean }) {
               label: t('admin.users.emailState'),
               value: t(user.emailConfirmed ? 'admin.users.confirmed' : 'admin.users.unconfirmed'),
             },
-            { label: t('admin.users.phoneNumber'), value: user.phoneNumber },
+            {
+              label: t('admin.users.phoneNumber'),
+              value: user.phoneNumber && <PhoneText value={user.phoneNumber} />,
+            },
             ...(state === 'invited' && user.invitationStatus
               ? [
                   {

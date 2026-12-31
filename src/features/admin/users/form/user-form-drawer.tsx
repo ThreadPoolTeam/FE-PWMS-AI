@@ -8,11 +8,12 @@ import { SideDrawer } from '@/features/admin/details/side-drawer'
 import { Choices } from '@/features/admin/forms/choices'
 import { SaveButton } from '@/features/admin/forms/fit-dialog'
 import { FieldGroup, FieldPair, FormField, Note } from '@/features/admin/forms/form-field'
+import { PhoneField } from '@/features/admin/forms/phone-field'
 import { cleanReason, ReasonText } from '@/features/admin/forms/reason-text'
 import { useChange } from '@/features/admin/forms/use-change'
 import { allRolesQuery } from '@/features/admin/roles/roles-api'
 import styles from './user-form-drawer.module.css'
-import { emailChanged, userSchema, type UserFormValues } from './user-schema'
+import { NOT_CODE, emailChanged, LIMITS, userSchema, type UserFormValues } from './user-schema'
 import { createUser, updateUser, type User } from '@/features/admin/users/users-api'
 
 type UserFormDrawerProps = {
@@ -106,6 +107,7 @@ export function UserFormDrawer({ user, open, onClose }: UserFormDrawerProps) {
             control={control}
             name="fullName"
             label={t('admin.users.fullName')}
+            maxLength={LIMITS.fullName}
             autoComplete="off"
           />
           <FieldPair>
@@ -113,12 +115,15 @@ export function UserFormDrawer({ user, open, onClose }: UserFormDrawerProps) {
               control={control}
               name="employeeCode"
               label={t('admin.users.employeeCode')}
+              maxLength={LIMITS.employeeCode}
+              drop={NOT_CODE}
               autoComplete="off"
             />
             <FormField
               control={control}
               name="department"
               label={t('admin.users.department')}
+              maxLength={LIMITS.department}
               autoComplete="off"
             />
           </FieldPair>
@@ -128,17 +133,12 @@ export function UserFormDrawer({ user, open, onClose }: UserFormDrawerProps) {
             control={control}
             name="email"
             label={t('admin.users.email')}
+            maxLength={LIMITS.email}
             inputMode="email"
             autoComplete="off"
           />
           {user && <EmailReason form={form} email={user.email} />}
-          <FormField
-            control={control}
-            name="phoneNumber"
-            label={t('admin.users.phoneOptional')}
-            inputMode="tel"
-            autoComplete="off"
-          />
+          <PhoneField control={control} name="phoneNumber" label={t('admin.users.phoneOptional')} />
         </FieldGroup>
         {!user && <NewAccountFields form={form} />}
       </form>

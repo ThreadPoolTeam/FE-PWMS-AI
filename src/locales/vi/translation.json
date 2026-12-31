@@ -214,6 +214,7 @@
     "system": "Hệ thống",
     "loading": "Đang tải",
     "filled": "{{filled}} trên {{total}} ô",
+    "count": "{{count}} trên {{max}} ký tự",
     "filter": {
       "today": "Hôm nay",
       "days": "{{count}} ngày qua",
@@ -368,12 +369,20 @@
         "Lý do khác": ""
       },
       "errors": {
-        "fullName": "Nhập họ tên, tối đa 150 ký tự",
-        "employeeCode": "Chỉ dùng chữ không dấu, số, dấu chấm và gạch, tối đa 32 ký tự",
-        "department": "Nhập bộ phận, tối đa 100 ký tự",
-        "email": "Nhập email đầy đủ, như ten@congty.vn",
-        "phoneNumber": "Nhập 10 hoặc 11 số bắt đầu bằng 0, hoặc + kèm mã nước",
-        "roleIds": "Chọn ít nhất một vai trò"
+        "fullName": "Họ tên chỉ gồm chữ cái, khoảng trắng và các dấu ' - . (cần ít nhất 2 chữ cái)",
+        "employeeCode": "Mã chỉ gồm chữ không dấu, số và các dấu . _ -, mở đầu và kết thúc bằng chữ hoặc số",
+        "department": "Bộ phận cần có chữ cái, chỉ dùng chữ, số, khoảng trắng và các dấu & - / . , ( )",
+        "email": "Email chưa đúng dạng, ví dụ ten@congty.vn",
+        "phoneNumber": "Số điện thoại chưa đúng với {{country}}, ví dụ {{example}}",
+        "roleIds": "Chọn ít nhất một vai trò",
+        "fullNameEmpty": "Nhập họ tên",
+        "fullNameLong": "Họ tên tối đa 150 ký tự",
+        "employeeCodeEmpty": "Nhập mã nhân viên",
+        "employeeCodeLong": "Mã nhân viên tối đa 32 ký tự",
+        "departmentEmpty": "Nhập bộ phận",
+        "departmentLong": "Bộ phận tối đa 100 ký tự",
+        "emailEmpty": "Nhập email",
+        "emailLong": "Email tối đa 254 ký tự"
       },
       "actions": {
         "deactivate": {
@@ -514,7 +523,7 @@
       "errors": {
         "source": "Chọn một vai trò để lấy quyền",
         "name": "Nhập tên, tối đa 100 ký tự",
-        "code": "Chỉ dùng chữ không dấu, số, dấu chấm và gạch, tối đa 64 ký tự",
+        "code": "Mã chỉ gồm chữ không dấu, số và các dấu . _ -, mở đầu và kết thúc bằng chữ hoặc số",
         "description": "Tối đa 500 ký tự",
         "duplicate": "Mã này đã có vai trò khác dùng"
       },
@@ -1115,5 +1124,9 @@
     "hint": "Tìm trang, tên người hoặc mã nhân viên",
     "pages": "Trang",
     "people": "Tài khoản"
+  },
+  "phone": {
+    "country": "Mã vùng",
+    "noCountry": "Không có nước khớp"
   }
 }

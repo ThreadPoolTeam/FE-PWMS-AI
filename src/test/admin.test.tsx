@@ -278,6 +278,64 @@ it('suspends an account only with a reason', async () => {
   )
 }, 15_000)
 
+it('limits the account fields while typing and saves a foreign number with its code', async () => {
+  renderAt('/system/users')
+  await userEvent.click(await screen.findByRole('button', { name: 'Tạo tài khoản' }, WAIT))
+  const form = within(await screen.findByRole('dialog'))
+  const name = form.getByLabelText('Họ tên')
+  await userEvent.click(name)
+  await userEvent.paste('a'.repeat(200))
+  expect(name).toHaveValue('a'.repeat(150))
+  expect(form.getByText('150 trên 150 ký tự')).toBeInTheDocument()
+  await userEvent.clear(name)
+  await userEvent.type(name, 'Trần Hà')
+
+  const code = form.getByLabelText('Mã nhân viên')
+  await userEvent.type(code, 'NV 01Đ!')
+  expect(code).toHaveValue('NV01')
+  await userEvent.type(form.getByLabelText('Bộ phận'), 'Kho')
+  await userEvent.type(form.getByLabelText('Email'), 'ha@congty.vn')
+
+  const phone = form.getByLabelText('Số điện thoại (không bắt buộc)')
+  await userEvent.type(phone, 'abc0000000000')
+  expect(phone).toHaveValue('0000000000')
+  await userEvent.tab()
+  expect(await form.findByText(/chưa đúng với Việt Nam, ví dụ/)).toBeInTheDocument()
+
+  await userEvent.type(form.getByRole('combobox', { name: 'Mã vùng' }), 'nhat')
+  await userEvent.click(await screen.findByText('Nhật Bản'))
+  await userEvent.clear(phone)
+  await userEvent.type(phone, '90 1234 5678')
+  await userEvent.click(form.getByRole('checkbox', { name: 'Nhân viên kho' }))
+  await userEvent.click(form.getByRole('button', { name: 'Tạo tài khoản' }))
+  await waitFor(() =>
+    expect(sent.find(({ path }) => path === '/users')?.body).toMatchObject({
+      employeeCode: 'NV01',
+      phoneNumber: '+819012345678',
+    }),
+  )
+}, 20_000)
+
+it('keeps a role code to the same rule as the server while typing', async () => {
+  renderAt('/system/roles')
+  await userEvent.click(await screen.findByRole('button', { name: 'Tạo vai trò' }, WAIT))
+  const form = within(await screen.findByRole('dialog'))
+  const code = form.getByLabelText('Mã vai trò')
+
+  await userEvent.type(code, 'TRUONG CA#Đ-')
+  expect(code).toHaveValue('TRUONGCA-')
+  await userEvent.tab()
+  expect(
+    await form.findByText(
+      'Mã chỉ gồm chữ không dấu, số và các dấu . _ -, mở đầu và kết thúc bằng chữ hoặc số',
+    ),
+  ).toBeInTheDocument()
+
+  await userEvent.clear(code)
+  await userEvent.paste('A'.repeat(80))
+  expect(code).toHaveValue('A'.repeat(64))
+})
+
 it('shows what the backend refused next to its field', async () => {
   refusal = {
     status: 409,
