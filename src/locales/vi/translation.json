@@ -1148,7 +1148,7 @@
       },
       "privacy": {
         "question": "Thông tin khách hàng có được bảo vệ không?",
-        "answer": "Có. Mỗi người chỉ xem được kho mình phụ trách. Tên khách và điều khoản hợp đồng được che trước khi gửi tới dịch vụ AI bên ngoài"
+        "answer": "Có. Mỗi người chỉ dùng được chức năng theo vai trò của mình, và thao tác quan trọng được ghi vào nhật ký"
       },
       "dangerous": {
         "question": "Có quản lý hàng nguy hiểm không?",
@@ -1169,11 +1169,190 @@
       "page": "Tìm hiểu",
       "account": "Tài khoản",
       "getAccount": "Cách có tài khoản",
-      "privacy": "Bảo vệ thông tin",
+      "policy": "Chính sách",
       "devices": "Dùng trên",
       "devicesDescription": "Máy tính và máy tính bảng, mở bằng trình duyệt",
       "copyright": "© {{year}} 2TY",
       "backToTop": "Lên đầu trang"
+    }
+  },
+  "policy": {
+    "pageTitle": "{{title}}, 2TY",
+    "effective": "Có hiệu lực từ {{date}}",
+    "draft": "Bản dùng cho đồ án, chưa được chuyên gia pháp lý duyệt",
+    "contents": "Nội dung",
+    "contact": "Có câu hỏi? Gửi thư tới <mail>{{email}}</mail>. Địa chỉ: Cảng Quốc tế Nam Vân Phong, Khánh Hòa",
+    "privacy": {
+      "title": "Chính sách quyền riêng tư",
+      "sections": [
+        {
+          "id": "scope",
+          "title": "Phạm vi",
+          "text": [
+            "Chính sách này áp dụng cho người có tài khoản 2TY và người xem trang giới thiệu. Đơn vị quản lý dữ liệu là Nhóm phát triển 2TY, đồ án SEP490, Đại học FPT."
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Chúng tôi lưu gì",
+          "table": {
+            "head": ["Loại", "Gồm"],
+            "rows": [
+              [
+                "Tài khoản",
+                "Họ tên, mã nhân viên, bộ phận, email, số điện thoại và ảnh đại diện nếu có"
+              ],
+              [
+                "Đăng nhập",
+                "Thời điểm đăng nhập, địa chỉ IP, loại trình duyệt và thiết bị, số lần nhập sai, các thiết bị bạn chọn nhớ"
+              ],
+              ["Nhật ký thao tác", "Ai làm gì, lúc nào, giá trị trước và sau khi đổi, lý do"]
+            ]
+          },
+          "after": [
+            "Mật khẩu và mã dự phòng chỉ lưu ở dạng băm, không ai đọc lại được. Khóa của ứng dụng xác thực được mã hóa."
+          ]
+        },
+        {
+          "id": "purpose",
+          "title": "Dùng để làm gì",
+          "text": [
+            "Để bạn đăng nhập, phân quyền, gửi thư về tài khoản, bảo vệ tài khoản và tra lại thao tác khi cần. Chúng tôi không bán dữ liệu và không dùng để quảng cáo."
+          ]
+        },
+        {
+          "id": "access",
+          "title": "Ai xem được",
+          "text": ["Quản trị viên có quyền phù hợp xem được thông tin tài khoản và nhật ký."],
+          "list": [
+            "Neon lưu cơ sở dữ liệu, đặt tại Singapore",
+            "Resend gửi thư của hệ thống",
+            "Cloudflare kiểm tra người thật khi đăng nhập"
+          ],
+          "after": ["Ba nhà cung cấp trên xử lý dữ liệu thay chúng tôi."]
+        },
+        {
+          "id": "retention",
+          "title": "Lưu bao lâu",
+          "list": [
+            "Tài khoản đã ngưng: giữ lại để tra cứu cho tới khi kết thúc dự án, trừ khi bạn yêu cầu xóa",
+            "Nhật ký thao tác: giữ ít nhất 5 năm khi dùng chính thức",
+            "Thiết bị đã nhớ: 30 ngày, hoặc tới khi bạn chọn quên"
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "Cookie",
+          "text": [
+            "2TY chỉ dùng cookie cần để đăng nhập, chống giả mạo yêu cầu và nhớ thiết bị khi bạn chọn. Trình duyệt của bạn cũng nhớ lựa chọn bật hoặc tắt âm thanh. Không có cookie quảng cáo hay theo dõi."
+          ]
+        },
+        {
+          "id": "robots",
+          "title": "Chống bot",
+          "text": [
+            "Khi bạn đăng nhập hoặc quên mật khẩu, Cloudflare Turnstile có thể kiểm tra bạn có phải người thật không. Cloudflare nhận địa chỉ IP và thông tin trình duyệt để làm việc này. Xem <turnstile>chính sách của Cloudflare Turnstile</turnstile>."
+          ]
+        },
+        {
+          "id": "rights",
+          "title": "Quyền của bạn",
+          "text": [
+            "Bạn tự xem hồ sơ, đổi số điện thoại, ảnh đại diện và đăng xuất thiết bị lạ. Để sửa thông tin khác, xem hoặc yêu cầu xóa dữ liệu, hãy liên hệ quản trị viên hoặc gửi thư tới <mail>{{email}}</mail>.",
+            "Chúng tôi trả lời trong 7 ngày làm việc. Một số dữ liệu phải giữ lại, ví dụ nhật ký thao tác."
+          ]
+        }
+      ]
+    },
+    "security": {
+      "title": "Bảo mật dữ liệu",
+      "sections": [
+        {
+          "id": "account",
+          "title": "Tài khoản",
+          "list": [
+            "Tài khoản do quản trị viên tạo, bạn tự đặt mật khẩu qua thư mời dùng một lần",
+            "Đăng nhập có bước thứ hai: mã gửi qua thư, hoặc mã trong ứng dụng xác thực với quản trị viên",
+            "Nhập sai nhiều lần thì tài khoản bị khóa tạm",
+            "Phiên tự hết khi bạn không dùng hoặc đã đăng nhập quá lâu",
+            "Bạn xem được các thiết bị đang đăng nhập và đăng xuất từng thiết bị",
+            "Bạn nhận thư khi mật khẩu thay đổi hoặc tài khoản bị khóa"
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Dữ liệu",
+          "list": [
+            "Mật khẩu được băm trước khi lưu",
+            "Cookie đăng nhập chỉ gửi qua kết nối mã hóa, mã chạy trên trang không đọc được",
+            "Mỗi người chỉ dùng được chức năng theo vai trò của mình",
+            "Thao tác quan trọng được ghi vào nhật ký"
+          ]
+        },
+        {
+          "id": "advice",
+          "title": "Bạn nên làm",
+          "list": [
+            "Không chia sẻ mật khẩu và mã xác thực với bất kỳ ai, kể cả người tự nhận là nhân viên hỗ trợ",
+            "Không chọn nhớ thiết bị và nhớ đăng xuất khi dùng máy chung",
+            "Thấy thiết bị lạ thì đăng xuất thiết bị đó rồi đổi mật khẩu"
+          ]
+        },
+        {
+          "id": "report",
+          "title": "Báo sự cố",
+          "text": [
+            "Nghi bị lộ tài khoản hoặc thấy lỗ hổng, hãy báo ngay cho quản trị viên hoặc gửi thư tới <mail>{{email}}</mail>. Không gửi mật khẩu trong thư."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Điều khoản sử dụng",
+      "sections": [
+        {
+          "id": "users",
+          "title": "Ai được dùng",
+          "text": [
+            "2TY dành cho nhân viên được đơn vị cấp tài khoản. Khách hàng của kho không đăng nhập vào 2TY."
+          ]
+        },
+        {
+          "id": "duties",
+          "title": "Trách nhiệm của bạn",
+          "list": [
+            "Giữ kín mật khẩu, không dùng chung tài khoản",
+            "Nhập thông tin đúng thực tế và chỉ dùng cho công việc",
+            "Không tìm cách vượt quyền, dò tài khoản, làm gián đoạn hệ thống hoặc lấy dữ liệu khi chưa được phép"
+          ]
+        },
+        {
+          "id": "suspension",
+          "title": "Khóa và ngưng tài khoản",
+          "text": [
+            "Tài khoản bị khóa tạm khi nhập sai mật khẩu nhiều lần. Quản trị viên có thể ngưng tài khoản khi bạn nghỉ việc, đổi việc hoặc khi nghi bị lộ. Tài khoản đã ngưng không đăng nhập được và mọi thiết bị bị đăng xuất."
+          ]
+        },
+        {
+          "id": "support",
+          "title": "Phạm vi hỗ trợ",
+          "text": ["2TY hiện chỉ hỗ trợ hàng thông thường, chưa hỗ trợ hàng nguy hiểm."]
+        },
+        {
+          "id": "outage",
+          "title": "Gián đoạn",
+          "text": [
+            "Hệ thống có thể tạm ngừng để bảo trì hoặc do sự cố. Chúng tôi báo lịch bảo trì qua thư trước ít nhất 3 ngày."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Thay đổi điều khoản",
+          "text": [
+            "Khi có thay đổi quan trọng, chúng tôi báo qua thư trước khi áp dụng ít nhất 3 ngày."
+          ]
+        }
+      ]
     }
   },
   "login": {
@@ -1200,6 +1379,7 @@
     "tooMany": "Thử quá nhiều lần, chờ {{count}} giây rồi làm lại",
     "tooManyMinutes": "Thử quá nhiều lần, chờ {{count}} phút rồi làm lại",
     "noAccount": "Chưa có tài khoản? Liên hệ quản trị viên hoặc gửi thư tới <mail>{{email}}</mail>",
+    "policies": "Xem <terms>Điều khoản sử dụng</terms> và <privacy>Chính sách quyền riêng tư</privacy>",
     "back": "Về đăng nhập",
     "done": "Đăng nhập thành công"
   },

@@ -1,12 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { POLICIES } from '@/features/landing/policy/policies'
 import { SECTION_IDS, type JumpTo } from '@/features/landing/section-ids'
 import { CONTACT_EMAIL } from '@/shared/contact'
+import { SectionLink } from './section-link'
 import styles from './landing-footer.module.css'
 
 const YEAR = new Date().getFullYear()
 
-export function LandingFooter({ onJump }: { onJump: JumpTo }) {
+export function LandingFooter({ onJump }: { onJump?: JumpTo }) {
   const { t } = useTranslation()
 
   return (
@@ -30,9 +32,9 @@ export function LandingFooter({ onJump }: { onJump: JumpTo }) {
           <ul>
             {SECTION_IDS.map((id) => (
               <li key={id}>
-                <a href={`#${id}`} onClick={onJump}>
+                <SectionLink to={id} onJump={onJump}>
                   {t(`landing.nav.${id}`)}
-                </a>
+                </SectionLink>
               </li>
             ))}
           </ul>
@@ -44,15 +46,20 @@ export function LandingFooter({ onJump }: { onJump: JumpTo }) {
               <Link to="/login">{t('landing.login')}</Link>
             </li>
             <li>
-              <a href="#faq-account" onClick={onJump}>
+              <SectionLink to="faq-account" onJump={onJump}>
                 {t('landing.footer.getAccount')}
-              </a>
+              </SectionLink>
             </li>
-            <li>
-              <a href="#faq-privacy" onClick={onJump}>
-                {t('landing.footer.privacy')}
-              </a>
-            </li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-policy">
+          <h2 id="footer-policy">{t('landing.footer.policy')}</h2>
+          <ul>
+            {POLICIES.map((policy) => (
+              <li key={policy}>
+                <Link to={`/${policy}`}>{t(`policy.${policy}.title`)}</Link>
+              </li>
+            ))}
           </ul>
         </nav>
         <div>

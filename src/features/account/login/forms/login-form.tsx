@@ -2,7 +2,8 @@ import { LockOutlined, MailOutlined } from '@ant-design/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { z } from 'zod'
 import { logIn, type SecondStepInfo } from '@/features/account/account-api'
 import { Field, PasswordField } from '@/features/account/login/controls/field'
@@ -95,6 +96,12 @@ export function LoginForm(props: LoginFormProps) {
       footer={
         <span>
           <ContactText i18nKey="login.noAccount" />
+          <small className={styles.policies}>
+            <Trans
+              i18nKey="login.policies"
+              components={{ terms: <Link to="/terms" />, privacy: <Link to="/privacy" /> }}
+            />
+          </small>
         </span>
       }
     >

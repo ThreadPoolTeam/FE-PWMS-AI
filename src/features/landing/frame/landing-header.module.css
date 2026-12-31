@@ -73,6 +73,12 @@
   margin-left: auto;
 }
 
+@media print {
+  .header {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .header nav {
     display: none;
