@@ -22,6 +22,14 @@
   margin-top: 12px;
 }
 
+.about address {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+  font-style: normal;
+  color: var(--pw-ink-secondary);
+}
+
 .footer h2 {
   margin-bottom: 4px;
   font-size: inherit;

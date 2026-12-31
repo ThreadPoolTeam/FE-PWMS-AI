@@ -14,6 +14,12 @@ export function LandingFooter({ onJump }: { onJump: JumpTo }) {
         <div className={styles.about}>
           <strong>{t('landing.brand')}</strong>
           <p>{t('landing.footer.description')}</p>
+          {/* Placeholders, so not links: nobody should call or write to them by accident. */}
+          <address>
+            <span>{t('landing.footer.contact.phone')}</span>
+            <span>{t('landing.footer.contact.email')}</span>
+            <span>{t('landing.footer.contact.address')}</span>
+          </address>
         </div>
         <nav aria-labelledby="footer-page">
           <h2 id="footer-page">{t('landing.footer.page')}</h2>
