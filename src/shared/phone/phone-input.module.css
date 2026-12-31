@@ -1,7 +1,11 @@
 .phone {
-  display: flex;
   width: 100%;
   container: phone / inline-size;
+}
+
+.group {
+  display: flex;
+  width: 100%;
 }
 
 .country {

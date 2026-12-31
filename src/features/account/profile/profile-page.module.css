@@ -34,6 +34,15 @@
   }
 }
 
+/* Editing in place: the name stays level with the 44px field while a message grows below it. */
+.body dl > div:has(form) {
+  align-items: flex-start;
+}
+
+.body dl > div:has(form) dt {
+  padding-top: 12px;
+}
+
 @container (width <= 420px) {
   /* A value that does not fit beside its name goes below it, still at the right edge. */
   .body dl > div {
@@ -44,6 +53,10 @@
   /* The field with its two buttons needs the whole row. */
   .body dl > div:has(form) {
     gap: 6px;
+  }
+
+  .body dl > div:has(form) dt {
+    padding-top: 0;
   }
 
   .body dd:has(form) {

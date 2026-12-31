@@ -16,7 +16,7 @@ const person = {
   email: 'nam.tran@congty.vn',
   employeeCode: 'NV001',
   department: 'Kho',
-  phoneNumber: '0905123456' as string | null,
+  phoneNumber: '+84905123456' as string | null,
   hasAvatar: false,
   version: 4,
   emailConfirmed: true,
@@ -95,9 +95,9 @@ it(
 
     const field = await editPhone('12😀')
     const drawn = field.parentElement?.querySelectorAll('[data-masked="false"] > i')
-    expect(Array.from(drawn ?? [], (letter) => letter.textContent)).toEqual(['1', '2', '😀'])
+    expect(Array.from(drawn ?? [], (letter) => letter.textContent)).toEqual(['1', '2'])
     await userEvent.keyboard('{Enter}')
-    expect(await screen.findByRole('alert')).toHaveTextContent('Nhập 10 hoặc 11 số')
+    expect(await screen.findByRole('alert')).toHaveTextContent('chưa đúng với Việt Nam')
     expect(sent).toHaveLength(0)
 
     await userEvent.clear(field)
@@ -106,7 +106,7 @@ it(
     expect(button).toHaveTextContent('0905 999 888')
     expect(button).toHaveFocus()
     expect(sent).toEqual([
-      { method: 'PUT', path: '/profile', body: { version: 4, phoneNumber: '0905 999 888' } },
+      { method: 'PUT', path: '/profile', body: { version: 4, phoneNumber: '+84905999888' } },
     ])
   },
   LONG,
@@ -124,6 +124,26 @@ it(
     await userEvent.keyboard('{Enter}')
     await waitFor(() => expect(sent[0]?.body).toEqual({ version: 4, phoneNumber: null }))
     expect(await screen.findByText('Chưa cập nhật')).toBeVisible()
+  },
+  LONG,
+)
+
+it(
+  'picks the country of a pasted foreign number and saves it with its code',
+  async () => {
+    await openProfile()
+    expect(screen.getByRole('button', { name: 'Sửa số điện thoại' })).toHaveTextContent(
+      '0905 123 456',
+    )
+    const field = await editPhone('')
+    await userEvent.click(field)
+    await userEvent.paste('+81 90 1234 5678')
+    expect(field).toHaveValue('090-1234-5678')
+    expect(
+      screen.getByRole('combobox', { name: 'Mã vùng' }).closest('.ant-select'),
+    ).toHaveTextContent('+81')
+    await userEvent.keyboard('{Enter}')
+    await waitFor(() => expect(sent[0]?.body).toEqual({ version: 4, phoneNumber: '+819012345678' }))
   },
   LONG,
 )

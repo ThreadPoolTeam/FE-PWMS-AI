@@ -1,13 +1,14 @@
-import { CheckOutlined, CloseOutlined, EditOutlined, PhoneOutlined } from '@ant-design/icons'
+import { CheckOutlined, CloseOutlined, EditOutlined } from '@ant-design/icons'
 import { useQueryClient } from '@tanstack/react-query'
 import { Button, type InputRef } from 'antd'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TypedInput } from '@/shared/typed-input/typed-input'
 import { Note } from '@/features/admin/forms/form-field'
 import { useLeaveGuard } from '@/features/admin/forms/leave-guard'
 import { useChange } from '@/features/admin/forms/use-change'
-import { isPhone } from '@/features/admin/users/form/user-schema'
+import { phoneError } from '@/features/admin/forms/phone-field'
+import { isPhone, samePhone } from '@/shared/phone/phone'
+import { PhoneInput, PhoneText } from '@/shared/phone/phone-input'
 import { Loader } from '@/shared/loader/loader'
 import { profileQuery, type Profile } from '@/shared/profile'
 import styles from './phone.module.css'
@@ -17,10 +18,10 @@ import { updatePhone } from './profile-api'
 export function Phone({ profile }: { profile: Profile }) {
   const { t } = useTranslation()
   const client = useQueryClient()
-  const saved = profile.phoneNumber ?? ''
+  const saved = samePhone(profile.phoneNumber)
   const [typed, setTyped] = useState<string>()
   const [error, setError] = useState<string>()
-  const changed = typed !== undefined && typed.trim() !== saved
+  const changed = typed !== undefined && typed !== saved
   useLeaveGuard(changed, 'page')
 
   // Not a ref callback: Ant Design calls those again on every blur, which would pull the focus back.
@@ -56,8 +57,8 @@ export function Phone({ profile }: { profile: Profile }) {
   const submit = (event: FormEvent) => {
     event.preventDefault()
     if (!changed) return stop()
-    if (!isPhone(typed)) return setError(t('admin.users.errors.phoneNumber'))
-    save.mutate(typed.trim())
+    if (!isPhone(typed)) return setError(phoneError(t, 'admin.users.errors.phoneNumber', typed))
+    save.mutate(typed)
   }
 
   if (typed === undefined) {
@@ -69,7 +70,9 @@ export function Phone({ profile }: { profile: Profile }) {
         aria-label={t('me.phone.edit')}
         onClick={() => setTyped(saved)}
       >
-        <span data-missing={saved === ''}>{saved || t('admin.missing')}</span>
+        <span data-missing={saved === ''}>
+          {saved ? <PhoneText value={saved} /> : t('admin.missing')}
+        </span>
         <EditOutlined aria-hidden />
       </button>
     )
@@ -77,19 +80,15 @@ export function Phone({ profile }: { profile: Profile }) {
   return (
     <form className={styles.form} noValidate onSubmit={submit}>
       <div>
-        <TypedInput
+        <PhoneInput
           ref={input}
-          icon={<PhoneOutlined aria-hidden />}
           className={styles.input}
-          inputMode="tel"
-          autoComplete="tel"
-          aria-label={t('admin.users.phoneNumber')}
-          aria-invalid={error !== undefined}
-          aria-describedby={error && 'phone-note'}
-          status={error ? 'error' : ''}
+          label={t('admin.users.phoneNumber')}
+          invalid={error !== undefined}
+          describedBy={error && 'phone-note'}
           value={typed}
-          onChange={(event) => {
-            setTyped(event.target.value)
+          onChange={(value) => {
+            setTyped(value)
             setError(undefined)
           }}
           onKeyDown={(event) => {

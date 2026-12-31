@@ -2,7 +2,8 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  min-height: 36px;
+  /* As tall as the field that replaces it, so the row keeps its height. */
+  min-height: 44px;
   padding: 0 10px;
   margin-right: -10px;
   font: inherit;
@@ -36,26 +37,36 @@
   color: var(--pw-ink-muted);
 }
 
+.form {
+  /* The row's value column only fits its content, so the field sets its own width. */
+  width: 420px;
+  max-width: 100%;
+  margin-left: auto;
+  container: phone-form / inline-size;
+}
+
 .form > div {
-  flex-wrap: wrap;
   display: flex;
   gap: 8px;
   align-items: center;
 }
 
 .form .input {
-  flex: 1 1 130px;
+  flex: 1;
   min-width: 0;
   height: 44px;
 }
 
 .form :global(.ant-btn) {
   flex: none;
+  width: 44px;
+  height: 44px;
 }
 
-/* No room for all three, so the buttons go below together. */
-@container (width <= 280px) {
+/* No room for all three on one line, so the buttons go below together. */
+@container phone-form (width < 340px) {
   .form > div {
+    flex-wrap: wrap;
     justify-content: flex-end;
   }
 
