@@ -8,6 +8,10 @@
   align-items: center;
 }
 
+.identity > div {
+  min-width: 0;
+}
+
 .identity p {
   margin: 6px 0 0;
   color: var(--pw-ink-secondary);

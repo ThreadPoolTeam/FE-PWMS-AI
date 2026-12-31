@@ -33,7 +33,7 @@ export function FilterChips({ groups, values, more = [], onChange }: FilterChips
     <div className={styles.chips}>
       {chips.map(({ key, label, rest }) => (
         <span key={key}>
-          {label}
+          <b title={label}>{label}</b>
           <button
             type="button"
             aria-label={t('admin.filter.remove', { name: label })}
