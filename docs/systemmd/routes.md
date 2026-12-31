@@ -18,4 +18,5 @@
 - Trang chi tiết và bộ lọc dùng `id` như API, ví dụ `/contracts/<id>` và `/system/users?role=<id>`. UUID chỉ nằm trên đường dẫn, trên trang thì hiện tên hoặc mã nghiệp vụ.
 - Không đưa hành động hay tên vai trò vào đường dẫn. Các vai trò được cấp quyền dùng chung một trang.
 - Trang cần quyền thì khai báo quyền đó trong `sections.tsx`. Quyền phải có ở backend trước. `/me` chỉ cần đăng nhập.
+- `/` đưa tới trang đầu tiên trong `sections.tsx` mà người đó có quyền, không có trang nào thì tới `/me`.
 - `/`, `/landing`, `/login` và `/forbidden` không thuộc module nào.

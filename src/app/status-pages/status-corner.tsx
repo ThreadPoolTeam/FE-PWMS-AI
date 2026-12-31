@@ -24,12 +24,10 @@ export type StatusCornerProps = {
   status?: Status
   /** Lets support find the failed request in the logs. */
   requestId?: string
-  /** Takes the place of the usual buttons, for a page that is the home itself. */
-  action?: { label: string; pending: boolean; run: () => void }
 }
 
 /** The one place with the facts and buttons, in the same corner for every error. */
-export function StatusCorner({ status, requestId, action }: StatusCornerProps) {
+export function StatusCorner({ status, requestId }: StatusCornerProps) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { pathname, key } = useLocation()
@@ -70,17 +68,11 @@ export function StatusCorner({ status, requestId, action }: StatusCornerProps) {
         )}
       </dl>
       <div className={styles.buttons}>
-        {action ? (
-          <Button type="primary" loading={action.pending} onClick={action.run}>
-            {action.label}
+        {ways.map((way, index) => (
+          <Button key={way} type={index === 0 ? 'primary' : 'default'} onClick={go[way]}>
+            {t(`status.${way}`)}
           </Button>
-        ) : (
-          ways.map((way, index) => (
-            <Button key={way} type={index === 0 ? 'primary' : 'default'} onClick={go[way]}>
-              {t(`status.${way}`)}
-            </Button>
-          ))
-        )}
+        ))}
       </div>
     </aside>
   )

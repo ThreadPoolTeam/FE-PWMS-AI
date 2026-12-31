@@ -48,6 +48,8 @@ function answer(path: string, body: Record<string, string>): Response {
     case '/profile':
       if (signedIn) return json({ fullName: 'Trần Nam', emailConfirmed, roles: [] })
       return refuse(401, 'UNAUTHENTICATED')
+    case '/profile/sessions?isActive=true&pageSize=200':
+      return json({ items: [] })
     default:
       return refuse(401, 'UNAUTHENTICATED')
   }
@@ -120,15 +122,16 @@ it('skips the login page when already signed in', async () => {
   signedIn = true
   renderAt('/login')
 
-  expect(await heading('Tính năng này chưa có')).toBeVisible()
+  expect(await heading('Hồ sơ cá nhân')).toBeVisible()
 })
 
-it('logs out from the page that stands in for the home', async () => {
+it('logs out from the first page after login', async () => {
   signedIn = true
   renderAt('/')
 
-  await heading('Tính năng này chưa có')
-  await press('Đăng xuất')
+  await heading('Hồ sơ cá nhân')
+  await userEvent.click(screen.getByRole('button', { name: /Trần Nam/ }))
+  await userEvent.click(await screen.findByRole('menuitem', { name: 'Đăng xuất' }))
   expect(await heading('Đăng nhập')).toBeInTheDocument()
 })
 
