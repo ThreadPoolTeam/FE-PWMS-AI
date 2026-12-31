@@ -75,6 +75,11 @@
     -webkit-text-fill-color: transparent;
   }
 
+  /* The placeholder is not drawn by the copy, so it keeps its own colour. */
+  .input input::placeholder {
+    -webkit-text-fill-color: currentcolor;
+  }
+
   /* The real text has scrolled away, so its cursor would stand far from the squares. */
   .input[data-short='true'] input:not(:autofill) {
     caret-color: transparent;
