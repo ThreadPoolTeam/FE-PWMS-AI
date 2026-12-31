@@ -282,3 +282,22 @@ it(
   },
   LONG,
 )
+
+it(
+  'draws one square per typed character and follows the length the administrator set',
+  async () => {
+    await openProfile()
+    const field = screen.getByLabelText('Mật khẩu mới')
+    const squares = () => field.parentElement?.querySelectorAll('[data-masked="true"] > i')
+    const rule = await screen.findByText('Từ 14 ký tự')
+
+    await userEvent.type(field, 'abcdefghijkl1')
+    expect(squares()).toHaveLength(13)
+    expect(rule).toHaveAttribute('data-met', 'false')
+
+    await userEvent.type(field, '2')
+    expect(squares()).toHaveLength(14)
+    expect(rule).toHaveAttribute('data-met', 'true')
+  },
+  LONG,
+)

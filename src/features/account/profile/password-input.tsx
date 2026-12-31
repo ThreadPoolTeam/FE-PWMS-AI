@@ -1,8 +1,7 @@
-import { useState, type KeyboardEvent } from 'react'
-import type { Control } from 'react-hook-form'
+import { LockOutlined } from '@ant-design/icons'
+import { useController, type Control } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { EyeButton } from '@/features/account/password/eye-button'
-import { FormField } from '@/features/admin/forms/form-field'
+import { PasswordField } from '@/features/account/login/controls/field'
 import type { PasswordChange } from './profile-api'
 
 type PasswordInputProps = {
@@ -12,21 +11,17 @@ type PasswordInputProps = {
   autoComplete: string
 }
 
-/** Can be shown, and warns while Caps Lock is on. */
-export function PasswordInput(props: PasswordInputProps) {
+/** The same field as on the login page, down to the squares that appear while typing. */
+export function PasswordInput({ control, name, label, autoComplete }: PasswordInputProps) {
   const { t } = useTranslation()
-  const [shown, setShown] = useState(false)
-  const [capsLock, setCapsLock] = useState(false)
-  const checkCapsLock = (event: KeyboardEvent) => setCapsLock(event.getModifierState('CapsLock'))
-
+  const { field, fieldState } = useController({ control, name })
   return (
-    <FormField
-      {...props}
-      type={shown ? 'text' : 'password'}
-      hint={capsLock ? t('login.capsLock') : undefined}
-      onKeyDown={checkCapsLock}
-      onKeyUp={checkCapsLock}
-      suffix={<EyeButton shown={shown} onToggle={() => setShown(!shown)} />}
+    <PasswordField
+      {...field}
+      label={label}
+      prefix={<LockOutlined aria-hidden />}
+      autoComplete={autoComplete}
+      error={fieldState.error?.message && t(fieldState.error.message)}
     />
   )
 }

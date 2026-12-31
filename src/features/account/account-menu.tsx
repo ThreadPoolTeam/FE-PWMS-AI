@@ -42,6 +42,7 @@ export function AccountMenu({ collapsed }: { collapsed: boolean }) {
         data-collapsed={collapsed}
         aria-haspopup="menu"
         aria-label={t('account.menu', { name: profile.fullName })}
+        title={profile.fullName}
       >
         <Avatar
           name={profile.fullName}
