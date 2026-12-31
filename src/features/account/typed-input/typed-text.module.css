@@ -31,6 +31,13 @@
   border-radius: 2.5px;
 }
 
+.text b {
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
 @keyframes appear {
   from {
     opacity: 0;

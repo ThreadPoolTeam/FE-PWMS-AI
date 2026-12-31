@@ -70,6 +70,11 @@
   .input:not([data-overflow='true']) input:not(:autofill) {
     -webkit-text-fill-color: transparent;
   }
+
+  /* The real text has scrolled away, so its cursor would stand far from the squares. */
+  .input[data-short='true'] input:not(:autofill) {
+    caret-color: transparent;
+  }
 }
 
 .input[data-overflow='true'] [data-masked],

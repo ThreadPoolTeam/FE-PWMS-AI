@@ -7,3 +7,9 @@ it('keeps an emoji and a letter with its accents whole', () => {
   const drawn = Array.from(container.querySelectorAll('i'), ({ textContent }) => textContent)
   expect(drawn).toEqual(['😀', 'ế'.normalize('NFD')])
 })
+
+it('ends with how many characters are not drawn', () => {
+  const { container } = render(<TypedText value={'a'.repeat(30) + '😀'} masked most={10} />)
+  expect(container.querySelectorAll('i')).toHaveLength(10)
+  expect(container.querySelector('b')).toHaveTextContent('+21')
+})
