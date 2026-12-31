@@ -34,18 +34,6 @@
   outline-offset: -2px;
 }
 
-.avatar {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  font-size: 12px;
-  font-weight: 600;
-  background: var(--pw-avatar);
-  border-radius: 9px;
-}
-
 .text {
   flex: 1;
   min-width: 0;

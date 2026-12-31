@@ -1,3 +1,4 @@
+import { IdcardOutlined } from '@ant-design/icons'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -58,6 +59,12 @@ export function AppLayout() {
         ? { count: locked, label: t('menu.accounts.locked', { count: locked }) }
         : undefined,
   }))
+  const me = {
+    path: '/me',
+    icon: <IdcardOutlined />,
+    label: t('menu.me'),
+    group: t('menu.users'),
+  }
   const current = items.find(({ path }) => path === pathname)
   const [slot, setSlot] = useState<HTMLElement | null>(null)
   const collapseOnPhone = () => {
@@ -87,7 +94,7 @@ export function AppLayout() {
                 <b>{current.label}</b>
               </>
             ) : (
-              <b>{t('app.name')}</b>
+              <b>{t(pathname === '/me' ? 'menu.me' : 'app.name')}</b>
             )}
           </span>
           <div ref={setSlot} className={styles.slot} />
@@ -107,7 +114,7 @@ export function AppLayout() {
           <BackToTop area={content} />
         </div>
       </div>
-      <QuickSearch open={searching} onClose={() => setSearching(false)} pages={items} />
+      <QuickSearch open={searching} onClose={() => setSearching(false)} pages={[...items, me]} />
     </div>
   )
 }

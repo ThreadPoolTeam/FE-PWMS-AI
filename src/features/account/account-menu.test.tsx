@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { createMemoryRouter, RouterProvider } from 'react-router'
 import { expect, it, vi } from 'vitest'
 import '@/shared/i18n'
 import { ToastProvider } from '@/shared/toast/toast-provider'
@@ -34,10 +35,14 @@ function stubBackend({
 
 function renderMenu() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  const router = createMemoryRouter([
+    { path: '/', element: <AccountMenu collapsed={false} /> },
+    { path: '/me', element: <p>Trang hồ sơ</p> },
+  ])
   render(
     <QueryClientProvider client={client}>
       <ToastProvider>
-        <AccountMenu collapsed={false} />
+        <RouterProvider router={router} />
       </ToastProvider>
     </QueryClientProvider>,
   )
@@ -49,7 +54,7 @@ it('shows the user with active roles only', async () => {
   renderMenu()
 
   const button = await screen.findByRole('button', { name: 'Tài khoản Trần Văn An' })
-  expect(button).toHaveTextContent('TA')
+  expect(button).toHaveTextContent('VA')
   expect(button).toHaveTextContent('Quản lý kho')
   expect(button).not.toHaveTextContent('Kiểm đếm')
 })
@@ -81,4 +86,14 @@ it('says so when logging out fails', async () => {
 
   expect(await screen.findByRole('alert')).toHaveTextContent('503')
   expect(screen.getByRole('button', { name: /Tài khoản/ })).toBeInTheDocument()
+})
+
+it('opens the profile page', async () => {
+  stubBackend({ signedIn: true })
+  renderMenu()
+
+  await userEvent.click(await screen.findByRole('button', { name: /Tài khoản/ }))
+  await userEvent.click(await screen.findByRole('menuitem', { name: 'Hồ sơ cá nhân' }))
+
+  expect(await screen.findByText('Trang hồ sơ')).toBeInTheDocument()
 })

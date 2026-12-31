@@ -84,7 +84,7 @@ it('shows 404 for unknown paths and goes back home', async () => {
   expect(await screen.findByRole('heading', { name: 'Tính năng này chưa có' })).toBeVisible()
 })
 
-it.each(['/me', '/contracts', '/master-data/customers', '/ai-assistant'])(
+it.each(['/contracts', '/master-data/customers', '/ai-assistant'])(
   'says that %s is not ready yet',
   async (path) => {
     renderAt(path)

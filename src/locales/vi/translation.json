@@ -13,6 +13,7 @@
     "roles": "Vai trò",
     "security": "Cấu hình bảo mật",
     "audit": "Nhật ký",
+    "me": "Hồ sơ cá nhân",
     "home": "Về trang đầu",
     "product": "Quản lý kho cảng",
     "accounts": {
@@ -148,6 +149,56 @@
     },
     "menu": "Tài khoản {{name}}",
     "logout": "Đăng xuất"
+  },
+  "me": {
+    "description": "Thông tin, mật khẩu và các thiết bị đang đăng nhập",
+    "about": {
+      "title": "Thông tin của bạn",
+      "note": "Sai thông tin khác thì nhờ quản trị viên sửa giúp"
+    },
+    "phone": {
+      "edit": "Sửa số điện thoại",
+      "task": "Lưu số điện thoại"
+    },
+    "picture": {
+      "choose": "Chọn ảnh đại diện",
+      "add": "Thêm ảnh",
+      "change": "Đổi ảnh",
+      "remove": "Xóa ảnh",
+      "removeTitle": "Xóa ảnh đại diện?",
+      "removeEffect": "Mọi người sẽ thấy chữ cái đầu tên bạn thay cho ảnh",
+      "changeTask": "Đổi ảnh đại diện",
+      "removeTask": "Xóa ảnh đại diện",
+      "problems": {
+        "type": "Chỉ nhận ảnh PNG, JPEG hoặc WebP",
+        "size": "Ảnh quá 20 MB, chọn ảnh nhỏ hơn",
+        "broken": "Không mở được ảnh này, chọn ảnh khác"
+      }
+    },
+    "password": {
+      "title": "Đổi mật khẩu",
+      "current": "Mật khẩu hiện tại",
+      "missing": "Nhập mật khẩu hiện tại",
+      "submit": "Đổi mật khẩu",
+      "task": "Đổi mật khẩu",
+      "tooOften": "Sai mật khẩu quá nhiều lần",
+      "logInAgain": "Bạn đã bị đăng xuất để bảo vệ tài khoản. Đăng nhập lại để tiếp tục",
+      "note": "Đổi xong thì các thiết bị khác phải đăng nhập lại"
+    },
+    "sessions": {
+      "title": "Thiết bị đang đăng nhập",
+      "description": "Thấy thiết bị lạ thì đăng xuất nó rồi đổi mật khẩu",
+      "device": "{{browser}} trên {{system}}",
+      "unknown": "Thiết bị không rõ",
+      "since": "Đăng nhập lúc {{time}}",
+      "sinceAt": "Đăng nhập lúc {{time}}, địa chỉ IP {{ip}}",
+      "current": "Thiết bị này",
+      "end": "Đăng xuất",
+      "endOne": "Đăng xuất {{name}}",
+      "endTitle": "Đăng xuất {{name}}?",
+      "endEffect": "Thiết bị đó phải đăng nhập lại mới dùng tiếp được",
+      "task": "Đăng xuất {{name}}"
+    }
   },
   "admin": {
     "cancel": "Hủy",

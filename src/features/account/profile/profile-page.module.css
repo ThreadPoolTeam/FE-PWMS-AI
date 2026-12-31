@@ -1,0 +1,47 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.columns > div {
+  min-width: 0;
+}
+
+.body {
+  padding: 18px 20px 14px;
+}
+
+.fields {
+  display: grid;
+  gap: 16px;
+  margin: 14px 0 12px;
+}
+
+.note {
+  padding: 11px 20px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--pw-ink-secondary);
+  background: var(--pw-page);
+  border-top: 1px solid var(--pw-border);
+}
+
+@media (width <= 1100px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The field with its two buttons needs the whole row on a phone. */
+@container (width <= 420px) {
+  .body dl > div:has(form) {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .body dd:has(form) {
+    width: 100%;
+  }
+}

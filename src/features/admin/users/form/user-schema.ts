@@ -6,6 +6,10 @@ const text = (max: number, message: string) => z.string().trim().min(1, message)
 /** Same shapes as the backend, which has the last word. */
 const EMAIL = /^[^\s@]{1,64}@([a-z0-9-]+\.)+[a-z][a-z0-9-]+$/i
 const PHONE = /^(0\d{9,10}|\+[1-9]\d{7,14})$/
+
+/** Spaces, hyphens and parentheses do not count. Left empty is fine. */
+export const isPhone = (value: string) =>
+  value.trim() === '' || PHONE.test(value.replace(/[\s()-]/g, ''))
 const CODE = /^[A-Za-z0-9._-]{1,32}$/
 
 /** `email` is the address before editing. Changing it needs a reason. */
@@ -16,12 +20,7 @@ export const userSchema = (email?: string) =>
       employeeCode: z.string().trim().regex(CODE, 'admin.users.errors.employeeCode'),
       department: text(100, 'admin.users.errors.department'),
       email: z.string().trim().max(254).regex(EMAIL, 'admin.users.errors.email'),
-      phoneNumber: z
-        .string()
-        .trim()
-        .refine((value) => value === '' || PHONE.test(value.replace(/[\s()-]/g, '')), {
-          message: 'admin.users.errors.phoneNumber',
-        }),
+      phoneNumber: z.string().trim().refine(isPhone, { message: 'admin.users.errors.phoneNumber' }),
       roleIds: z.array(z.string()),
       isActive: z.boolean(),
       reason: z.string(),

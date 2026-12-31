@@ -12,7 +12,6 @@ import { RequireLogin } from './require-login'
 
 /** Paths from `docs/systemmd/routes.md` without a page yet. Remove one when its first page is added. */
 const notReady = [
-  'me',
   'master-data',
   'layout',
   'contracts',
@@ -58,6 +57,12 @@ export const routes: RouteObject[] = [
         element: <AppArea />,
         HydrateFallback: () => null,
         children: [
+          {
+            path: 'me',
+            lazy: async () => ({
+              Component: (await import('@/features/account/profile/profile-page')).ProfilePage,
+            }),
+          },
           {
             path: 'system/users',
             lazy: async () => ({
