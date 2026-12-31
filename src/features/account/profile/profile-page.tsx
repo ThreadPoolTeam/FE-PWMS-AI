@@ -3,10 +3,10 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { PageHeader } from '@/features/admin/list/page-header'
 import { profileQuery } from '@/shared/profile'
+import { SessionsCard } from './devices/sessions-card'
 import { AboutCard } from './about-card'
 import { PasswordCard } from './password-card'
 import styles from './profile-page.module.css'
-import { SessionsCard } from './sessions-card'
 
 export function ProfilePage() {
   const { t } = useTranslation()

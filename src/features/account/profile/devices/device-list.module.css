@@ -1,13 +1,4 @@
-.header {
-  padding: 18px 20px 12px;
-}
-
-.header p {
-  margin: 0;
-  color: var(--pw-ink-secondary);
-}
-
-.sessions {
+.devices {
   padding: 0;
   margin: 0 14px 14px;
   list-style: none;
@@ -15,7 +6,7 @@
   border-radius: 14px;
 }
 
-.sessions li {
+.devices li {
   display: flex;
   gap: 14px;
   align-items: center;
@@ -23,11 +14,14 @@
   padding: 10px 14px;
 }
 
-.sessions li + li {
+.devices li + li {
   border-top: 1px solid var(--pw-border);
 }
 
 .more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0 14px 18px;
 }
 
@@ -47,6 +41,14 @@
   min-width: 0;
 }
 
+.end {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
 .text b,
 .text small {
   display: block;
@@ -63,7 +65,7 @@
 }
 
 @container (width <= 420px) {
-  .sessions li {
+  .devices li {
     flex-wrap: wrap;
   }
 
@@ -71,7 +73,7 @@
     flex-basis: calc(100% - 54px);
   }
 
-  .sessions li > :last-child {
+  .end {
     margin-left: 54px;
   }
 }
