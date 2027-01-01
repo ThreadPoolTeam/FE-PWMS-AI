@@ -60,21 +60,34 @@
   padding: 8px 10px 8px 16px;
 }
 
-.row + .row {
+.row + .row,
+.row + .skip {
   border-top: 1px solid var(--pw-border);
 }
 
-.row label {
+.row label,
+.skip b {
   font-weight: 600;
 }
 
-.row small {
+.skip {
+  min-height: 66px;
+  padding: 12px 16px;
+}
+
+.skip small {
+  padding-left: 28px;
+}
+
+.row small,
+.skip small {
   display: block;
   font-size: 12px;
   color: var(--pw-ink-muted);
 }
 
-.row small[data-error='true'] {
+.row small[data-error='true'],
+.skip small[data-error='true'] {
   color: var(--pw-red-text);
 }
 
@@ -116,7 +129,8 @@
 }
 
 /* The same mark as an unsaved permission. */
-.row[data-changed='true'] label::after {
+.row[data-changed='true'] label::after,
+.skip b[data-changed='true']::after {
   display: inline-block;
   width: 7px;
   height: 7px;

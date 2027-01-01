@@ -1,4 +1,4 @@
-import { LockOutlined, LogoutOutlined } from '@ant-design/icons'
+import { GlobalOutlined, LockOutlined, LogoutOutlined } from '@ant-design/icons'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CardTitle } from '@/features/admin/list/card'
@@ -53,6 +53,27 @@ export function PolicyPreview({ policy, current }: { policy: Policy; current: Po
           <b>
             <LockOutlined />{' '}
             {t('admin.security.values.lockoutMinutes', { count: policy.lockoutMinutes })}
+          </b>
+        </span>
+      </Rule>
+      <Rule
+        changed={isNew(
+          'ipFailedLoginLimit',
+          'ipFailedLoginLimitWithoutTurnstile',
+          'ipBlockMinutes',
+          'skipTurnstile',
+        )}
+        words={t('admin.security.preview.network', {
+          limit: policy.skipTurnstile
+            ? policy.ipFailedLoginLimitWithoutTurnstile
+            : policy.ipFailedLoginLimit,
+          minutes: policy.ipBlockMinutes,
+        })}
+      >
+        <span className={styles.tries}>
+          <b>
+            <GlobalOutlined />{' '}
+            {t('admin.security.values.ipBlockMinutes', { count: policy.ipBlockMinutes })}
           </b>
         </span>
       </Rule>

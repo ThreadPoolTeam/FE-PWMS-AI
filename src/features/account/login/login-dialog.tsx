@@ -14,8 +14,12 @@ import { ForgotForm } from '@/features/account/login/forms/forgot-form'
 import { LoginForm } from '@/features/account/login/forms/login-form'
 import { LoginFrame } from '@/features/account/login/frame/login-frame'
 import { NewPasswordForm } from '@/features/account/login/forms/new-password-form'
+import { RecoveryCodes } from '@/features/account/login/forms/recovery-codes'
 import { TextButton } from '@/features/account/login/controls/text-button'
+import { SecondStepForm } from './second-step'
 import { useLoginFlow } from './use-login-flow'
+
+const SECOND_STEPS = { EMAIL: 'mailCode', APP: 'appCode', APP_SETUP: 'setupMail' } as const
 
 /** Opens over the landing page, which stays where it was. */
 export function LoginDialog() {
@@ -24,6 +28,10 @@ export function LoginDialog() {
   const navigate = useNavigate()
   const { step, formSide, redSide, entering, skipTo, goTo, goToAfterDone, enter } = useLoginFlow()
   const backToLogin = (email = '') => goTo({ name: 'login', email })
+  const loggedIn = (emailConfirmed: boolean, email: string) => {
+    if (emailConfirmed) enter()
+    else goToAfterDone({ name: 'verifyEmail', email })
+  }
   const logout = useLogOut(() => backToLogin())
 
   useEffect(() => {
@@ -46,11 +54,27 @@ export function LoginDialog() {
       {step.name === 'login' && (
         <LoginForm
           email={step.email}
+          refusal={step.refusal}
           onForgot={(email) => goTo({ name: 'forgot', email })}
-          onLoggedIn={(emailConfirmed, email) => {
-            if (emailConfirmed) enter()
-            else goToAfterDone({ name: 'verifyEmail', email })
-          }}
+          onLoggedIn={loggedIn}
+          onSecondStep={({ method, expiresAt }, email) =>
+            goTo({ name: SECOND_STEPS[method], email, expiresAt })
+          }
+        />
+      )}
+      {'expiresAt' in step && (
+        <SecondStepForm
+          step={step}
+          goTo={goTo}
+          goToAfterDone={goToAfterDone}
+          onLoggedIn={loggedIn}
+        />
+      )}
+      {step.name === 'recoveryCodes' && (
+        <RecoveryCodes
+          codes={step.codes}
+          email={step.email}
+          onDone={() => loggedIn(step.emailConfirmed, step.email)}
         />
       )}
       {step.name === 'forgot' && (
@@ -63,6 +87,7 @@ export function LoginDialog() {
       {step.name === 'resetCode' && (
         <CodeForm
           key="reset"
+          kind="letters"
           description={
             <>
               {t('code.resetDescription')}
@@ -83,6 +108,7 @@ export function LoginDialog() {
       {step.name === 'verifyEmail' && (
         <CodeForm
           key="verify"
+          kind="digits"
           description={
             <>
               {t('code.verifyDescription')}
