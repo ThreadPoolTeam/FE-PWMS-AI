@@ -5,6 +5,7 @@ import {
   LockOutlined,
 } from '@ant-design/icons'
 import { InputNumber, Slider } from 'antd'
+import { useQueryClient } from '@tanstack/react-query'
 import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChangeList } from '@/features/admin/details/change-list'
@@ -15,7 +16,7 @@ import { CardTitle } from '@/features/admin/list/card'
 import { policyChanges } from './policy-changes'
 import styles from './policy-form.module.css'
 import { PolicyPreview } from './policy-preview'
-import { policyFields, savePolicy, type Policy, type Revision } from './security-api'
+import { policyFields, savePolicy, securityQuery, type Policy, type Revision } from './security-api'
 
 const GROUPS: { name: (typeof policyFields)[number]['group']; icon: ReactNode }[] = [
   { name: 'password', icon: <KeyOutlined /> },
@@ -24,10 +25,15 @@ const GROUPS: { name: (typeof policyFields)[number]['group']; icon: ReactNode }[
 ]
 type Typed = Record<keyof Policy, number | null>
 
-/** Typed values stay as they are, right or wrong, until they are saved or dropped. */
+/**
+ * Typed values stay as they are, right or wrong, until they are saved or dropped. Fields nobody typed
+ * in follow the saved values, so saving never undoes what somebody else changed meanwhile.
+ */
 export function PolicyForm({ current }: { current: Revision }) {
   const { t } = useTranslation()
-  const [typed, setTyped] = useState<Typed>(current.value)
+  const client = useQueryClient()
+  const [edits, setEdits] = useState<Partial<Typed>>({})
+  const typed: Typed = { ...current.value, ...edits }
   const [asking, setAsking] = useState(false)
 
   const isWrong = ({ name, min, max }: (typeof policyFields)[number]) => {
@@ -44,7 +50,11 @@ export function PolicyForm({ current }: { current: Revision }) {
   const save = useChange({
     task: t('admin.security.saveTask'),
     run: (reason: string) => savePolicy(current.version, next, reason),
-    onDone: () => setAsking(false),
+    onDone: (saved) => {
+      client.setQueryData(securityQuery.queryKey, saved)
+      setEdits({})
+      setAsking(false)
+    },
   })
 
   return (
@@ -77,7 +87,7 @@ export function PolicyForm({ current }: { current: Revision }) {
                     value={typed[field.name]}
                     wrong={isWrong(field)}
                     changed={typed[field.name] !== current.value[field.name]}
-                    onChange={(value) => setTyped({ ...typed, [field.name]: value })}
+                    onChange={(value) => setEdits({ ...edits, [field.name]: value })}
                   />
                 ))}
             </div>
@@ -93,7 +103,7 @@ export function PolicyForm({ current }: { current: Revision }) {
         changes={touched}
         note={t(wrong ? 'admin.security.fixFirst' : 'admin.security.unsaved', { count: touched })}
         blocked={wrong}
-        onDiscard={() => setTyped(current.value)}
+        onDiscard={() => setEdits({})}
         onSave={() => setAsking(true)}
       />
       <ReasonDialog

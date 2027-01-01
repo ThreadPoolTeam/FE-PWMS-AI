@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { toQuery } from '@/shared/http'
+import { letters } from '@/shared/letters'
 import styles from './person.module.css'
 
 const COLORS = ['peach', 'green', 'blue', 'purple', 'yellow']
@@ -14,15 +16,22 @@ function initials(name: string): string {
   const words = name.trim().split(/\s+/)
   return words
     .slice(-2)
-    .map((word) => word.charAt(0).toUpperCase())
+    .map((word) => letters(word)[0]?.toUpperCase())
     .join('')
 }
 
-type AvatarProps = { name: string; userId?: string; size?: 'small' | 'normal' | 'large' }
+type AvatarProps = {
+  name: string
+  userId?: string
+  size?: 'small' | 'normal' | 'large'
+  /** Shows a new picture at once instead of the one the browser already has. */
+  version?: number
+}
 
 /** Pass `userId` only when the person has a picture. */
-export function Avatar({ name, userId, size = 'normal' }: AvatarProps) {
-  const [broken, setBroken] = useState(false)
+export function Avatar({ name, userId, size = 'normal', version }: AvatarProps) {
+  const picture = userId && `/api/v1/users/${userId}/avatar${toQuery({ v: version })}`
+  const [broken, setBroken] = useState<string>()
   return (
     <span
       className={styles.avatar}
@@ -31,8 +40,8 @@ export function Avatar({ name, userId, size = 'normal' }: AvatarProps) {
       style={{ background: colorOf(name) }}
       aria-hidden
     >
-      {userId && !broken ? (
-        <img src={`/api/v1/users/${userId}/avatar`} alt="" onError={() => setBroken(true)} />
+      {picture && picture !== broken ? (
+        <img src={picture} alt="" onError={() => setBroken(picture)} />
       ) : (
         initials(name)
       )}

@@ -1,11 +1,17 @@
 .text {
   position: absolute;
-  inset: 0 11px 0 35px;
+  inset: 0 11px;
   display: flex;
   align-items: center;
+  overflow: hidden;
   pointer-events: none;
   color: var(--pw-ink);
   white-space: pre;
+}
+
+/* After the icon. */
+:global(.anticon) + .text {
+  left: 35px;
 }
 
 .text i {
@@ -29,6 +35,13 @@
   content: '';
   background: var(--pw-ink);
   border-radius: 2.5px;
+}
+
+.text b {
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 @keyframes appear {

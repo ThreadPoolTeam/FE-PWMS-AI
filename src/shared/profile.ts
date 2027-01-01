@@ -6,6 +6,13 @@ export type Permission = 'USER_MANAGE' | 'ROLE_MANAGE' | 'CONFIG_MANAGE' | 'AUDI
 export type Profile = {
   id: string
   fullName: string
+  email: string
+  employeeCode: string
+  department: string
+  phoneNumber: string | null
+  hasAvatar: boolean
+  /** Goes up with every change, and is sent back when saving. */
+  version: number
   /** False after an administrator changed the email. Most of the API stays closed until then. */
   emailConfirmed: boolean
   roles: { id: string; name: string; isActive: boolean }[]

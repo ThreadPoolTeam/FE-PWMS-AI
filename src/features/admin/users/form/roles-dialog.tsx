@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Choices } from '@/features/admin/forms/choices'
 import { Note } from '@/features/admin/forms/form-field'
+import { applyPicks, type Picks } from '@/features/admin/forms/picks'
 import { ReasonDialog } from '@/features/admin/forms/reason-dialog'
 import { useChange } from '@/features/admin/forms/use-change'
 import { allRolesQuery } from '@/features/admin/roles/roles-api'
@@ -15,11 +16,11 @@ export function RolesDialog({ user, open, onClose }: RolesDialogProps) {
   const { data: roles } = useQuery(allRolesQuery)
   // Suspended roles cannot be assigned, so saving takes them away.
   const current = user.roles.filter(({ isActive }) => isActive).map(({ id }) => id)
-  const [chosen, setChosen] = useState<string[]>()
-  const value = chosen ?? current
+  const [picks, setPicks] = useState<Picks>({})
+  const value = applyPicks(current, picks)
   const close = () => {
     onClose()
-    setChosen(undefined)
+    setPicks({})
   }
 
   const change = useChange({
@@ -36,6 +37,7 @@ export function RolesDialog({ user, open, onClose }: RolesDialogProps) {
       reasons="admin.users.rolesReasons"
       pending={change.isPending}
       ready={value.length > 0}
+      edited={Object.keys(picks).length > 0}
       onSubmit={(reason) => change.mutate(reason)}
       onClose={close}
     >
@@ -43,7 +45,7 @@ export function RolesDialog({ user, open, onClose }: RolesDialogProps) {
         <Choices
           label={t('admin.users.roles')}
           value={value}
-          onChange={setChosen}
+          onChange={(_, id, on) => setPicks({ ...picks, [id]: on })}
           options={(roles?.items ?? [])
             .filter(({ isActive }) => isActive)
             .map(({ id, name }) => ({ value: id, label: name }))}

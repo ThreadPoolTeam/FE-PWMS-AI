@@ -1,9 +1,9 @@
-import { EyeInvisibleOutlined, EyeOutlined } from '@ant-design/icons'
-import { Button, Input, type InputProps, type InputRef } from 'antd'
-import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type Ref } from 'react'
+import type { InputProps, InputRef } from 'antd'
+import { useId, useState, type KeyboardEvent, type Ref } from 'react'
 import { useTranslation } from 'react-i18next'
+import { EyeButton } from '@/features/account/password/eye-button'
+import { TypedInput } from '@/shared/typed-input/typed-input'
 import styles from './field.module.css'
-import { TypedText } from './typed-text'
 
 type FieldProps = Omit<InputProps, 'id' | 'status' | 'value'> & {
   ref?: Ref<InputRef>
@@ -18,36 +18,22 @@ type FieldProps = Omit<InputProps, 'id' | 'status' | 'value'> & {
 
 export function Field({ label, error, invalid = false, hint, prefix, ...input }: FieldProps) {
   const id = useId()
-  const field = useRef<HTMLDivElement>(null)
   const note = error ?? hint
   const wrong = invalid || error !== undefined
-  const { value, type } = input
 
   // Stays while the space closes, otherwise the text would vanish before it.
   const [shown, setShown] = useState({ note, error })
   if (note && (note !== shown.note || error !== shown.error)) setShown({ note, error })
 
-  // Text wider than the field scrolls, which the drawn copy cannot follow.
-  useLayoutEffect(() => {
-    const element = field.current?.querySelector('input')
-    if (!element?.parentElement) return
-    element.parentElement.dataset.overflow = String(element.scrollWidth > element.clientWidth)
-  }, [value, type])
-
   return (
-    <div ref={field} className={styles.field} data-wrong={wrong}>
+    <div className={styles.field} data-wrong={wrong}>
       <label htmlFor={id}>{label}</label>
-      <Input
+      <TypedInput
         {...input}
         id={id}
         className={styles.input}
         status={wrong ? 'error' : ''}
-        prefix={
-          <>
-            {prefix}
-            <TypedText value={value} masked={type === 'password'} />
-          </>
-        }
+        icon={prefix}
         aria-invalid={wrong}
         aria-describedby={note ? `${id}-note` : undefined}
       />
@@ -79,16 +65,7 @@ export function PasswordField(props: Omit<FieldProps, 'type' | 'suffix' | 'hint'
       hint={capsLock ? t('login.capsLock') : undefined}
       onKeyDown={checkCapsLock}
       onKeyUp={checkCapsLock}
-      suffix={
-        <Button
-          type="text"
-          size="small"
-          className={styles.eye}
-          icon={shown ? <EyeInvisibleOutlined aria-hidden /> : <EyeOutlined aria-hidden />}
-          aria-label={t(shown ? 'login.hidePassword' : 'login.showPassword')}
-          onClick={() => setShown(!shown)}
-        />
-      }
+      suffix={<EyeButton shown={shown} onToggle={() => setShown(!shown)} className={styles.eye} />}
     />
   )
 }

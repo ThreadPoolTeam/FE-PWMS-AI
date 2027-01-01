@@ -43,6 +43,12 @@ export function warehouseDay(offsetDays = 0): string {
   return dayjs().tz(WAREHOUSE_TIMEZONE).add(offsetDays, 'day').format('YYYY-MM-DD')
 }
 
+/** Days typed into the address bar can be anything. Gives an empty text unless it is a real `YYYY-MM-DD` day. */
+export function toDay(value: string): string {
+  const day = dayjs.utc(value)
+  return day.isValid() && day.format('YYYY-MM-DD') === value ? value : ''
+}
+
 /** First and last instant of a `YYYY-MM-DD` day in the warehouse, for API filters. */
 export function startOfDay(day: string): string {
   return dayjs.tz(day, WAREHOUSE_TIMEZONE).startOf('day').toISOString()

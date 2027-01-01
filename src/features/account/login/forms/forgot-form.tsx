@@ -1,6 +1,5 @@
 import { MailOutlined } from '@ant-design/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -11,6 +10,7 @@ import { SubmitButton } from '@/features/account/login/controls/submit-button'
 import { TextButton } from '@/features/account/login/controls/text-button'
 import { AuthCard } from '@/features/account/login/frame/auth-card'
 import { useFailureToast } from './auth-error'
+import { useSingleMutation } from '@/shared/use-single-mutation'
 import styles from './form.module.css'
 
 const schema = z.object({
@@ -29,7 +29,7 @@ export function ForgotForm({ email, onSent, onBack }: ForgotFormProps) {
   const form = useForm({ resolver: zodResolver(schema), defaultValues: { email } })
   useEffect(() => form.setFocus('email'), [form])
 
-  const request = useMutation({
+  const request = useSingleMutation({
     mutationFn: requestResetCode,
     onSuccess: (_, address) => onSent(address),
     onError: (error, address) =>

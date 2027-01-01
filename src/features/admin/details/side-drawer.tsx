@@ -1,12 +1,13 @@
 import { Drawer } from 'antd'
 import type { ReactNode } from 'react'
+import { useLeaveGuard } from '@/features/admin/forms/leave-guard'
 import styles from './side-drawer.module.css'
 
 type SideDrawerProps = {
   open: boolean
   title: string
   onClose: () => void
-  /** False while something typed would be lost by a stray press outside. */
+  /** False while something typed would be lost by a stray press outside, on Esc or on leaving. */
   closeOnOutside?: boolean
   footer?: ReactNode
   children: ReactNode
@@ -15,12 +16,14 @@ type SideDrawerProps = {
 /** A floating sheet at the right, for long details and forms of six fields or more. */
 export function SideDrawer(props: SideDrawerProps) {
   const { open, title, onClose, closeOnOutside = true, footer, children } = props
+  useLeaveGuard(open && !closeOnOutside, 'dialog')
   return (
     <Drawer
       open={open}
       title={title}
       onClose={onClose}
       mask={{ closable: closeOnOutside }}
+      keyboard={closeOnOutside}
       closable={{ placement: 'end' }}
       destroyOnHidden
       footer={footer && <FooterActions>{footer}</FooterActions>}

@@ -28,7 +28,7 @@ import { useLast } from '@/features/admin/list/use-last'
 import { useListParams, type ListChanges } from '@/features/admin/list/use-list-params'
 import { saveFile } from '@/features/admin/save-file'
 import { usePersonName } from '@/features/admin/users/use-person-name'
-import { endOfDay, startOfDay, warehouseDay } from '@/shared/date'
+import { endOfDay, startOfDay, toDay, warehouseDay } from '@/shared/date'
 import { Loader } from '@/shared/loader/loader'
 import { can, profileQuery } from '@/shared/profile'
 import { useToast } from '@/shared/toast/toast-context'
@@ -69,7 +69,7 @@ export function AuditPage() {
   const list = useListParams()
   const { data: profile } = useQuery(profileQuery)
 
-  const dates = { from: list.get('from'), to: list.get('to') }
+  const dates = { from: toDay(list.get('from')), to: toDay(list.get('to')) }
   const target = list.get('target')
   const values = {
     what: list.all('what'),
@@ -233,7 +233,14 @@ export function AuditPage() {
         title={openedAction ? actionName(openedAction, t) : t('admin.audit.one')}
         onClose={() => list.open('')}
       >
-        {shown && <EventDetails id={shown} group={openedGroup?.events ?? []} onOpen={list.open} />}
+        {shown && (
+          <EventDetails
+            id={shown}
+            group={openedGroup?.events ?? []}
+            onOpen={list.open}
+            onClose={() => list.open('')}
+          />
+        )}
       </SideDrawer>
     </>
   )

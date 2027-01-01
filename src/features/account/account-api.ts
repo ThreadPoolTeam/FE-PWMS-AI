@@ -1,3 +1,4 @@
+import { queryOptions } from '@tanstack/react-query'
 import { http, resetCsrfToken } from '@/shared/http'
 
 export type Credentials = { email: string; password: string }
@@ -23,6 +24,12 @@ export async function checkResetCode(email: string, otp: string): Promise<string
   })
   return resetToken
 }
+
+/** Readable without a login, unlike the rest of the security settings. */
+export const passwordPolicyQuery = queryOptions({
+  queryKey: ['password-policy'],
+  queryFn: ({ signal }) => http<{ minLength: number }>('/auth/password-policy', { signal }),
+})
 
 export type NewPassword = { resetToken: string; newPassword: string; confirmPassword: string }
 

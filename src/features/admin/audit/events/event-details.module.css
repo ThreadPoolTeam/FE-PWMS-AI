@@ -1,11 +1,12 @@
 .who {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   align-items: center;
 }
 
 .who > span:nth-child(2) {
-  flex: 1;
+  flex: 1 1 120px;
   min-width: 0;
 }
 

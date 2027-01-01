@@ -103,7 +103,14 @@ beforeEach(() => {
       asked.push(address)
       return path in answers ? Response.json(answers[path]) : Response.json({}, { status: 404 })
     }
-    sent.push({ method: init.method ?? '', path, body: JSON.parse(init.body as string) })
+    sent.push({
+      method: init.method ?? '',
+      path,
+      body:
+        init.body instanceof FormData
+          ? Object.fromEntries(init.body)
+          : JSON.parse(init.body as string),
+    })
     return refusal
       ? Response.json(refusal.body, { status: refusal.status })
       : Response.json(answers[path] ?? {})
@@ -157,6 +164,44 @@ it('filters by several choices only when they are applied, and by state at once'
 
   await userEvent.click(main.getByRole('button', { name: 'Bỏ Nhân viên kho' }))
   expect(chosen()).toEqual([['r1'], ['Kế toán, thuế'], 'locked'])
+}, 15_000)
+
+it('opens the audit log when the days in the address are not days', async () => {
+  renderAt('/system/audit?from=abc&to=2026-02-30')
+  await waitFor(() => expect(asked).toContain('/audit-events?page=1&pageSize=25'), WAIT)
+  expect(screen.getByRole('heading', { name: 'Nhật ký', level: 1 })).toBeVisible()
+})
+
+it('keeps what was typed when somebody else saved first', async () => {
+  refusal = { status: 409, body: { code: 'VERSION_CONFLICT' } }
+  renderAt('/system/users?open=u1')
+  await userEvent.click(await screen.findByRole('button', { name: 'Sửa' }, WAIT))
+  const name = await screen.findByLabelText('Họ tên')
+  await userEvent.clear(name)
+  await userEvent.type(name, 'Tên đang gõ')
+  answers['/users/u1'] = { ...user, version: 8, fullName: 'Người khác sửa', department: 'Kho mới' }
+  try {
+    await userEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+    await waitFor(() => expect(screen.getByLabelText('Bộ phận')).toHaveValue('Kho mới'), WAIT)
+    expect(name).toHaveValue('Tên đang gõ')
+  } finally {
+    answers['/users/u1'] = user
+  }
+}, 15_000)
+
+it('creates one account however often the button is pressed', async () => {
+  renderAt('/system/users')
+  await userEvent.click(await screen.findByRole('button', { name: 'Tạo tài khoản' }, WAIT))
+  const drawer = within(await screen.findByRole('dialog'))
+  await userEvent.type(drawer.getByLabelText('Họ tên'), 'Trần Hà')
+  await userEvent.type(drawer.getByLabelText('Mã nhân viên'), 'NV1')
+  await userEvent.type(drawer.getByLabelText('Bộ phận'), 'Kho')
+  await userEvent.type(drawer.getByLabelText('Email'), 'ha@congty.vn')
+  await userEvent.click(await drawer.findByRole('checkbox', { name: 'Nhân viên kho' }))
+  await userEvent.dblClick(drawer.getByRole('button', { name: 'Tạo tài khoản' }))
+  await waitFor(() => expect(sent.length).toBeGreaterThan(0))
+  await new Promise((resolve) => setTimeout(resolve, 100))
+  expect(sent.filter(({ path }) => path === '/users')).toHaveLength(1)
 }, 15_000)
 
 it('asks for whole kinds and single actions together', async () => {
@@ -233,6 +278,64 @@ it('suspends an account only with a reason', async () => {
   )
 }, 15_000)
 
+it('limits the account fields while typing and saves a foreign number with its code', async () => {
+  renderAt('/system/users')
+  await userEvent.click(await screen.findByRole('button', { name: 'Tạo tài khoản' }, WAIT))
+  const form = within(await screen.findByRole('dialog'))
+  const name = form.getByLabelText('Họ tên')
+  await userEvent.click(name)
+  await userEvent.paste('a'.repeat(200))
+  expect(name).toHaveValue('a'.repeat(150))
+  expect(form.getByText('150 trên 150 ký tự')).toBeInTheDocument()
+  await userEvent.clear(name)
+  await userEvent.type(name, 'Trần Hà')
+
+  const code = form.getByLabelText('Mã nhân viên')
+  await userEvent.type(code, 'NV 01Đ!')
+  expect(code).toHaveValue('NV01')
+  await userEvent.type(form.getByLabelText('Bộ phận'), 'Kho')
+  await userEvent.type(form.getByLabelText('Email'), 'ha@congty.vn')
+
+  const phone = form.getByLabelText('Số điện thoại (không bắt buộc)')
+  await userEvent.type(phone, 'abc0000000000')
+  expect(phone).toHaveValue('0000000000')
+  await userEvent.tab()
+  expect(await form.findByText(/chưa đúng với Việt Nam, ví dụ/)).toBeInTheDocument()
+
+  await userEvent.type(form.getByRole('combobox', { name: 'Mã vùng' }), 'nhat')
+  await userEvent.click(await screen.findByText('Nhật Bản'))
+  await userEvent.clear(phone)
+  await userEvent.type(phone, '90 1234 5678')
+  await userEvent.click(form.getByRole('checkbox', { name: 'Nhân viên kho' }))
+  await userEvent.click(form.getByRole('button', { name: 'Tạo tài khoản' }))
+  await waitFor(() =>
+    expect(sent.find(({ path }) => path === '/users')?.body).toMatchObject({
+      employeeCode: 'NV01',
+      phoneNumber: '+819012345678',
+    }),
+  )
+}, 20_000)
+
+it('keeps a role code to the same rule as the server while typing', async () => {
+  renderAt('/system/roles')
+  await userEvent.click(await screen.findByRole('button', { name: 'Tạo vai trò' }, WAIT))
+  const form = within(await screen.findByRole('dialog'))
+  const code = form.getByLabelText('Mã vai trò')
+
+  await userEvent.type(code, 'TRUONG CA#Đ-')
+  expect(code).toHaveValue('TRUONGCA-')
+  await userEvent.tab()
+  expect(
+    await form.findByText(
+      'Mã chỉ gồm chữ không dấu, số và các dấu . _ -, mở đầu và kết thúc bằng chữ hoặc số',
+    ),
+  ).toBeInTheDocument()
+
+  await userEvent.clear(code)
+  await userEvent.paste('A'.repeat(80))
+  expect(code).toHaveValue('A'.repeat(64))
+})
+
 it('shows what the backend refused next to its field', async () => {
   refusal = {
     status: 409,
@@ -289,3 +392,200 @@ it('refuses settings out of range and shows before and after when saving', async
   expect(dialog.getByText('15 phút')).toBeInTheDocument()
   expect(dialog.getByText('30 phút')).toBeInTheDocument()
 })
+
+/** Somebody else saves first: the next write is refused, and `path` answers with their version. */
+async function whenSomebodyElseSaved(path: string, theirs: unknown, act: () => Promise<void>) {
+  const before = answers[path]
+  answers[path] = theirs
+  refusal = { status: 409, body: { code: 'VERSION_CONFLICT' } }
+  try {
+    await act()
+  } finally {
+    answers[path] = before
+  }
+}
+
+it('keeps a permission somebody else gave while this table was open', async () => {
+  renderAt('/system/roles')
+  const name = 'Nhân viên kho: Quản lý tài khoản'
+  await userEvent.click(await screen.findByRole('checkbox', { name }, WAIT))
+  const theirs = page([roles[0], { ...roles[1], version: 2, permissions: [permissions[1]] }])
+  await whenSomebodyElseSaved('/roles', theirs, async () => {
+    await userEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+    const given = screen.getByRole('checkbox', { name: 'Nhân viên kho: Tra cứu nhật ký' })
+    await waitFor(() => expect(given).toBeChecked(), WAIT)
+    expect(screen.getByRole('checkbox', { name })).toBeChecked()
+
+    refusal = undefined
+    await new Promise((resolve) => setTimeout(resolve, 600))
+    await userEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+    await waitFor(() => expect(sent).toHaveLength(2))
+    expect(sent[1]?.body).toEqual({ version: 2, permissionIds: ['p2', 'p1'] })
+  })
+}, 15_000)
+
+it('keeps typed settings and takes the ones somebody else saved', async () => {
+  renderAt('/system/security')
+  const lockout = await screen.findByLabelText('Khóa trong', {}, WAIT)
+  await userEvent.clear(lockout)
+  await userEvent.type(lockout, '30')
+  await userEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+  const dialog = within(await screen.findByRole('dialog'))
+  await userEvent.click(dialog.getAllByRole('radio')[0]!)
+  await userEvent.type(dialog.getByRole('textbox'), 'Siết lại cách đăng nhập')
+  const theirs = { ...settings, version: 4, value: { ...settings.value, passwordMinLength: 14 } }
+  await whenSomebodyElseSaved('/security-settings', theirs, async () => {
+    await userEvent.click(dialog.getAllByRole('button').at(-1)!)
+    await waitFor(() => expect(screen.getByLabelText('Độ dài tối thiểu')).toHaveValue('14'), WAIT)
+    expect(lockout).toHaveValue('30')
+  })
+}, 15_000)
+
+it('asks before unsaved permissions are lost, but not when only filtering', async () => {
+  const router = renderAt('/system/roles')
+  const cell = await screen.findByRole('checkbox', { name: 'Nhân viên kho: Tra cứu nhật ký' }, WAIT)
+  await userEvent.click(cell)
+  await userEvent.click(screen.getByRole('button', { name: /^Đang dùng/ }))
+  expect(router.state.location.search).toBe('?state=active')
+
+  const leave = () => router.navigate('/system/users')
+  void leave()
+  await userEvent.click(await screen.findByRole('button', { name: 'Ở lại' }))
+  expect(router.state.location.pathname).toBe('/system/roles')
+  void leave()
+  await userEvent.click(await screen.findByRole('button', { name: 'Bỏ thay đổi và rời đi' }))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/system/users'))
+}, 15_000)
+
+it.each(['/system/users', '/system/roles', '/system/audit'])(
+  'says that a record in the address of %s is not there',
+  async (path) => {
+    const router = renderAt(`${path}?open=abc`)
+    expect(await screen.findByText('Không tìm thấy mục này', {}, WAIT)).toBeInTheDocument()
+    const drawer = within(screen.getByRole('dialog'))
+    expect(drawer.queryByRole('button', { name: 'Thử lại' })).not.toBeInTheDocument()
+    await userEvent.click(drawer.getByText('Đóng'))
+    await waitFor(() => expect(router.state.location.search).toBe(''))
+  },
+  15_000,
+)
+
+it('leads out of an address whose filter the backend refuses', async () => {
+  const usual = globalThis.fetch
+  vi.stubGlobal('fetch', async (url: string, init: RequestInit) =>
+    url.includes('roleId=abc') ? Response.json({}, { status: 400 }) : usual(url, init),
+  )
+  const router = renderAt('/system/users?role=abc')
+  await userEvent.click(await screen.findByRole('button', { name: 'Xem tất cả' }, WAIT))
+  expect(await screen.findByText('Lê Thu Hà', {}, WAIT)).toBeVisible()
+  expect(router.state.location.search).toBe('')
+}, 15_000)
+
+/** The drawer around `field`, unless it is on its way out. */
+const isStaying = (field: HTMLElement) =>
+  !/-leave/.test(field.closest('.ant-drawer-content-wrapper')?.className ?? '-leave')
+
+it('does not throw a half-filled account away on Escape', async () => {
+  renderAt('/system/users')
+  await userEvent.click(await screen.findByRole('button', { name: 'Tạo tài khoản' }, WAIT))
+  const name = await screen.findByLabelText('Họ tên')
+  await userEvent.type(name, 'Trần Hà')
+  await userEvent.keyboard('{Escape}')
+  expect(isStaying(name)).toBe(true)
+
+  await userEvent.clear(name)
+  await userEvent.keyboard('{Escape}')
+  expect(isStaying(name)).toBe(false)
+}, 15_000)
+
+it('keeps a role somebody else gave while the roles were being changed', async () => {
+  renderAt('/system/users?open=u1')
+  await userEvent.click(await screen.findByRole('button', { name: 'Đổi vai trò' }, WAIT))
+  const reason = await screen.findByRole('textbox', { name: 'Mô tả' })
+  const dialog = within(reason.closest('form')!)
+  await userEvent.click(await dialog.findByRole('checkbox', { name: 'Nhân viên kho' }))
+  await userEvent.click(dialog.getByRole('checkbox', { name: 'Quản trị viên' }))
+  await userEvent.click(dialog.getAllByRole('radio')[0]!)
+  await userEvent.type(reason, 'Chuyển sang bộ phận khác')
+  const given = { id: 'r3', code: 'NEW', name: 'Vai trò mới', isActive: true }
+  const theirs = { ...user, version: 8, roles: [...user.roles, given] }
+  await whenSomebodyElseSaved('/users/u1', theirs, async () => {
+    const send = () => userEvent.click(dialog.getAllByRole('button').at(-1)!)
+    await send()
+    refusal = undefined
+    await new Promise((resolve) => setTimeout(resolve, 600))
+    await send()
+    await waitFor(() => expect(sent).toHaveLength(2))
+    expect(sent[1]?.body).toMatchObject({ version: 8, roleIds: ['r3', 'r1'] })
+  })
+}, 15_000)
+
+it('asks before the back button closes a half-filled dialog', async () => {
+  const router = renderAt('/system/audit')
+  await router.navigate('/system/users')
+  await userEvent.click(await screen.findByText('Lê Thu Hà', {}, WAIT))
+  await userEvent.click(await screen.findByRole('button', { name: 'Đổi vai trò' }, WAIT))
+  const choice = await screen.findByRole('checkbox', { name: 'Quản trị viên' }, WAIT)
+  await userEvent.click(choice)
+  await userEvent.keyboard('{Escape}')
+
+  void router.navigate(-1)
+  await userEvent.click(await screen.findByRole('button', { name: 'Ở lại' }))
+  expect(router.state.location.search).toBe('?open=u1')
+  expect(choice).toBeChecked()
+
+  void router.navigate(-1)
+  await userEvent.click(await screen.findByRole('button', { name: 'Bỏ thay đổi và rời đi' }))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/system/audit'))
+}, 15_000)
+
+it('asks before a reload only while something is typed', async () => {
+  renderAt('/system/users')
+  const reload = () => window.dispatchEvent(new Event('beforeunload', { cancelable: true }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Tạo tài khoản' }, WAIT))
+  const name = await screen.findByLabelText('Họ tên')
+  expect(reload()).toBe(true)
+  await userEvent.type(name, 'Hà')
+  expect(reload()).toBe(false)
+  await userEvent.clear(name)
+  expect(reload()).toBe(true)
+}, 15_000)
+
+const workbook = (name: string, content = 'x') => new File([content], name)
+const fileInput = () => document.querySelector<HTMLInputElement>('input[type=file]')!
+
+async function openImport() {
+  renderAt('/system/users')
+  await userEvent.click(await screen.findByRole('button', { name: 'Nhập từ Excel' }, WAIT))
+  await screen.findByText('Thả tệp vào đây hoặc bấm để chọn')
+}
+
+it('refuses an empty workbook without sending it', async () => {
+  await openImport()
+  await userEvent.upload(fileInput(), workbook('trong.xlsx', ''))
+  expect(await screen.findByText(/^Tệp này không có gì bên trong/)).toBeInTheDocument()
+  expect(sent).toHaveLength(0)
+}, 15_000)
+
+it('ignores another workbook while the accounts are being created', async () => {
+  answers['/users/import'] = { total: 2, users: [], id: null }
+  try {
+    await openImport()
+    await userEvent.upload(fileInput(), workbook('dau.xlsx'))
+    const create = await screen.findByRole('button', { name: 'Tạo 2 tài khoản' }, WAIT)
+    const usual = globalThis.fetch
+    let finish = () => {}
+    vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+      if (init.method !== 'GET') await new Promise<void>((resolve) => (finish = resolve))
+      return usual(url, init)
+    })
+    await userEvent.click(create)
+    await userEvent.upload(fileInput(), workbook('sau.xlsx'))
+    expect(screen.getByText('dau.xlsx')).toBeInTheDocument()
+    expect(screen.queryByText('sau.xlsx')).not.toBeInTheDocument()
+    finish()
+    await waitFor(() => expect(sent).toHaveLength(2))
+  } finally {
+    delete answers['/users/import']
+  }
+}, 15_000)

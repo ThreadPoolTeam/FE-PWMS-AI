@@ -1,19 +1,22 @@
 import { LockOutlined } from '@ant-design/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { Button } from 'antd'
 import { useEffect } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { setPassword } from '@/features/account/account-api'
+import { passwordPolicyQuery, setPassword } from '@/features/account/account-api'
 import { PasswordField } from '@/features/account/login/controls/field'
 import { SubmitButton } from '@/features/account/login/controls/submit-button'
 import { TextButton } from '@/features/account/login/controls/text-button'
 import { AuthCard } from '@/features/account/login/frame/auth-card'
+import { passwordRules, passwordSchema } from '@/features/account/password/password-rules'
+import { useTopDownCheck } from '@/features/account/password/use-top-down-check'
+import { RuleList } from '@/features/account/password/rule-list'
 import { ApiError } from '@/shared/http'
 import { hasCode, useFailureToast } from './auth-error'
 import styles from './form.module.css'
-import { passwordRules, passwordSchema } from './password-rules'
+import { useSingleMutation } from '@/shared/use-single-mutation'
 
 type NewPasswordFormProps = {
   token: string
@@ -29,16 +32,18 @@ export function NewPasswordForm(props: NewPasswordFormProps) {
   const { token, email, onSaved, onBack, onRestart } = props
   const { t } = useTranslation()
   const showFailure = useFailureToast()
-  const rules = passwordRules(email)
+  const { data: { minLength } = {} } = useQuery(passwordPolicyQuery)
+  const rules = passwordRules(email, minLength)
   const form = useForm({
     resolver: zodResolver(passwordSchema(rules)),
     defaultValues: { newPassword: '', confirmPassword: '' },
     mode: 'onTouched',
   })
+  const check = useTopDownCheck(form, ['newPassword', 'confirmPassword'])
   useEffect(() => form.setFocus('newPassword'), [form])
   const typed = useWatch({ control: form.control, name: 'newPassword' })
 
-  const save = useMutation({
+  const save = useSingleMutation({
     mutationFn: setPassword,
     onSuccess: onSaved,
     onError: (error, values) => {
@@ -76,6 +81,7 @@ export function NewPasswordForm(props: NewPasswordFormProps) {
       <form
         className={styles.form}
         noValidate
+        {...check}
         onSubmit={(event) =>
           void form.handleSubmit((values) => {
             if (!save.isPending && !save.isSuccess) save.mutate({ resetToken: token, ...values })
@@ -108,14 +114,7 @@ export function NewPasswordForm(props: NewPasswordFormProps) {
             />
           )}
         />
-        <ul className={styles.rules}>
-          {rules.map(({ key, met }) => (
-            <li key={key} data-met={met(typed)}>
-              <i aria-hidden />
-              {t(`newPassword.rules.${key}`)}
-            </li>
-          ))}
-        </ul>
+        <RuleList rules={rules} typed={typed} minLength={minLength} />
         <SubmitButton
           label={t('newPassword.submit')}
           pending={save.isPending}

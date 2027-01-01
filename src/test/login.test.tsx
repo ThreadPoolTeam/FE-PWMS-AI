@@ -19,6 +19,7 @@ const done = () => new Response(null, { status: 204 })
 
 let signedIn: boolean
 let emailConfirmed: boolean
+let minLength: number
 let sent: { path: string; body: Record<string, string> }[]
 
 /** Answers like the backend, with one account and 123456 as the right code. */
@@ -27,12 +28,15 @@ function answer(path: string, body: Record<string, string>): Response {
     case '/auth/antiforgery':
       return json({ requestToken: 'token' })
     case '/auth/login':
+      if ((body.password?.length ?? 0) > 128) return refuse(422, 'VALIDATION_FAILED')
       if (body.password !== PASSWORD) return refuse(401, 'INVALID_CREDENTIALS')
       signedIn = true
       return json({ emailConfirmed })
     case '/auth/logout':
       signedIn = false
       return done()
+    case '/auth/password-policy':
+      return json({ minLength })
     case '/auth/forgot-password':
       return done()
     case '/auth/forgot-password/verify-otp':
@@ -44,6 +48,8 @@ function answer(path: string, body: Record<string, string>): Response {
     case '/profile':
       if (signedIn) return json({ fullName: 'Trần Nam', emailConfirmed, roles: [] })
       return refuse(401, 'UNAUTHENTICATED')
+    case '/profile/sessions?isActive=true&pageSize=200':
+      return json({ items: [] })
     default:
       return refuse(401, 'UNAUTHENTICATED')
   }
@@ -52,6 +58,7 @@ function answer(path: string, body: Record<string, string>): Response {
 beforeEach(() => {
   signedIn = false
   emailConfirmed = true
+  minLength = 10
   sent = []
   resetCsrfToken()
   vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
@@ -88,6 +95,17 @@ it('asks to log in, then returns to the page that was opened', async () => {
   await userEvent.type(screen.getByLabelText('Mật khẩu'), `${PASSWORD}{Enter}`)
   expect(await screen.findByText('Không có quyền truy cập', {}, WAIT)).toBeVisible()
   expect(router.state.location.pathname + router.state.location.search).toBe('/forbidden?tab=2')
+}, 15_000)
+
+it('says the password is wrong when it is longer than any can be', async () => {
+  renderAt('/login')
+
+  await heading('Đăng nhập')
+  await userEvent.type(screen.getByLabelText('Email'), EMAIL)
+  await userEvent.click(screen.getByLabelText('Mật khẩu'))
+  await userEvent.paste('x'.repeat(200))
+  await press('Đăng nhập')
+  expect(await screen.findByText('Email hoặc mật khẩu không đúng')).toBeInTheDocument()
 })
 
 it('says which fields are empty without calling the backend', async () => {
@@ -104,15 +122,16 @@ it('skips the login page when already signed in', async () => {
   signedIn = true
   renderAt('/login')
 
-  expect(await heading('Tính năng này chưa có')).toBeVisible()
+  expect(await heading('Hồ sơ cá nhân')).toBeVisible()
 })
 
-it('logs out from the page that stands in for the home', async () => {
+it('logs out from the first page after login', async () => {
   signedIn = true
   renderAt('/')
 
-  await heading('Tính năng này chưa có')
-  await press('Đăng xuất')
+  await heading('Hồ sơ cá nhân')
+  await userEvent.click(screen.getByRole('button', { name: /Trần Nam/ }))
+  await userEvent.click(await screen.findByRole('menuitem', { name: 'Đăng xuất' }))
   expect(await heading('Đăng nhập')).toBeInTheDocument()
 })
 
@@ -154,6 +173,31 @@ it('resets a forgotten password with the code from the email', async () => {
     confirmPassword: PASSWORD,
   })
 }, 15_000)
+
+it('asks for as many characters as the administrator chose', async () => {
+  minLength = 30
+  renderAt('/login#activation=token')
+
+  await heading('Đặt mật khẩu lần đầu')
+  expect(await screen.findByText('Từ 30 ký tự')).toBeInTheDocument()
+  await userEvent.type(screen.getByLabelText('Mật khẩu mới'), PASSWORD)
+  await userEvent.type(screen.getByLabelText('Nhập lại'), PASSWORD)
+  await press('Lưu mật khẩu')
+  expect(await screen.findByText('Mật khẩu chưa đủ điều kiện bên dưới')).toBeInTheDocument()
+  expect(sent.some(({ path }) => path === '/auth/reset-password')).toBe(false)
+})
+
+it('compares the repeated password again when the one above changes', async () => {
+  renderAt('/login#activation=token')
+
+  await heading('Đặt mật khẩu lần đầu')
+  await userEvent.type(screen.getByLabelText('Nhập lại'), PASSWORD)
+  await userEvent.type(screen.getByLabelText('Mật khẩu mới'), `${PASSWORD}x`)
+  await userEvent.tab()
+  expect(await screen.findByText('Chưa trùng với ô trên')).toBeInTheDocument()
+  await userEvent.type(screen.getByLabelText('Mật khẩu mới'), '{Backspace}')
+  await waitFor(() => expect(screen.getByLabelText('Nhập lại')).toBeValid())
+})
 
 it('takes the invitation token out of the address and explains an expired one', async () => {
   const router = renderAt('/login#activation=used')
@@ -198,4 +242,21 @@ it('returns to the login page when the session ends while the app is open', asyn
   signedIn = false
   await press('Tải lô hàng')
   expect(await heading('Đăng nhập')).toBeInTheDocument()
+})
+
+it('shows a crossed eye while the password is hidden and an open eye once it shows', async () => {
+  renderAt('/login')
+  await heading('Đăng nhập')
+  const password = screen.getByLabelText('Mật khẩu')
+  const eye = () => screen.getByRole('button', { name: /mật khẩu$/ })
+
+  expect(password).toHaveAttribute('type', 'password')
+  expect(eye()).toHaveAccessibleName('Hiện mật khẩu')
+  expect(eye().querySelector('.anticon-eye-invisible')).not.toBeNull()
+
+  await userEvent.click(eye())
+  expect(password).toHaveAttribute('type', 'text')
+  expect(eye()).toHaveAccessibleName('Ẩn mật khẩu')
+  expect(eye().querySelector('.anticon-eye')).not.toBeNull()
+  expect(eye().querySelector('.anticon-eye-invisible')).toBeNull()
 })

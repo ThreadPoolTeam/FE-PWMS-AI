@@ -60,8 +60,7 @@ export function SecurityPage() {
         ]}
       />
       {current && tab === 'history' && <RevisionList list={list} current={current} />}
-      {/* A new version means somebody saved, so the form starts again from those values. */}
-      {current && tab === 'current' && <PolicyForm key={current.version} current={current} />}
+      {current && tab === 'current' && <PolicyForm current={current} />}
       {!current &&
         (query.isError ? (
           <Card>

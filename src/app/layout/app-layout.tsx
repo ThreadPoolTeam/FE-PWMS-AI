@@ -1,15 +1,16 @@
+import { IdcardOutlined } from '@ant-design/icons'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation } from 'react-router'
 import { AccountMenu } from '@/features/account/account-menu'
+import { LeaveGuardArea } from '@/features/admin/forms/leave-guard-area'
 import { usersSummaryQuery } from '@/features/admin/users/users-api'
 import { HeaderSlot } from '@/shared/header-slot'
 import { can, profileQuery } from '@/shared/profile'
 import { PageScrollbar } from '@/shared/page-scrollbar/page-scrollbar'
 import { SoundButton } from '@/shared/sound/sound-button'
 import { sectionsFor } from '@/app/sections'
-import { AccountsCard } from './accounts-card'
 import styles from './app-layout.module.css'
 import { BackToTop } from './back-to-top'
 import { QuickSearch } from './quick-search'
@@ -58,6 +59,12 @@ export function AppLayout() {
         ? { count: locked, label: t('menu.accounts.locked', { count: locked }) }
         : undefined,
   }))
+  const me = {
+    path: '/me',
+    icon: <IdcardOutlined />,
+    label: t('menu.me'),
+    group: t('menu.users'),
+  }
   const current = items.find(({ path }) => path === pathname)
   const [slot, setSlot] = useState<HTMLElement | null>(null)
   const collapseOnPhone = () => {
@@ -75,7 +82,6 @@ export function AppLayout() {
           collapseOnPhone()
           setSearching(true)
         }}
-        extra={accounts && accounts.total > 0 && <AccountsCard summary={accounts} />}
         footer={<AccountMenu collapsed={collapsed} />}
       />
       <div className={styles.page} onPointerDown={collapseOnPhone}>
@@ -88,7 +94,7 @@ export function AppLayout() {
                 <b>{current.label}</b>
               </>
             ) : (
-              <b>{t('app.name')}</b>
+              <b>{t(pathname === '/me' ? 'menu.me' : 'app.name')}</b>
             )}
           </span>
           <div ref={setSlot} className={styles.slot} />
@@ -97,16 +103,18 @@ export function AppLayout() {
         <div className={styles.body}>
           <main ref={content} className={styles.content} tabIndex={-1}>
             <div>
-              <HeaderSlot value={slot}>
-                <Outlet />
-              </HeaderSlot>
+              <LeaveGuardArea>
+                <HeaderSlot value={slot}>
+                  <Outlet />
+                </HeaderSlot>
+              </LeaveGuardArea>
             </div>
           </main>
           <PageScrollbar area={content} />
           <BackToTop area={content} />
         </div>
       </div>
-      <QuickSearch open={searching} onClose={() => setSearching(false)} pages={items} />
+      <QuickSearch open={searching} onClose={() => setSearching(false)} pages={[...items, me]} />
     </div>
   )
 }
