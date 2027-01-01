@@ -34,7 +34,8 @@ it.each([
 ])('opens %s without a login and says that it is a draft', async (path, title) => {
   const router = await open(path, title)
   expect(router.state.location.pathname).toBe(path)
-  expect(document.title).toBe(`${title}, 2TY`)
+  // The title follows just after the page is drawn.
+  await waitFor(() => expect(document.title).toBe(`${title}, 2TY`))
   expect(screen.getByText('Bản dùng cho đồ án, chưa được chuyên gia pháp lý duyệt')).toBeVisible()
 
   const contents = within(screen.getByRole('navigation', { name: 'Nội dung' }))
