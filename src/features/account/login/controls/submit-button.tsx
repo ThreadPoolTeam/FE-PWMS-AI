@@ -2,16 +2,17 @@ import { Button } from 'antd'
 import { Loader } from '@/shared/loader/loader'
 import styles from './submit-button.module.css'
 
-type SubmitButtonProps = { label: string; pending: boolean; done?: boolean }
+type SubmitButtonProps = { label: string; pending: boolean; done?: boolean; disabled?: boolean }
 
 /** Shows the loader while sending, then a tick that draws itself. */
-export function SubmitButton({ label, pending, done = false }: SubmitButtonProps) {
+export function SubmitButton({ label, pending, done = false, disabled }: SubmitButtonProps) {
   return (
     <Button
       type="primary"
       size="large"
       htmlType="submit"
       block
+      disabled={disabled}
       loading={pending && { icon: <Loader /> }}
       icon={
         done && (

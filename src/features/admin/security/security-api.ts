@@ -10,12 +10,22 @@ export const policyFields = [
   { name: 'failedLoginLimit', group: 'lockout', min: 1, max: 5 },
   { name: 'failedLoginWindowMinutes', group: 'lockout', min: 15, max: 60 },
   { name: 'lockoutMinutes', group: 'lockout', min: 15, max: 60 },
+  { name: 'ipFailedLoginLimit', group: 'network', min: 30, max: 500 },
+  { name: 'ipFailedLoginLimitWithoutTurnstile', group: 'network', min: 10, max: 100 },
+  { name: 'ipBlockMinutes', group: 'network', min: 5, max: 60 },
   { name: 'sessionIdleMinutes', group: 'session', min: 1, max: 30 },
   { name: 'sessionMaxHours', group: 'session', min: 1, max: 12 },
+  { name: 'lockedAccountsAlertCount', group: 'alerts', min: 3, max: 50 },
+  { name: 'lockedAccountsAlertWindowMinutes', group: 'alerts', min: 5, max: 60 },
+  { name: 'resetCodesAlertCount', group: 'alerts', min: 5, max: 50 },
+  { name: 'alertGroupingMinutes', group: 'alerts', min: 15, max: 240 },
 ] as const
 
 export type PolicyName = (typeof policyFields)[number]['name']
-export type Policy = Record<PolicyName, number>
+export type Policy = Record<PolicyName, number> & {
+  /** For when Cloudflare is down, so people can still log in. */
+  skipTurnstile: boolean
+}
 
 export type Revision = {
   version: number

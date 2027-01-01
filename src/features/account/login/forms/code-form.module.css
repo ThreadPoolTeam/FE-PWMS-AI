@@ -5,6 +5,17 @@
   color: var(--pw-red-text);
 }
 
+.remember {
+  display: grid;
+  margin-top: 16px;
+}
+
+.remember small {
+  padding-left: 28px;
+  font-size: 12px;
+  color: var(--pw-ink-muted);
+}
+
 .time {
   color: var(--pw-ink);
 }
