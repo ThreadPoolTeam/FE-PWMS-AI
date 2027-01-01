@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -457,11 +457,12 @@ it('asks before unsaved permissions are lost, but not when only filtering', asyn
   await userEvent.click(screen.getByRole('button', { name: /^Đang dùng/ }))
   expect(router.state.location.search).toBe('?state=active')
 
-  const leave = () => router.navigate('/system/users')
-  void leave()
+  // Lets the question show first. A dialog that is still closing keeps its buttons, out of reach.
+  const leave = () => act(async () => void router.navigate('/system/users'))
+  await leave()
   await userEvent.click(await screen.findByRole('button', { name: 'Ở lại' }))
   expect(router.state.location.pathname).toBe('/system/roles')
-  void leave()
+  await leave()
   await userEvent.click(await screen.findByRole('button', { name: 'Bỏ thay đổi và rời đi' }))
   await waitFor(() => expect(router.state.location.pathname).toBe('/system/users'))
 }, 15_000)
@@ -538,12 +539,13 @@ it('asks before the back button closes a half-filled dialog', async () => {
   await userEvent.click(choice)
   await userEvent.keyboard('{Escape}')
 
-  void router.navigate(-1)
+  const back = () => act(async () => void router.navigate(-1))
+  await back()
   await userEvent.click(await screen.findByRole('button', { name: 'Ở lại' }))
   expect(router.state.location.search).toBe('?open=u1')
   expect(choice).toBeChecked()
 
-  void router.navigate(-1)
+  await back()
   await userEvent.click(await screen.findByRole('button', { name: 'Bỏ thay đổi và rời đi' }))
   await waitFor(() => expect(router.state.location.pathname).toBe('/system/audit'))
 }, 15_000)

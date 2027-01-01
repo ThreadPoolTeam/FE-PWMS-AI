@@ -22,4 +22,3 @@
 ## Còn lại
 
 - Chưa thử Turnstile bằng khóa thật và Microsoft Authenticator trên điện thoại.
-- `use-liquid.test.tsx` hỏng trên một máy Windows, có sẵn từ trước, CI vẫn qua.
