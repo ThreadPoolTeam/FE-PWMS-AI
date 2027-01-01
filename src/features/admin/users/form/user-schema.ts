@@ -1,27 +1,66 @@
 import { z } from 'zod'
 import { cleanReason, MIN_REASON } from '@/features/admin/forms/reason-text'
+import { isPhone } from '@/shared/phone/phone'
 
-const text = (max: number, message: string) => z.string().trim().min(1, message).max(max, message)
+/** Trims, joins runs of whitespace into one space and composes Vietnamese marks, as the server stores it. */
+export const cleanText = (text: string) =>
+  text.normalize('NFC').trim().split(/\s+/u).filter(Boolean).join(' ')
 
-/** Same shapes as the backend, which has the last word. */
-const EMAIL = /^[^\s@]{1,64}@([a-z0-9-]+\.)+[a-z][a-z0-9-]+$/i
-const PHONE = /^(0\d{9,10}|\+[1-9]\d{7,14})$/
-const CODE = /^[A-Za-z0-9._-]{1,32}$/
+const CONTROL = /\p{Cc}/u
+
+/** Letters of any script, with spaces, apostrophes, hyphens and dots between them. At least two letters. */
+export const isPersonName = (text: string) => {
+  const name = cleanText(text)
+  return (
+    !CONTROL.test(text) &&
+    /^\p{L}[\p{L}\p{M} '\u2019.-]*$/u.test(name) &&
+    (name.match(/\p{L}/gu) ?? []).length >= 2
+  )
+}
+
+/** Letters, digits and a few separators, with at least one letter. */
+export const isDepartment = (text: string) => {
+  const name = cleanText(text)
+  return !CONTROL.test(text) && /^[\p{L}\p{M}\p{Nd} &/.,()-]+$/u.test(name) && /\p{L}/u.test(name)
+}
+
+/** A code such as NV-001. Separators may sit between characters, never at either end. */
+export const isCode = (text: string) =>
+  /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$/.test(text.trim())
+
+/** Copied from the server rule. */
+const EMAIL =
+  /^(?=[^@]{1,64}@)[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])$/
+export const isEmail = (text: string) => !CONTROL.test(text) && EMAIL.test(text.trim())
+
+/** Characters no code may contain, employee or role, dropped while typing. */
+export const NOT_CODE = /[^A-Za-z0-9._-]/g
+
+export const LIMITS = { fullName: 150, employeeCode: 32, department: 100, email: 254 } as const
+
+/** Empty, too long and malformed each get their own message, in that order. */
+const field = (
+  name: keyof typeof LIMITS,
+  valid: (text: string) => boolean,
+  clean = (t: string) => t.trim(),
+) =>
+  z.string().superRefine((text, context) => {
+    const message = (kind: string) =>
+      context.addIssue({ code: 'custom', message: `admin.users.errors.${name}${kind}` })
+    if (text.trim() === '') message('Empty')
+    else if (clean(text).length > LIMITS[name]) message('Long')
+    else if (!valid(text)) message('')
+  })
 
 /** `email` is the address before editing. Changing it needs a reason. */
 export const userSchema = (email?: string) =>
   z
     .object({
-      fullName: text(150, 'admin.users.errors.fullName'),
-      employeeCode: z.string().trim().regex(CODE, 'admin.users.errors.employeeCode'),
-      department: text(100, 'admin.users.errors.department'),
-      email: z.string().trim().max(254).regex(EMAIL, 'admin.users.errors.email'),
-      phoneNumber: z
-        .string()
-        .trim()
-        .refine((value) => value === '' || PHONE.test(value.replace(/[\s()-]/g, '')), {
-          message: 'admin.users.errors.phoneNumber',
-        }),
+      fullName: field('fullName', isPersonName, cleanText),
+      employeeCode: field('employeeCode', isCode),
+      department: field('department', isDepartment, cleanText),
+      email: field('email', isEmail),
+      phoneNumber: z.string().refine(isPhone, { message: 'admin.users.errors.phoneNumber' }),
       roleIds: z.array(z.string()),
       isActive: z.boolean(),
       reason: z.string(),

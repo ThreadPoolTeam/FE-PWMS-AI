@@ -48,4 +48,13 @@
     transition-delay: 0s !important;
     transition-duration: 0.01ms !important;
   }
+
+  /* Zero here: these are measured right after they move, and would still be off the screen. */
+  .ant-dropdown,
+  .ant-select-dropdown,
+  .ant-picker-dropdown,
+  .ant-popover,
+  .ant-tooltip {
+    transition-duration: 0s !important;
+  }
 }

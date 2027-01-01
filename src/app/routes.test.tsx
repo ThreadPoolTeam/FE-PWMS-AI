@@ -42,12 +42,15 @@ const inLayout = [
   },
 ]
 
-it('says that the home page is not ready for people without a page yet', async () => {
+it('opens the profile, in the same layout, for people without an admin page', async () => {
   profile = { ...person, permissions: [] }
   renderAt('/')
 
-  expect(await screen.findByRole('heading', { name: 'Tính năng này chưa có' })).toBeVisible()
-  expect(screen.queryByRole('button', { name: 'Về trang chủ' })).not.toBeInTheDocument()
+  expect(
+    await screen.findByRole('heading', { name: 'Hồ sơ cá nhân' }, { timeout: 5000 }),
+  ).toBeVisible()
+  expect(screen.getByRole('button', { name: 'Thu gọn' })).toBeVisible()
+  expect(screen.queryByRole('link', { name: 'Tài khoản' })).not.toBeInTheDocument()
 })
 
 it('shows a page inside the layout', async () => {
@@ -81,10 +84,12 @@ it('shows 404 for unknown paths and goes back home', async () => {
 
   expect(await screen.findByText('Không tìm thấy trang')).toBeVisible()
   await userEvent.click(screen.getByRole('button', { name: 'Về trang chủ' }))
-  expect(await screen.findByRole('heading', { name: 'Tính năng này chưa có' })).toBeVisible()
+  expect(
+    await screen.findByRole('heading', { name: 'Hồ sơ cá nhân' }, { timeout: 5000 }),
+  ).toBeVisible()
 })
 
-it.each(['/me', '/contracts', '/master-data/customers', '/ai-assistant'])(
+it.each(['/contracts', '/master-data/customers', '/ai-assistant'])(
   'says that %s is not ready yet',
   async (path) => {
     renderAt(path)

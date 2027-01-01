@@ -22,14 +22,12 @@ type SidebarProps = {
   onToggle: () => void
   onNavigate: () => void
   onSearch: () => void
-  /** Above the button that collapses the sidebar. */
-  extra?: ReactNode
   /** Shown at the very bottom. */
   footer: ReactNode
 }
 
 export function Sidebar(props: SidebarProps) {
-  const { items, collapsed, onToggle, onNavigate, onSearch, extra, footer } = props
+  const { items, collapsed, onToggle, onNavigate, onSearch, footer } = props
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const toggleLabel = t(collapsed ? 'menu.expand' : 'menu.collapse')
@@ -76,7 +74,6 @@ export function Sidebar(props: SidebarProps) {
           </Fragment>
         ))}
       </nav>
-      {extra}
       <Tooltip title={collapsed ? toggleLabel : undefined} placement="right">
         <button
           type="button"

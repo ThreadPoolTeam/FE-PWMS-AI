@@ -8,7 +8,8 @@ type ChoicesProps = {
   label: string
   options: Choice[]
   value: string[]
-  onChange: (value: string[]) => void
+  /** The new list, then the row that was pressed. */
+  onChange: (value: string[], id: string, checked: boolean) => void
 }
 
 /** Rows that can be pressed anywhere, not only on the small square. */
@@ -26,6 +27,8 @@ export function Choices({ label, options, value, onChange }: ChoicesProps) {
               target.checked
                 ? [...value, option.value]
                 : value.filter((chosen) => chosen !== option.value),
+              option.value,
+              target.checked,
             )
           }
         >

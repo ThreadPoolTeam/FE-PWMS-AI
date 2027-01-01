@@ -15,7 +15,7 @@ import { RecordList } from '@/features/admin/list/table/record-list'
 import { Toolbar } from '@/features/admin/list/toolbar'
 import { useLast } from '@/features/admin/list/use-last'
 import type { ListChanges, ListParams } from '@/features/admin/list/use-list-params'
-import { endOfDay, startOfDay } from '@/shared/date'
+import { endOfDay, startOfDay, toDay } from '@/shared/date'
 import { policyChanges } from './policy-changes'
 import { RevisionDetails } from './revision-details'
 import { REVISION_SORT, RevisionTable } from './revision-table'
@@ -23,9 +23,8 @@ import { restoreRevision, revisionsQuery, type Revision } from './security-api'
 
 export function RevisionList({ list, current }: { list: ListParams; current: Revision }) {
   const { t } = useTranslation()
-  const [search = '', from = '', to = '', sort = ''] = ['search', 'from', 'to', 'sort'].map(
-    list.get,
-  )
+  const [search = '', sort = ''] = ['search', 'sort'].map(list.get)
+  const [from = '', to = ''] = ['from', 'to'].map((name) => toDay(list.get(name)))
   const query = useQuery(
     revisionsQuery({
       search,

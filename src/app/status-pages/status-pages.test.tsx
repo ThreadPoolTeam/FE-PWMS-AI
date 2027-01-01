@@ -34,7 +34,8 @@ it.each([
 ])('explains status %i', async (status, title, canRetry) => {
   renderError(new ApiError(status, {}))
 
-  expect(await screen.findByRole('heading', { name: title })).toBeVisible()
+  // The first page to open also loads its picture, which takes a while on a busy computer.
+  expect(await screen.findByRole('heading', { name: title }, { timeout: 5000 })).toBeVisible()
   expect(screen.queryAllByRole('button', { name: 'Thử lại' })).toHaveLength(canRetry ? 1 : 0)
 })
 

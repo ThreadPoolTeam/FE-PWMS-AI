@@ -3,23 +3,40 @@ import type { FormEvent, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Loader } from '@/shared/loader/loader'
 import styles from './fit-dialog.module.css'
+import { useLeaveGuard } from './leave-guard'
 
 type FitDialogProps = {
   open: boolean
   title: string
   description?: string
   confirm: string
+  /** Says "Hủy" when left out. */
+  cancel?: string
   pending: boolean
+  /** Something was typed, so neither Esc nor leaving may throw it away. */
+  edited?: boolean
   onSubmit: () => void
   onClose: () => void
   afterClose?: () => void
-  children: ReactNode
+  children?: ReactNode
 }
 
 /** For two to five fields. Hugs its content instead of leaving half a drawer empty. */
 export function FitDialog(props: FitDialogProps) {
-  const { open, title, description, confirm, pending, onSubmit, onClose, afterClose } = props
+  const {
+    open,
+    title,
+    description,
+    confirm,
+    cancel,
+    pending,
+    edited = false,
+    onSubmit,
+    onClose,
+    afterClose,
+  } = props
   const { t } = useTranslation()
+  useLeaveGuard(open && edited, 'dialog')
   const submit = (event: FormEvent) => {
     event.preventDefault()
     if (!pending) onSubmit()
@@ -34,7 +51,7 @@ export function FitDialog(props: FitDialogProps) {
       // A stray press outside must not throw away what was typed.
       mask={{ closable: false }}
       closable={!pending}
-      keyboard={!pending}
+      keyboard={!pending && !edited}
       destroyOnHidden
       centered
       width={480}
@@ -46,7 +63,7 @@ export function FitDialog(props: FitDialogProps) {
         {props.children}
         <footer className={styles.actions}>
           <Button disabled={pending} onClick={onClose}>
-            {t('admin.cancel')}
+            {cancel ?? t('admin.cancel')}
           </Button>
           <SaveButton label={confirm} pending={pending} />
         </footer>

@@ -13,11 +13,10 @@
     "roles": "Vai trò",
     "security": "Cấu hình bảo mật",
     "audit": "Nhật ký",
+    "me": "Hồ sơ cá nhân",
     "home": "Về trang đầu",
     "product": "Quản lý kho cảng",
     "accounts": {
-      "title": "Hoạt động",
-      "count": "{{active}} trên {{total}}",
       "locked": "{{count}} tài khoản đang bị khóa"
     }
   },
@@ -151,6 +150,59 @@
     "menu": "Tài khoản {{name}}",
     "logout": "Đăng xuất"
   },
+  "me": {
+    "description": "Thông tin, mật khẩu và các thiết bị đang đăng nhập",
+    "about": {
+      "title": "Thông tin của bạn",
+      "note": "Sai thông tin khác thì nhờ quản trị viên sửa giúp"
+    },
+    "phone": {
+      "edit": "Sửa số điện thoại",
+      "task": "Lưu số điện thoại"
+    },
+    "picture": {
+      "choose": "Chọn ảnh đại diện",
+      "add": "Thêm ảnh",
+      "change": "Đổi ảnh",
+      "remove": "Xóa ảnh",
+      "removeTitle": "Xóa ảnh đại diện?",
+      "removeEffect": "Mọi người sẽ thấy chữ cái đầu tên bạn thay cho ảnh",
+      "changeTask": "Đổi ảnh đại diện",
+      "removeTask": "Xóa ảnh đại diện",
+      "problems": {
+        "type": "Chỉ nhận ảnh PNG, JPEG hoặc WebP",
+        "size": "Ảnh quá 20 MB, chọn ảnh nhỏ hơn",
+        "broken": "Không mở được ảnh này, chọn ảnh khác"
+      }
+    },
+    "password": {
+      "title": "Đổi mật khẩu",
+      "current": "Mật khẩu hiện tại",
+      "missing": "Nhập mật khẩu hiện tại",
+      "same": "Phải khác mật khẩu hiện tại",
+      "submit": "Đổi mật khẩu",
+      "task": "Đổi mật khẩu",
+      "tooOften": "Sai mật khẩu quá nhiều lần",
+      "logInAgain": "Bạn đã bị đăng xuất để bảo vệ tài khoản. Đăng nhập lại để tiếp tục",
+      "note": "Đổi xong thì các thiết bị khác phải đăng nhập lại"
+    },
+    "sessions": {
+      "title": "Thiết bị đang đăng nhập",
+      "description": "Thấy thiết bị lạ thì đăng xuất nó rồi đổi mật khẩu",
+      "all": "Xem hết {{count}} thiết bị",
+      "less": "Thu gọn danh sách",
+      "device": "{{browser}} trên {{system}}",
+      "unknown": "Thiết bị không rõ",
+      "since": "Đăng nhập lúc {{time}}",
+      "sinceAt": "Đăng nhập lúc {{time}}, địa chỉ IP {{ip}}",
+      "current": "Thiết bị này",
+      "end": "Đăng xuất",
+      "endOne": "Đăng xuất {{name}}",
+      "endTitle": "Đăng xuất {{name}}?",
+      "endEffect": "Thiết bị đó phải đăng nhập lại mới dùng tiếp được",
+      "task": "Đăng xuất {{name}}"
+    }
+  },
   "admin": {
     "cancel": "Hủy",
     "close": "Đóng",
@@ -162,6 +214,7 @@
     "system": "Hệ thống",
     "loading": "Đang tải",
     "filled": "{{filled}} trên {{total}} ô",
+    "count": "{{count}} trên {{max}} ký tự",
     "filter": {
       "today": "Hôm nay",
       "days": "{{count}} ngày qua",
@@ -190,6 +243,21 @@
       "previous": "Trang trước",
       "next": "Trang sau",
       "last": "Trang cuối"
+    },
+    "badLink": {
+      "title": "Đường dẫn này không đúng",
+      "description": "Có thể bộ lọc trong đường dẫn đã bị sửa hoặc chép thiếu",
+      "reset": "Xem tất cả"
+    },
+    "gone": {
+      "title": "Không tìm thấy mục này",
+      "description": "Có thể đường dẫn bị chép thiếu hoặc mục này không còn nữa"
+    },
+    "leave": {
+      "title": "Rời đi khi chưa lưu?",
+      "description": "Những thay đổi chưa lưu trên trang này sẽ mất",
+      "confirm": "Bỏ thay đổi và rời đi",
+      "stay": "Ở lại"
     },
     "filtered": {
       "title": "Không có kết quả khớp",
@@ -301,12 +369,20 @@
         "Lý do khác": ""
       },
       "errors": {
-        "fullName": "Nhập họ tên, tối đa 150 ký tự",
-        "employeeCode": "Chỉ dùng chữ không dấu, số, dấu chấm và gạch, tối đa 32 ký tự",
-        "department": "Nhập bộ phận, tối đa 100 ký tự",
-        "email": "Nhập email đầy đủ, như ten@congty.vn",
-        "phoneNumber": "Nhập 10 hoặc 11 số bắt đầu bằng 0, hoặc + kèm mã nước",
-        "roleIds": "Chọn ít nhất một vai trò"
+        "fullName": "Họ tên chỉ gồm chữ cái, khoảng trắng và các dấu ' - . (cần ít nhất 2 chữ cái)",
+        "employeeCode": "Mã chỉ gồm chữ không dấu, số và các dấu . _ -, mở đầu và kết thúc bằng chữ hoặc số",
+        "department": "Bộ phận cần có chữ cái, chỉ dùng chữ, số, khoảng trắng và các dấu & - / . , ( )",
+        "email": "Email chưa đúng dạng, ví dụ ten@congty.vn",
+        "phoneNumber": "Số điện thoại chưa đúng với {{country}}, ví dụ {{example}}",
+        "roleIds": "Chọn ít nhất một vai trò",
+        "fullNameEmpty": "Nhập họ tên",
+        "fullNameLong": "Họ tên tối đa 150 ký tự",
+        "employeeCodeEmpty": "Nhập mã nhân viên",
+        "employeeCodeLong": "Mã nhân viên tối đa 32 ký tự",
+        "departmentEmpty": "Nhập bộ phận",
+        "departmentLong": "Bộ phận tối đa 100 ký tự",
+        "emailEmpty": "Nhập email",
+        "emailLong": "Email tối đa 254 ký tự"
       },
       "actions": {
         "deactivate": {
@@ -385,6 +461,7 @@
         "checking": "Đang kiểm tra từng dòng",
         "remove": "Bỏ tệp {{name}}",
         "wrongType": "Chỉ nhận tệp .xlsx",
+        "empty": "Tệp này không có gì bên trong. Tải tệp mẫu rồi điền lại",
         "tooLarge": "Quá 2 MB. Chia thành nhiều tệp nhỏ hơn",
         "wrongCells": "{{count}} ô cần sửa. Sửa trong Excel rồi chọn lại tệp",
         "toFix": "Cần sửa",
@@ -446,7 +523,7 @@
       "errors": {
         "source": "Chọn một vai trò để lấy quyền",
         "name": "Nhập tên, tối đa 100 ký tự",
-        "code": "Chỉ dùng chữ không dấu, số, dấu chấm và gạch, tối đa 64 ký tự",
+        "code": "Mã chỉ gồm chữ không dấu, số và các dấu . _ -, mở đầu và kết thúc bằng chữ hoặc số",
         "description": "Tối đa 500 ký tự",
         "duplicate": "Mã này đã có vai trò khác dùng"
       },
@@ -1035,7 +1112,7 @@
     "tooLong": "Mật khẩu tối đa 128 ký tự",
     "different": "Chưa trùng với ô trên",
     "rules": {
-      "length": "Từ 10 ký tự",
+      "length": "Từ {{min}} ký tự",
       "mix": "Có chữ và số",
       "email": "Không chứa tên email"
     },
@@ -1052,5 +1129,9 @@
     "hint": "Tìm trang, tên người hoặc mã nhân viên",
     "pages": "Trang",
     "people": "Tài khoản"
+  },
+  "phone": {
+    "country": "Mã vùng",
+    "noCountry": "Không có nước khớp"
   }
 }

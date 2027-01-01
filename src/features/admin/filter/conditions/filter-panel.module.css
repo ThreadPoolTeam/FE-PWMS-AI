@@ -183,6 +183,7 @@
   align-items: center;
   min-height: 38px;
   padding: 6px 10px;
+  overflow-wrap: anywhere;
   cursor: pointer;
   border-radius: 10px;
   transition: background-color 0.16s;
@@ -290,6 +291,17 @@
 
   .panel footer {
     padding: 10px 12px 14px;
+  }
+}
+
+/* Otherwise the three buttons do not fit on one row. */
+@media (width <= 360px) {
+  .panel footer {
+    gap: 4px;
+  }
+
+  .panel footer > button {
+    padding-inline: 10px;
   }
 }
 

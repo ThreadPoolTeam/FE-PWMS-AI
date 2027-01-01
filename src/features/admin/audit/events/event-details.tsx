@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { ChangeList } from '@/features/admin/details/change-list'
 import { Face } from '@/features/admin/details/people/face'
 import { Facts } from '@/features/admin/details/facts'
+import { LoadFailed } from '@/features/admin/details/load-failed'
 import { DrawerSection } from '@/features/admin/details/side-drawer'
-import { Scene } from '@/features/admin/list/states/scene'
 import { Skeleton } from '@/features/admin/list/states/skeleton'
 import { allRolesQuery } from '@/features/admin/roles/roles-api'
 import { usePersonName } from '@/features/admin/users/use-person-name'
@@ -25,9 +25,10 @@ type EventDetailsProps = {
   /** The same thing done several times in a row. */
   group: AuditEvent[]
   onOpen: (id: string) => void
+  onClose: () => void
 }
 
-export function EventDetails({ id, group, onOpen }: EventDetailsProps) {
+export function EventDetails({ id, group, onOpen, onClose }: EventDetailsProps) {
   const { t } = useTranslation()
   const query = useQuery(auditEventQuery(id))
   const { data: details } = query
@@ -49,14 +50,7 @@ export function EventDetails({ id, group, onOpen }: EventDetailsProps) {
         </fieldset>
       )}
       {query.isPending && <Skeleton rows={5} />}
-      {query.isError && !details && (
-        <Scene
-          kind="failed"
-          title={t('admin.failed.one')}
-          description={t('admin.failed.server')}
-          action={{ label: t('admin.failed.retry'), run: () => void query.refetch() }}
-        />
-      )}
+      {query.isError && !details && <LoadFailed query={query} onClose={onClose} />}
       {details && <Content {...details} />}
     </>
   )

@@ -28,11 +28,8 @@ export function usePermissionDraft(roles: Role[]) {
     changes,
     clear,
     toggle: (role: Role, id: string) => {
-      const current = permissionIdsOf(role, draft)
-      setDraft({
-        ...draft,
-        [role.id]: current.includes(id) ? current.filter((held) => held !== id) : [...current, id],
-      })
+      const held = permissionIdsOf(role, draft).includes(id)
+      setDraft({ ...draft, [role.id]: { ...draft[role.id], [id]: !held } })
     },
     save: () => save.mutate(changes.roles),
     pending: save.isPending,

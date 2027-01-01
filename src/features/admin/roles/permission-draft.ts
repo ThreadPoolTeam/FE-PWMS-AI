@@ -1,10 +1,14 @@
+import { applyPicks, type Picks } from '@/features/admin/forms/picks'
 import type { Role } from './roles-api'
 
-/** Permission ids per role that was touched and not saved yet. */
-export type Draft = Record<string, string[]>
+/** Permissions ticked or unticked per role and not saved yet. */
+export type Draft = Record<string, Picks>
 
 export const permissionIdsOf = (role: Role, draft: Draft): string[] =>
-  draft[role.id] ?? role.permissions.map(({ id }) => id)
+  applyPicks(
+    role.permissions.map(({ id }) => id),
+    draft[role.id],
+  )
 
 /** Turning something on and off again is no change, so this compares with what is saved. */
 export function countChanges(roles: Role[], draft: Draft): { count: number; roles: Role[] } {

@@ -1,8 +1,9 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { ApiError } from '@/shared/http'
 import { profileQuery } from '@/shared/profile'
+import { useSingleMutation } from '@/shared/use-single-mutation'
 import { useToast } from '@/shared/toast/toast-context'
 
 /** Every query of the admin pages starts with this, so one change can refresh them all. */
@@ -30,7 +31,7 @@ export function useChange<V, R>({ task, run, onDone, onFieldErrors }: ChangeOpti
       client.invalidateQueries(profileQuery),
     ])
 
-  return useMutation({
+  return useSingleMutation({
     mutationFn: run,
     onSuccess: (result, values) => {
       toast.success(name(values, result))
@@ -41,7 +42,8 @@ export function useChange<V, R>({ task, run, onDone, onFieldErrors }: ChangeOpti
       const { errors = {}, code } = error instanceof ApiError ? error.problem : {}
       if (onFieldErrors?.(errors, code)) return
       toast.error(name(values), { error, reason: explain(error, t) })
-      if (error instanceof ApiError && error.status === 409) void refresh()
+      // Somebody else may have saved first, or a part of this change went through.
+      void refresh()
     },
   })
 }

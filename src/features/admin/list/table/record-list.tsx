@@ -1,6 +1,8 @@
 import type { UseQueryResult } from '@tanstack/react-query'
 import { useEffect, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router'
+import { ApiError } from '@/shared/http'
 import styles from './record-list.module.css'
 import { Pager } from './pager'
 import { Scene } from '@/features/admin/list/states/scene'
@@ -23,6 +25,12 @@ export function RecordList<T>(props: RecordListProps<T>) {
   const { query, list, children, search = '', onClearFilters } = props
   const { t } = useTranslation()
   const { data, isPlaceholderData } = query
+  const [, setParams] = useSearchParams()
+  const showEverything = () =>
+    setParams((previous) => {
+      const tab = previous.get('tab')
+      return new URLSearchParams(tab ? { tab } : undefined)
+    })
 
   // Rows can disappear while a later page is open. Go to the last page that still has some.
   const lastPage = data ? Math.ceil(data.totalCount / data.pageSize) : 0
@@ -34,6 +42,17 @@ export function RecordList<T>(props: RecordListProps<T>) {
 
   if (query.isPending || beyondEnd) {
     return <Skeleton />
+  }
+  // Only an address that was edited or cut short gets here, and asking again cannot help.
+  if (query.error instanceof ApiError && [400, 422].includes(query.error.status) && !data) {
+    return (
+      <Scene
+        kind="filtered"
+        title={t('admin.badLink.title')}
+        description={t('admin.badLink.description')}
+        action={{ label: t('admin.badLink.reset'), run: showEverything }}
+      />
+    )
   }
   if (query.isError && !data) {
     return (
