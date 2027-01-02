@@ -14,7 +14,8 @@ export function RequireLogin({ children }: { children: ReactNode }) {
 
   const signedOut = error instanceof ApiError && error.status === 401
   if (signedOut || profile?.emailConfirmed === false) {
-    return <Navigate to="/login" replace state={{ from: pathname + search }} />
+    const deactivated = error instanceof ApiError && error.problem.code === 'ACCOUNT_DEACTIVATED'
+    return <Navigate to="/login" replace state={{ from: pathname + search, deactivated }} />
   }
   // Avoids showing the app for a moment before the login page. Only for the first answer: a later
   // retry must not take the page away again.

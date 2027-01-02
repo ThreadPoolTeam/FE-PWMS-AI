@@ -1,10 +1,12 @@
 import {
   ClockCircleOutlined,
   FieldTimeOutlined,
+  GlobalOutlined,
   KeyOutlined,
   LockOutlined,
+  MailOutlined,
 } from '@ant-design/icons'
-import { InputNumber, Slider } from 'antd'
+import { Checkbox, InputNumber, Slider } from 'antd'
 import { useQueryClient } from '@tanstack/react-query'
 import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -16,14 +18,23 @@ import { CardTitle } from '@/features/admin/list/card'
 import { policyChanges } from './policy-changes'
 import styles from './policy-form.module.css'
 import { PolicyPreview } from './policy-preview'
-import { policyFields, savePolicy, securityQuery, type Policy, type Revision } from './security-api'
+import {
+  policyFields,
+  savePolicy,
+  securityQuery,
+  type Policy,
+  type PolicyName,
+  type Revision,
+} from './security-api'
 
 const GROUPS: { name: (typeof policyFields)[number]['group']; icon: ReactNode }[] = [
   { name: 'password', icon: <KeyOutlined /> },
   { name: 'lockout', icon: <LockOutlined /> },
+  { name: 'network', icon: <GlobalOutlined /> },
   { name: 'session', icon: <FieldTimeOutlined /> },
+  { name: 'alerts', icon: <MailOutlined /> },
 ]
-type Typed = Record<keyof Policy, number | null>
+type Typed = Record<PolicyName, number | null> & Pick<Policy, 'skipTurnstile'>
 
 /**
  * Typed values stay as they are, right or wrong, until they are saved or dropped. Fields nobody typed
@@ -36,16 +47,29 @@ export function PolicyForm({ current }: { current: Revision }) {
   const typed: Typed = { ...current.value, ...edits }
   const [asking, setAsking] = useState(false)
 
-  const isWrong = ({ name, min, max }: (typeof policyFields)[number]) => {
+  /** What to say under the field, or nothing when it can be saved. */
+  const problemOf = ({ name, min, max }: (typeof policyFields)[number]) => {
     const value = typed[name]
-    return value === null || !Number.isInteger(value) || value < min || value > max
+    if (value === null || !Number.isInteger(value) || value < min || value > max) {
+      return t('admin.security.outOfRange', { min, max })
+    }
+    const { ipFailedLoginLimit: limit } = typed
+    return name === 'ipFailedLoginLimitWithoutTurnstile' && limit !== null && value > limit
+      ? t('admin.security.aboveLimit', { max: limit })
+      : undefined
   }
-  const wrong = policyFields.some(isWrong)
-  const touched = policyFields.filter(({ name }) => typed[name] !== current.value[name]).length
+  const wrong = policyFields.some((field) => problemOf(field) !== undefined)
+  const skipTouched = typed.skipTurnstile !== current.value.skipTurnstile
+  const touched =
+    policyFields.filter(({ name }) => typed[name] !== current.value[name]).length +
+    Number(skipTouched)
   // An empty box counts as untouched here. It cannot be saved anyway.
-  const next = Object.fromEntries(
-    policyFields.map(({ name }) => [name, typed[name] ?? current.value[name]]),
-  ) as Policy
+  const next = {
+    ...Object.fromEntries(
+      policyFields.map(({ name }) => [name, typed[name] ?? current.value[name]]),
+    ),
+    skipTurnstile: typed.skipTurnstile,
+  } as Policy
 
   const save = useChange({
     task: t('admin.security.saveTask'),
@@ -85,11 +109,31 @@ export function PolicyForm({ current }: { current: Revision }) {
                     key={field.name}
                     field={field}
                     value={typed[field.name]}
-                    wrong={isWrong(field)}
+                    problem={problemOf(field)}
                     changed={typed[field.name] !== current.value[field.name]}
                     onChange={(value) => setEdits({ ...edits, [field.name]: value })}
                   />
                 ))}
+              {group === 'network' && (
+                <div className={styles.skip}>
+                  <Checkbox
+                    checked={typed.skipTurnstile}
+                    aria-describedby="policy-skip-note"
+                    onChange={(event) =>
+                      setEdits({ ...edits, skipTurnstile: event.target.checked })
+                    }
+                  >
+                    <b data-changed={skipTouched}>{t('admin.security.skipTurnstile.label')}</b>
+                  </Checkbox>
+                  <small id="policy-skip-note" data-error={typed.skipTurnstile}>
+                    {t(
+                      typed.skipTurnstile
+                        ? 'admin.security.skipTurnstile.warning'
+                        : 'admin.security.skipTurnstile.hint',
+                    )}
+                  </small>
+                </div>
+              )}
             </div>
             <p className={styles.since}>
               <ClockCircleOutlined aria-hidden />
@@ -124,25 +168,23 @@ export function PolicyForm({ current }: { current: Revision }) {
 type PolicyRowProps = {
   field: (typeof policyFields)[number]
   value: number | null
-  wrong: boolean
+  problem?: string
   changed: boolean
   onChange: (value: number | null) => void
 }
 
-function PolicyRow({ field, value, wrong, changed, onChange }: PolicyRowProps) {
+function PolicyRow({ field, value, problem, changed, onChange }: PolicyRowProps) {
   const { t } = useTranslation()
   const id = useId()
   const { name, min, max } = field
+  const wrong = problem !== undefined
   const label = t(`admin.security.fields.${name}.label`)
   return (
     <div className={styles.row} data-changed={changed}>
       <div>
         <label htmlFor={id}>{label}</label>
         <small id={`${id}-note`} data-error={wrong} role={wrong ? 'alert' : undefined}>
-          {t(wrong ? 'admin.security.outOfRange' : `admin.security.fields.${name}.hint`, {
-            min,
-            max,
-          })}
+          {problem ?? t(`admin.security.fields.${name}.hint`, { min, max })}
         </small>
       </div>
       <Slider

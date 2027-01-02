@@ -1,0 +1,43 @@
+.empty {
+  padding: 0 20px 18px;
+  margin: 0;
+  color: var(--pw-ink-muted);
+}
+
+.left {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 18px;
+}
+
+.left > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+}
+
+.left b {
+  font-weight: 600;
+}
+
+.fresh {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding: 0 20px 18px;
+}
+
+.fresh > ul {
+  width: 100%;
+}
+
+.problem {
+  min-height: 20px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--pw-red-text);
+}

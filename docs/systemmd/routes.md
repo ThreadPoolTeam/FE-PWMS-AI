@@ -19,4 +19,4 @@
 - Không đưa hành động hay tên vai trò vào đường dẫn. Các vai trò được cấp quyền dùng chung một trang.
 - Trang cần quyền thì khai báo quyền đó trong `sections.tsx`. Quyền phải có ở backend trước. `/me` chỉ cần đăng nhập.
 - `/` đưa tới trang đầu tiên trong `sections.tsx` mà người đó có quyền, không có trang nào thì tới `/me`.
-- `/`, `/landing`, `/login` và `/forbidden` không thuộc module nào.
+- `/`, `/landing`, `/login`, `/forbidden`, `/privacy`, `/security` và `/terms` không thuộc module nào. Ba trang cuối là chính sách, ai cũng mở được.

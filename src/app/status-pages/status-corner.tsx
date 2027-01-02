@@ -1,6 +1,7 @@
 import { Button, Typography } from 'antd'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
+import { CONTACT_EMAIL } from '@/shared/contact'
 import styles from './status-pages.module.css'
 
 export type Status = number | 'offline'
@@ -66,6 +67,12 @@ export function StatusCorner({ status, requestId }: StatusCornerProps) {
             </dd>
           </div>
         )}
+        <div>
+          <dt>{t('status.support')}</dt>
+          <dd>
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </dd>
+        </div>
       </dl>
       <div className={styles.buttons}>
         {ways.map((way, index) => (

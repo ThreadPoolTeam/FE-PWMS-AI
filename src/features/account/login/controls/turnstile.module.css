@@ -1,0 +1,4 @@
+/* The height Cloudflare draws, so the button does not jump when it appears. */
+.place {
+  min-height: 65px;
+}

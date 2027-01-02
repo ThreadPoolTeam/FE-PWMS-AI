@@ -11,6 +11,7 @@ import { NARROW } from '@/features/landing/motion/dom'
 import { clamp01, easeOut, lerp } from '@/features/landing/motion/math'
 import { RevealHeading } from '@/features/landing/motion/reveal-heading'
 import type { Stage } from '@/features/landing/motion/stage'
+import { ContactText } from '@/shared/contact-text'
 import styles from './closing.module.css'
 
 export function Closing({ stage, frames }: { stage: Stage; frames: ContainerFrames }) {
@@ -59,7 +60,9 @@ export function Closing({ stage, frames }: { stage: Stage; frames: ContainerFram
       <CraneContainer ref={container} />
       <div ref={text} className={styles.text}>
         <RevealHeading stage={stage} text={t('landing.closing.title')} />
-        <p>{t('landing.closing.description')}</p>
+        <p>
+          <ContactText i18nKey="landing.closing.description" />
+        </p>
         <Link className={styles.button} to="/login">
           {t('landing.login')}
         </Link>

@@ -1,20 +1,51 @@
 import { queryOptions } from '@tanstack/react-query'
-import { http, resetCsrfToken } from '@/shared/http'
+import { ApiError, http, resetCsrfToken } from '@/shared/http'
 
-export type Credentials = { email: string; password: string }
+export type Credentials = { email: string; password: string; turnstileToken?: string }
 
-export async function logIn(credentials: Credentials): Promise<{ emailConfirmed: boolean }> {
-  const session = await http<{ emailConfirmed: boolean }>('/auth/login', {
-    method: 'POST',
-    body: credentials,
-  })
+type Session = { emailConfirmed: boolean }
+
+const METHODS = ['EMAIL', 'APP', 'APP_SETUP'] as const
+/** The password was right. A cookie remembers this login until it runs out. */
+export type SecondStepInfo = { method: (typeof METHODS)[number]; expiresAt: string }
+
+export async function logIn(credentials: Credentials): Promise<Session | SecondStepInfo> {
+  try {
+    const session = await http<Session>('/auth/login', { method: 'POST', body: credentials })
+    resetCsrfToken()
+    return session
+  } catch (error) {
+    const { code, method, expiresAt } = error instanceof ApiError ? error.problem : {}
+    const known = METHODS.find((name) => name === method)
+    if (code === 'MFA_REQUIRED' && known && expiresAt) return { method: known, expiresAt }
+    throw error
+  }
+}
+
+async function finishLogin<T extends Session>(path: string, body: object): Promise<T> {
+  const session = await http<T>(path, { method: 'POST', body })
   resetCsrfToken()
   return session
 }
 
+/** Takes the code from the email or the app, or a recovery code. */
+export const verifyLogin = (code: string, rememberDevice = false) =>
+  finishLogin<Session>('/auth/login/verify', { code, rememberDevice })
+
+export const resendLoginCode = () => http<void>('/auth/login/resend-code', { method: 'POST' })
+
+export type AppSetup = { setupUri: string; secret: string }
+
+export const startAppSetup = (code: string) =>
+  http<AppSetup>('/auth/login/authenticator', { method: 'POST', body: { code } })
+
+/** The recovery codes are never shown again. */
+export const confirmApp = (code: string) =>
+  finishLogin<Session & { recoveryCodes: string[] }>('/auth/login/authenticator/confirm', { code })
+
 /** Succeeds even when no account uses this email, so nobody can probe for accounts. */
-export function requestResetCode(email: string): Promise<void> {
-  return http<void>('/auth/forgot-password', { method: 'POST', body: { email } })
+export function requestResetCode(email: string, turnstileToken?: string): Promise<void> {
+  return http<void>('/auth/forgot-password', { method: 'POST', body: { email, turnstileToken } })
 }
 
 export async function checkResetCode(email: string, otp: string): Promise<string> {

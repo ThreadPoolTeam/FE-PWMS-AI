@@ -4,14 +4,19 @@ import { Link } from 'react-router'
 import { pageTop } from '@/features/landing/motion/dom'
 import type { Stage } from '@/features/landing/motion/stage'
 import { SECTION_IDS, type JumpTo, type SectionId } from '@/features/landing/section-ids'
+import { SectionLink } from './section-link'
 import styles from './landing-header.module.css'
 
-export function LandingHeader({ stage, onJump }: { stage: Stage; onJump: JumpTo }) {
+/** Both are left out on the pages that do not scroll through the sections. */
+type LandingHeaderProps = { stage?: Stage; onJump?: JumpTo }
+
+export function LandingHeader({ stage, onJump }: LandingHeaderProps) {
   const { t } = useTranslation()
-  const [raised, setRaised] = useState(false)
+  const [raised, setRaised] = useState(!stage)
   const [current, setCurrent] = useState<SectionId | null>(null)
 
   useEffect(() => {
+    if (!stage) return
     let tops: { id: SectionId; top: number; bottom: number }[] = []
     return stage.add({
       measure: () => {
@@ -32,14 +37,14 @@ export function LandingHeader({ stage, onJump }: { stage: Stage; onJump: JumpTo 
 
   return (
     <header className={styles.header} data-raised={raised || undefined}>
-      <a className={styles.brand} href="#top" onClick={onJump}>
+      <SectionLink className={styles.brand} to="top" onJump={onJump}>
         {t('landing.brand')}
-      </a>
+      </SectionLink>
       <nav aria-label={t('landing.navLabel')}>
         {SECTION_IDS.map((id) => (
-          <a key={id} href={`#${id}`} onClick={onJump} aria-current={id === current || undefined}>
+          <SectionLink key={id} to={id} onJump={onJump} current={id === current}>
             {t(`landing.nav.${id}`)}
-          </a>
+          </SectionLink>
         ))}
       </nav>
       <Link className={styles.login} to="/login">

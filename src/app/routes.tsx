@@ -42,6 +42,31 @@ export const routes: RouteObject[] = [
     ],
   },
   {
+    // Rules and data, for everybody.
+    errorElement: <RouteErrorPage />,
+    HydrateFallback: () => null,
+    children: [
+      {
+        path: 'privacy',
+        lazy: async () => ({
+          Component: (await import('@/features/landing/policy/policy-pages')).PrivacyPage,
+        }),
+      },
+      {
+        path: 'security',
+        lazy: async () => ({
+          Component: (await import('@/features/landing/policy/policy-pages')).SecurityPage,
+        }),
+      },
+      {
+        path: 'terms',
+        lazy: async () => ({
+          Component: (await import('@/features/landing/policy/policy-pages')).TermsPage,
+        }),
+      },
+    ],
+  },
+  {
     element: (
       <RequireLogin>
         <Outlet />

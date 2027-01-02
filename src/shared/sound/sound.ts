@@ -18,8 +18,8 @@ const sounds = {
     knock: { frequency: 500, length: 0.018, volume: 0.06 },
   },
   key: {
-    notes: [{ from: 262, to: 235, length: 0.05, volume: 0.09 }],
-    knock: { frequency: 480, length: 0.018, volume: 0.09 },
+    notes: [{ from: 262, to: 235, length: 0.05, volume: 0.16 }],
+    knock: { frequency: 480, length: 0.018, volume: 0.16 },
   },
   on: {
     notes: [
@@ -44,7 +44,7 @@ const sounds = {
     notes: [{ from: 147, to: 104, length: 0.14, volume: 0.32 }],
     knock: { frequency: 340, length: 0.03, volume: 0.12 },
   },
-  open: { notes: [{ from: 262, to: 349, length: 0.16, volume: 0.11, attack: 0.02 }] },
+  open: { notes: [{ from: 262, to: 349, length: 0.16, volume: 0.2, attack: 0.02 }] },
   success: {
     notes: [
       { from: 392, length: 0.2, volume: 0.14 },
