@@ -50,16 +50,16 @@ export function SecondStepForm({ step, goTo, goToAfterDone, onLoggedIn }: Second
           resend={resendLoginCode}
           onChecked={finish}
           onStopped={stop}
+          option={
+            <div className={styles.remember}>
+              <Checkbox checked={remember} onChange={(event) => setRemember(event.target.checked)}>
+                {t('code.remember')}
+              </Checkbox>
+              <small>{t('code.rememberHint')}</small>
+            </div>
+          }
           back={back}
-        >
-          {/* Above the code, which is sent as soon as its last character is typed. */}
-          <div className={styles.remember}>
-            <Checkbox checked={remember} onChange={(event) => setRemember(event.target.checked)}>
-              {t('code.remember')}
-            </Checkbox>
-            <small>{t('code.rememberHint')}</small>
-          </div>
-        </CodeForm>
+        />
       )
     case 'appCode':
       return (

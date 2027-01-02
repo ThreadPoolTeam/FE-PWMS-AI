@@ -15,7 +15,7 @@
 ## Đã chốt
 
 - Turnstile không tải được thì vẫn cho gửi, để backend quyết định.
-- Ô nhớ thiết bị nằm trên ô mã, vì gõ xong ký tự cuối là mã được gửi ngay.
+- Ô nhớ thiết bị nằm giữa ô mã và nút dùng tài khoản khác. Gõ xong ký tự cuối là mã được gửi ngay, nên phải chọn ô này trước khi nhập xong.
 - Khóa cài ứng dụng và mã dự phòng chỉ nằm trong bộ nhớ của trang, không lưu vào trình duyệt.
 - Camellya đồng ý mã QR, khung Turnstile và ô mã 8 ký tự, ghép từ mẫu `otp` và màu có sẵn.
 
