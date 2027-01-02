@@ -1,15 +1,17 @@
 import { MailOutlined } from '@ant-design/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 import { requestResetCode } from '@/features/account/account-api'
 import { Field } from '@/features/account/login/controls/field'
+import { Notice } from '@/features/account/login/controls/notice'
 import { SubmitButton } from '@/features/account/login/controls/submit-button'
 import { TextButton } from '@/features/account/login/controls/text-button'
+import { Turnstile, type TurnstileHandle } from '@/features/account/login/controls/turnstile'
 import { AuthCard } from '@/features/account/login/frame/auth-card'
-import { useFailureToast } from './auth-error'
+import { refusalOf, useFailureToast, useRefusalText, type Refusal } from './auth-error'
 import { useSingleMutation } from '@/shared/use-single-mutation'
 import styles from './form.module.css'
 
@@ -26,14 +28,22 @@ type ForgotFormProps = {
 export function ForgotForm({ email, onSent, onBack }: ForgotFormProps) {
   const { t } = useTranslation()
   const showFailure = useFailureToast()
+  const refusalText = useRefusalText()
+  const [refusal, setRefusal] = useState<Refusal>()
+  const robot = useRef<TurnstileHandle>(null)
   const form = useForm({ resolver: zodResolver(schema), defaultValues: { email } })
   useEffect(() => form.setFocus('email'), [form])
 
   const request = useSingleMutation({
-    mutationFn: requestResetCode,
+    mutationFn: async (address: string) => requestResetCode(address, await robot.current?.token()),
+    onMutate: () => setRefusal(undefined),
     onSuccess: (_, address) => onSent(address),
-    onError: (error, address) =>
-      showFailure(t('forgot.submit'), error, () => request.mutate(address)),
+    onError: (error, address) => {
+      robot.current?.renew()
+      const reason = refusalOf(error)
+      if (reason) setRefusal(reason)
+      else showFailure(t('forgot.submit'), error, () => request.mutate(address))
+    },
   })
 
   return (
@@ -42,6 +52,7 @@ export function ForgotForm({ email, onSent, onBack }: ForgotFormProps) {
       description={t('forgot.description')}
       footer={<TextButton onClick={onBack}>{t('login.back')}</TextButton>}
     >
+      {refusal && <Notice {...refusalText(refusal)} />}
       <form
         className={styles.form}
         noValidate
@@ -65,6 +76,7 @@ export function ForgotForm({ email, onSent, onBack }: ForgotFormProps) {
             />
           )}
         />
+        <Turnstile ref={robot} />
         <SubmitButton label={t('forgot.submit')} pending={request.isPending} />
       </form>
     </AuthCard>

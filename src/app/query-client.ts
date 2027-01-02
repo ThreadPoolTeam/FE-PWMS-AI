@@ -10,10 +10,12 @@ export function shouldRetry(failureCount: number, error: Error): boolean {
   return failureCount < MAX_RETRIES
 }
 
+const SESSION_ENDED = ['UNAUTHENTICATED', 'ACCOUNT_DEACTIVATED']
+
 export function createQueryClient(): QueryClient {
   /** The session ended while the app was open: asks who is signed in, then RequireLogin decides. */
   const checkSession = (error: Error) => {
-    if (error instanceof ApiError && error.problem.code === 'UNAUTHENTICATED') {
+    if (error instanceof ApiError && SESSION_ENDED.includes(error.problem.code ?? '')) {
       void client.invalidateQueries(profileQuery)
     }
   }

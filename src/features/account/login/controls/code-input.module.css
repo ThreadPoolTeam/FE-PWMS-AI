@@ -35,9 +35,28 @@
     opacity 0.35s;
 }
 
-/* A gap in the middle makes six digits easier to read. */
-.box:nth-child(4) {
+/* A gap in the middle makes a code easier to read. */
+.box[data-half='true'] {
   margin-left: 12px;
+}
+
+.code[data-kind='letters'] {
+  gap: 6px;
+}
+
+.code[data-kind='letters'] .box {
+  font-size: 20px;
+  border-radius: 12px;
+}
+
+@media (width <= 360px) {
+  .code[data-kind='letters'] {
+    gap: 4px;
+  }
+
+  .code[data-kind='letters'] .box {
+    font-size: 16px;
+  }
 }
 
 .box > span {

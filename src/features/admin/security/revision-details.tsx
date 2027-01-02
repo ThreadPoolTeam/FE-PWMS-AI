@@ -4,7 +4,7 @@ import { Facts } from '@/features/admin/details/facts'
 import { DrawerSection } from '@/features/admin/details/side-drawer'
 import { usePersonName } from '@/features/admin/users/use-person-name'
 import { formatDateTime } from '@/shared/date'
-import { policyChanges } from './policy-changes'
+import { policyChanges, policyValue, skipText } from './policy-changes'
 import { policyFields, type Revision } from './security-api'
 
 export function RevisionDetails({ revision, current }: { revision: Revision; current: Revision }) {
@@ -30,10 +30,16 @@ export function RevisionDetails({ revision, current }: { revision: Revision; cur
       )}
       <DrawerSection title={t('admin.security.allValues')}>
         <Facts
-          items={policyFields.map(({ name: field }) => ({
-            label: t(`admin.security.fields.${field}.label`),
-            value: t(`admin.security.values.${field}`, { count: revision.value[field] }),
-          }))}
+          items={[
+            ...policyFields.map(({ name: field }) => ({
+              label: t(`admin.security.fields.${field}.label`),
+              value: policyValue(field, revision.value[field], t),
+            })),
+            {
+              label: t('admin.security.skipTurnstile.label'),
+              value: skipText(revision.value, t),
+            },
+          ]}
         />
       </DrawerSection>
     </>
