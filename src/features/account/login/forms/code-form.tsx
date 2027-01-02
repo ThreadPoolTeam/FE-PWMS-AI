@@ -28,6 +28,8 @@ type CodeFormProps<T> = {
   description?: ReactNode
   /** Shown above the boxes. */
   children?: ReactNode
+  /** Shown between the boxes and the way back. */
+  option?: ReactNode
   check: (code: string) => Promise<T>
   /** Left out for codes that no email brings. */
   resend?: () => Promise<void>
@@ -151,6 +153,7 @@ export function CodeForm<T>(props: CodeFormProps<T>) {
       <p className={styles.problem} role="alert">
         {state === 'checking' ? <Loader /> : problem}
       </p>
+      {props.option}
       {back}
     </AuthCard>
   )
